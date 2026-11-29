@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pare o Dominó</title>
+<style>
+  @font-face { font-family:'Hand'; src:url('patrick-hand-latin-400-normal.woff2') format('woff2'); }
+  html,body{margin:0;background:#fbf8ef;height:100%;}
+  body{display:flex;align-items:center;justify-content:center;}
+  canvas{height:100vh;max-width:100vw;aspect-ratio:9/16;display:block;}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/* ================= CONFIG ================= */
+const WORD = "REINADO", BRAND = "@vocedecideai.br", FPS = 30;
+const APPROACH = [60, 45, 54, 42, 63, 48, 39];
+const STYLE    = [1, 0, 3, 1, 0, 3, 1];
+const BREAK = 22, OUTRO = 45;
+const T = {
+  t1:'PARE ANTES DO DOMINÓ', t2:'DERRUBAR O REI', sub:'só a letra do 0 ms vale!',
+  item:'rei', count:'dominós', st:['EM PÉ','CAINDO','CHEGANDO','QUASE!','AGORA!','PLOFT!'], fx:'PLOFT!',
+  q:'ACHOU AS 7 LETRAS?', cta:'COMENTA A PALAVRA!', follow:'e me segue pra mais desafios'
+};
+
+/* ================= TIMELINE ================= */
+const ROUNDS = []; { let f=0; for (let i=0;i<WORD.length;i++){ ROUNDS.push({ start:f, contact:f+APPROACH[i], end:f+APPROACH[i]+BREAK, A:APPROACH[i], style:STYLE[i] }); f+=APPROACH[i]+BREAK; } }
+const OUTRO_START = ROUNDS[ROUNDS.length-1].end, TOTAL_FRAMES = OUTRO_START + OUTRO;
+function ease(p, style){
+  if (style===0) return p*p*(3-2*p)*0.35 + p*0.65;
+  if (style===1) return Math.pow(p, 1.8);
+  if (style===2) return p<0.55 ? p/0.55*0.62 : 0.62 + (p<0.75?0:(p-0.75)/0.25*0.38);
+  if (style===4) return p<0.5 ? p/0.5*0.85 : p<0.7 ? 0.85-(p-0.5)/0.2*0.2 : 0.65+(p-0.7)/0.3*0.35;   // finta
+  return 1 - Math.pow(1-p, 1.6);
+}
+function rng(seed){ return ()=>{ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* letras falsas: a cada frame uma letra aleatoria; so o frame do 0 ms tem a certa */
+const DECOY_AB = 'ABCDEFGHIJLMNOPQRSTUVXZ';
+function letterAt(ri, lf, A, frame){ if (lf===A) return WORD[ri]; if (lf>A) return ''; const R=rng(frame*977+13); let c; do { c=DECOY_AB[Math.floor(R()*DECOY_AB.length)]; } while (c===WORD[ri]); return c; }
+
+/* ================= CANVAS + TRACO DE CANETA ================= */
+const W = 720, H = 1280;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const S = cv.width / W;
+const INK = '#1f3a93', RED = '#d93636', PINK = '#ff5fa2', YEL = '#ffe14d', PAPER = '#fbf8ef';
+let FRAME = 0;                                         // controla o "tremido" do traco
+const boil = id => rng((Math.floor(FRAME/3)+1)*7919 + id*104729);
+function wpath(pts, closed, id, j=1.8){
+  const R = boil(id); ctx.beginPath();
+  pts.forEach(([x,y],i)=>{ const xx=x+(R()-0.5)*2*j, yy=y+(R()-0.5)*2*j; i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy); });
+  if (closed) ctx.closePath();
+}
+function circlePts(cx,cy,rx,ry,n=40){ const p=[]; for(let i=0;i<n;i++){ const a=i/n*Math.PI*2; p.push([cx+Math.cos(a)*rx, cy+Math.sin(a)*ry]); } return p; }
+function rectPts(x,y,w,h){ const p=[]; const n=6; for(let i=0;i<n;i++) p.push([x+w*i/n,y]); for(let i=0;i<n;i++) p.push([x+w,y+h*i/n]); for(let i=0;i<n;i++) p.push([x+w-w*i/n,y+h]); for(let i=0;i<n;i++) p.push([x,y+h-h*i/n]); return p; }
+function sketch(pts, closed, id, col=INK, lw=4, fill=null){
+  if (fill){ wpath(pts, true, id, 1.2); ctx.fillStyle=fill; ctx.fill(); }
+  ctx.lineJoin='round'; ctx.lineCap='round'; ctx.strokeStyle=col;
+  ctx.lineWidth=lw; wpath(pts, closed, id); ctx.stroke();
+  ctx.globalAlpha=0.45; ctx.lineWidth=lw*0.6; wpath(pts, closed, id+500, 2.4); ctx.stroke(); ctx.globalAlpha=1;
+}
+function hatch(pts, id, col, gap=14){ ctx.save(); wpath(pts, true, id, 1); ctx.clip(); ctx.strokeStyle=col; ctx.lineWidth=3; const R=boil(id+900);
+  for (let x=-400; x<1200; x+=gap){ ctx.beginPath(); ctx.moveTo(x+R()*3,0); ctx.lineTo(x+700+R()*3,1280); ctx.stroke(); } ctx.restore(); }
+function hand(s,x,y,size,col=INK,align='center',maxW=0){ ctx.font=`${size}px Hand`; if (maxW){ const w=ctx.measureText(s).width; if (w>maxW){ size*=maxW/w; ctx.font=`${size}px Hand`; } }
+  ctx.fillStyle=col; ctx.textAlign=align; ctx.textBaseline='middle'; ctx.fillText(s,x,y); }
+function scribbleLine(x1,y,x2,id,col=RED,lw=4){ const p=[]; for(let i=0;i<=10;i++) p.push([x1+(x2-x1)*i/10, y+Math.sin(i*1.3)*2]); sketch(p,false,id,col,lw); }
+function star(cx,cy,r,id,col){ const p=[]; for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, rr2=i%2?r*0.45:r; p.push([cx+Math.cos(a)*rr2, cy+Math.sin(a)*rr2]); } sketch(p,true,id,col,3); }
+
+/* ================= PAPEL ================= */
+function paper(){
+  ctx.fillStyle=PAPER; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(80,140,220,0.28)'; ctx.lineWidth=2; for (let y=60;y<H;y+=40){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+  ctx.strokeStyle='rgba(220,60,60,0.45)'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(58,0); ctx.lineTo(58,H); ctx.stroke();
+  ctx.fillStyle='#e9e4d6'; for (const y of [200,640,1080]){ ctx.beginPath(); ctx.arc(26,y,13,0,7); ctx.fill(); }
+  star(640,560,16,801,'rgba(31,58,147,0.5)'); star(110,1000,12,802,'rgba(31,58,147,0.4)');
+  const sp=[]; for(let i=0;i<40;i++){ const a=i*0.45, r=2+i*0.55; sp.push([650+Math.cos(a)*r, 1010+Math.sin(a)*r]); } sketch(sp,false,803,'rgba(31,58,147,0.35)',2.5);
+}
+function header(){
+  hand(T.t1, 360, 82, 56, INK, 'center', 640); hand(T.t2, 360, 140, 56, INK, 'center', 640);
+  scribbleLine(120,172,600,11,RED,5);
+  hand(T.sub, 360, 210, 32, RED);
+}
+
+/* ================= POST-IT (painel) ================= */
+function postit(idx, ms, p, count, broke){
+  ctx.save(); ctx.translate(360,330); ctx.rotate(-0.025);
+  ctx.fillStyle='rgba(0,0,0,0.12)'; ctx.fillRect(-206,-74,420,156);
+  const pts=rectPts(-210,-80,420,154); sketch(pts,true,21,'#c9a400',3, broke?'#ffb3b3':YEL);
+  ctx.fillStyle='rgba(255,255,255,0.35)'; ctx.fillRect(-60,-92,120,24);       // fita adesiva
+  hand(`${T.item} ${idx+1}/7`, -190, -52, 26, INK, 'left'); hand(`${T.count} ${broke?'---':count+'%'}`, 190, -52, 26, INK, 'right');
+  let label, col;
+  if (broke){ label=T.st[5]; col=RED; } else if (ms>1000){ label=T.st[0]; col='#1e8a4c'; } else if (ms>500){ label=T.st[1]; col=INK; } else if (ms>200){ label=T.st[2]; col='#d9731f'; } else { label=T.st[3]; col=RED; }
+  hand(label, -190, -2, 50, col, 'left', 230);
+  hand((ms>0?'-':ms<0?'+':'')+Math.abs(Math.round(ms))+' ms', 190, -2, 42, broke?RED:INK, 'right');
+  // barra a lapis
+  scribbleLine(-180,46,180,31,'rgba(60,60,60,0.5)',3);
+  const lim=0.82, x0=-180, x1=180, pp=clamp(p,0,1.2), mx=x0+(x1-x0)*lim*Math.min(pp,1)+(pp>1?(x1-x0)*(1-lim)*(pp-1)/0.2:0);
+  sketch([[x0+(x1-x0)*lim,36],[x0+(x1-x0)*lim,56]],false,32,RED,3);
+  sketch([[mx,30],[mx,62]],false,33,INK,5);
+  hand('limite', x0+(x1-x0)*lim-4, 64, 18, RED, 'right');
+  ctx.restore();
+}
+function progress(ri, broke){
+  for (let i=0;i<7;i++){ const x=360+(i-3)*56, y=1120, done=i<ri||(i===ri&&broke), cur=i===ri&&!broke;
+    sketch(circlePts(x,y,18,18,16),true,60+i, cur?RED:INK, cur?4:3, cur?'rgba(255,225,77,0.7)':null);
+    if (done){ sketch([[x-10,y],[x-2,y+9],[x+12,y-10]],false,70+i,'#1e8a4c',4); } }
+  hand(BRAND, 360, 1205, 28, 'rgba(31,58,147,0.6)');
+}
+
+/* ================= CENA: DOMINOS x REI (animacao caprichada) ================= */
+const ND = 6, DX0 = 10, DSP = 95, DW = 30, DH = 150, GY = 960, KX = 635;
+const easeOutBack = p => { const c=1.70158; p=clamp(p,0,1); return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2); };
+const easeOutCubic = p => 1-Math.pow(1-clamp(p,0,1),3);
+const easeIn = p => p*p;
+const MAXANG = Math.asin((DSP - DW)/DH);
+function domAngle(i, e){ const k = clamp(e*ND - i, 0, 1); const lim = i===ND-1 ? Math.asin(clamp((KX-50-(DX0+i*DSP+DW))/DH,0,1)) : MAXANG + 0.02; return easeIn(k) * Math.min(Math.PI/2, lim); }
+function domino(i, ang, frame){
+  const px = DX0 + i*DSP + DW, py = GY;
+  ctx.save(); ctx.translate(px,py); ctx.rotate(ang);
+  const pts=rectPts(-DW,-DH,DW,DH); sketch(pts,true,700+i,INK,4,'#ffffff');
+  sketch([[-DW,-DH/2],[0,-DH/2]],false,720+i,INK,3);
+  ctx.fillStyle=INK; for (const [dx,dy] of [[-DW/2,-DH*0.78],[-DW/2,-DH*0.25],[-DW*0.7,-DH*0.65],[-DW*0.3,-DH*0.9]]){ ctx.beginPath(); ctx.arc(dx,dy,3.5,0,7); ctx.fill(); }
+  ctx.restore();
+}
+function crown(x, y, a){ ctx.save(); ctx.translate(x,y); ctx.rotate(a); sketch([[-30,14],[-34,-22],[-16,-4],[0,-28],[16,-4],[34,-22],[30,14]],true,780,'#a8770a',3,'rgba(255,210,63,0.95)');
+  ctx.fillStyle='#d62839'; ctx.beginPath(); ctx.arc(0,2,5,0,7); ctx.fill(); ctx.restore(); }
+function king(letter, worry, frame, fall=0, crownOff=null){
+  const bx = KX, by = GY;
+  ctx.save(); ctx.translate(bx+40, by); ctx.rotate(fall*1.35); ctx.translate(-(bx+40), -by);
+  const cape=[[bx-50,by-30],[bx-40,by-150],[bx+40,by-150],[bx+50,by-30],[bx,by-12]]; sketch(cape,true,760,INK,4,'rgba(190,60,90,0.9)');
+  hatch(cape,761,'rgba(255,255,255,0.18)',14);
+  sketch(rectPts(bx-46,by-160,92,16),true,762,INK,3,'#ffffff');
+  for (let k=0;k<4;k++){ ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(bx-34+k*22,by-152,2.5,0,7); ctx.fill(); }
+  if (letter) hand(letter, bx, by-80, 48, 'rgba(255,235,240,0.78)');      // letra (falsas em todo frame, certa no 0 ms)
+  sketch([[bx-16,by-14],[bx-18,by]],false,763,INK,5); sketch([[bx+16,by-14],[bx+18,by]],false,764,INK,5);
+  const hy = by-200;
+  sketch(circlePts(bx,hy,40,40,20),true,765,INK,4,'#fff1e0');
+  if (fall>0.5){ for (const s2 of [-1,1]){ const ex=bx-12+s2*14; sketch([[ex-7,hy-10],[ex+7,hy+4]],false,766+s2,INK,3); sketch([[ex+7,hy-10],[ex-7,hy+4]],false,768+s2,INK,3); } }
+  else { const blink=(frame%43)<3 && worry<0.6;
+    for (const s2 of [-1,1]){ const ex=bx-12+s2*14, ey=hy-4;
+      if (blink){ sketch([[ex-7,ey],[ex+7,ey]],false,766+s2,INK,3); continue; }
+      sketch(circlePts(ex,ey,8,9+worry*3,10),true,766+s2,INK,2.5,'#fff'); ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(ex-4-worry*2, ey+1, 4, 0, 7); ctx.fill();
+      if (worry>0.3) sketch([[ex-s2*10,ey-14-worry*3],[ex+s2*6,ey-18]],false,770+s2,INK,3); }
+    if (worry>0.6) sketch(circlePts(bx-12,hy+20,5,7,8),true,772,INK,2.5,INK); else sketch([[bx-20,hy+18],[bx-12,hy+22],[bx-4,hy+18]],false,773,INK,3);
+    sketch([[bx-26,hy+10],[bx-12,hy+6],[bx+2,hy+10]],false,774,'#5a3a22',4);
+  }
+  if (!crownOff){ const wob=Math.sin(frame*0.9)*0.08*(0.3+worry); crown(bx, hy-44, wob); }
+  ctx.restore();
+  if (crownOff) crown(crownOff.x, crownOff.y, crownOff.a);
+  if (worry>0.45 && fall===0){ for (let k=0;k<2;k++){ const t=((frame*0.07+k*0.5)%1); ctx.fillStyle=`rgba(80,170,255,${0.85*(1-t)})`; ctx.beginPath(); ctx.ellipse(bx+50+t*20, hy-20+t*60, 6, 10, 0, 0, 7); ctx.fill(); } }
+}
+function ground(){ sketch([[30,GY],[690,GY]],false,690,INK,5); hatch([[30,GY],[690,GY],[690,GY+36],[30,GY+36]],691,'rgba(31,58,147,0.2)',14); }
+function landPuffs(e, frame){
+  for (let i=0;i<ND-1;i++){ const k = e*ND - i - 1; if (k<0 || k>0.6) continue; const t=k/0.6, x=DX0+(i+1)*DSP+DW+10;
+    ctx.globalAlpha=1-t; sketch(circlePts(x+t*20, GY-8-t*14, 8+t*16, 6+t*10, 10),true,800+i,'rgba(120,120,130,0.7)',2,'rgba(230,230,235,0.8)'); }
+  ctx.globalAlpha=1;
+}
+function ploft(round, tb, frame){
+  ground();
+  for (let i=0;i<ND;i++) domino(i, i===ND-1 ? Math.PI/2*Math.min(1, 0.45+tb*3) : MAXANG+0.02, frame);
+  const fall = easeOutCubic(tb/0.35);
+  const ct=tb, g=2400, cx=KX+60+260*ct, cy=GY-250-700*ct+0.5*g*ct*ct, floorY=GY-14;
+  const cyy=Math.min(cy,floorY), ca = cy<floorY ? ct*14 : Math.PI;
+  king('', 0, frame, fall, {x:cx, y:cyy, a:ca});
+  for (let i=0;i<4;i++){ const a=frame*0.25+i*Math.PI/2; star(KX+140+Math.cos(a)*60, GY-110+Math.sin(a)*16, 10, 830+i, '#e0a800'); }
+  for (let i=0;i<6;i++){ const k=easeOutCubic(tb/0.5); ctx.globalAlpha=Math.max(0,1-tb*1.6); sketch(circlePts(KX+40+(i-2.5)*36*(0.5+k), GY-14-k*30*(i%2), 14+22*k, 10+14*k, 12),true,840+i,'rgba(120,120,130,0.7)',2.5,'rgba(230,230,235,0.8)'); }
+  ctx.globalAlpha=1;
+  if (tb<0.5){ const k=easeOutBack(tb/0.18), f2=tb<0.3?1:1-(tb-0.3)/0.2; ctx.save(); ctx.translate(380,560); ctx.scale(0.3+0.8*k,0.3+0.8*k); ctx.rotate(-0.1); ctx.globalAlpha=f2;
+    const p=[]; for(let i=0;i<24;i++){ const a=i/24*Math.PI*2, rr2=i%2?78:130; p.push([Math.cos(a)*rr2*1.35, Math.sin(a)*rr2*0.8]); } sketch(p,true,950,RED,4,'rgba(255,225,77,0.97)');
+    hand(T.fx, 0, 4, 66, RED, 'center', 300); ctx.restore(); ctx.globalAlpha=1; }
+}
+function scene(ri, round, lf, e, broke, worry, frame){
+  const tb = broke ? (lf-round.A)/FPS : 0;
+  let sx=0, sy=0; if (broke && tb<0.3){ const Rr=rng(frame); const amp=18*(1-tb/0.3); sx=(Rr()-0.5)*amp*2; sy=(Rr()-0.5)*amp*2; }
+  const focus = broke ? KX : 420 + e*(KX-420);
+  const zoom = broke ? 1.12 : 1 + 0.12*easeOutCubic(e);
+  ctx.save(); ctx.translate(360+sx, 800+sy); ctx.scale(zoom,zoom); ctx.translate(-(360 + (focus-360)*0.3), -800);
+  if (!broke){ ground(); for (let i=0;i<ND;i++) domino(i, domAngle(i,e), frame); landPuffs(e, frame); king(letterAt(ri, lf, round.A, frame), worry, frame); }
+  else ploft(round, tb, frame);
+  ctx.restore();
+}
+
+/* ================= FINAL ================= */
+function outro(f){
+  const k=clamp(f/6,0,1); ctx.fillStyle=`rgba(251,248,239,${0.95*k})`; ctx.fillRect(0,0,W,H); if (k<1) return;
+  hand(T.q, 360, 420, 68, INK, 'center', 640); scribbleLine(110,462,610,201,RED,5);
+  for (let i=0;i<7;i++){ const x=360+(i-3)*84, d=clamp((f-6-i*2)/5,0,1); if (d<=0) continue;
+    sketch(rectPts(x-34,540,68,86),true,210+i,INK,4,'#fff'); hand('?', x, 586, 56, RED); }
+  const b=clamp((f-20)/6,0,1); ctx.globalAlpha=b;
+  sketch([[360,650],[352,700],[364,740]],false,230,INK,4); sketch([[344,722],[364,744],[380,720]],false,231,INK,4);
+  sketch(rectPts(130,770,460,90),true,232,INK,4,'rgba(255,225,77,0.85)'); hand(T.cta, 360, 816, 50, INK);
+  hand(T.follow, 360, 920, 34, INK);
+  ctx.globalAlpha=1;
+}
+
+/* ================= FRAME ================= */
+function render(frame){
+  FRAME = frame; ctx.setTransform(S,0,0,S,0,0);
+  paper(); header();
+  let ri=ROUNDS.findIndex(r=>frame<r.end); if (ri<0) ri=ROUNDS.length-1;
+  const round=ROUNDS[ri], lf=Math.min(frame, round.end-1)-round.start, broke=lf>round.A;
+  const p=lf/round.A, e=ease(clamp(p,0,1), round.style), ms=(round.A-lf)*1000/FPS;
+  const worry = broke?0:clamp(1-ms/900,0,1);
+  scene(ri, round, lf, e, broke, worry, frame);
+  postit(ri, ms, p, Math.round(100*e), broke);
+  progress(ri, broke);
+  if (frame>=OUTRO_START) outro(frame-OUTRO_START);
+}
+
+/* ================= CAPA ================= */
+function renderCover(){
+  FRAME = 0; ctx.setTransform(S,0,0,S,0,0);
+  paper();
+  ctx.save(); ctx.translate(360,110); ctx.rotate(-0.05); sketch(rectPts(-160,-30,320,60),true,301,RED,4,'rgba(255,255,255,0.6)'); hand('NÍVEL IMPOSSÍVEL', 0, 2, 38, RED); ctx.restore();
+  hand('SÓ 1 FRAME', 360, 210, 96, INK); scribbleLine(150,262,570,302,RED,6);
+  hand('REVELA A PALAVRA', 360, 310, 56, INK);
+  ctx.save(); ctx.translate(0,40); ground(); for (let i=0;i<ND;i++) domino(i, domAngle(i,0.88), 8); landPuffs(0.88,8); king('',1,8); ctx.restore();
+  ctx.save(); ctx.translate(560,470); ctx.rotate(0.06); sketch(rectPts(-110,-50,220,100),true,303,'#c9a400',3,YEL); hand('7 letras', 0, -14, 34, INK); hand('escondidas!', 0, 22, 34, INK); ctx.restore();
+  sketch(rectPts(120,1120,480,80),true,304,INK,4,'rgba(255,225,77,0.85)'); hand('VOCÊ CONSEGUE PAUSAR?', 360, 1162, 44, INK, 'center', 440);
+  return cv.toDataURL('image/png');
+}
+
+/* ================= EXPORT ================= */
+const EVENTS=[]; ROUNDS.forEach(r=>{ let last=0; for(let lf=0; lf<=r.A; lf++){ const n=Math.floor(ease(lf/r.A,r.style)*6); if(n>last){ EVENTS.push(r.start+lf); last=n; } } });
+window.TOTAL_FRAMES = TOTAL_FRAMES;
+window.META = { theme:'domino', total: TOTAL_FRAMES, rounds: ROUNDS, outro: OUTRO_START, events: EVENTS };
+window.renderFrame = f => { render(f); return cv.toDataURL('image/png'); };
+window.renderCover = renderCover;
+
+if (!location.search.includes('export')){
+  let f=0, paused=false, last=performance.now(), acc=0;
+  const toggle=()=>paused=!paused; cv.addEventListener('click',toggle);
+  addEventListener('keydown',e=>{ if(e.code==='Space'){toggle();e.preventDefault();}
+    if(paused&&e.code==='ArrowRight'){f=(f+1)%TOTAL_FRAMES;render(f);} if(paused&&e.code==='ArrowLeft'){f=(f-1+TOTAL_FRAMES)%TOTAL_FRAMES;render(f);} });
+  document.fonts.load('40px Hand').then(()=>{ (function loop(now){ acc+=now-last; last=now;
+    if(!paused){ while(acc>=1000/FPS){ acc-=1000/FPS; f=(f+1)%TOTAL_FRAMES; } render(f);} else acc=0;
+    requestAnimationFrame(loop); })(performance.now()); });
+}
+</script>
+</body>
+</html>
