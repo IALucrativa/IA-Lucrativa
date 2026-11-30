@@ -1,6 +1,7 @@
 import React from 'react';
 import {Composition} from 'remotion';
 import {Ola} from './Ola';
+import {Teste3D} from './morro/Teste3D';
 import {RigTeste} from './bilhete/RigTeste';
 import {Ep01, DURACAO_EP01} from './bilhete/Ep01';
 import {Capa, capaEp01} from './bilhete/Capa';
@@ -19,6 +20,7 @@ export const RemotionRoot: React.FC = () => {
     <Composition id="BilheteEp03IGYT" component={Ep03IGYT} defaultProps={{semLegenda: false}} durationInFrames={DURACAO_EP03_IGYT} fps={30} width={1080} height={1920} />
     <Composition id="BilheteEp03TT" component={Ep03TT} defaultProps={{semLegenda: false}} durationInFrames={DURACAO_EP03_TT} fps={30} width={1080} height={1920} />
     <Composition id="CapaBilhete" component={Capa} defaultProps={capaEp01} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="Teste3D" component={Teste3D} durationInFrames={150} fps={30} width={1080} height={1920} />
     <Composition id="BilheteEp01" component={Ep01} durationInFrames={DURACAO_EP01} fps={30} width={1080} height={1920} />
     <Composition id="RigTeste" component={RigTeste} durationInFrames={30} fps={30} width={1080} height={1920} />
     <Composition

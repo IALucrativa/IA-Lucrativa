@@ -10,3 +10,6 @@ const navegadorJaInstalado = '/opt/pw-browsers/chromium_headless_shell-1243/chro
 if (fs.existsSync(navegadorJaInstalado)) {
   Config.setBrowserExecutable(navegadorJaInstalado);
 }
+
+// 3D por software (este computador não tem placa de vídeo).
+Config.setChromiumOpenGlRenderer('swangle');
