@@ -5,7 +5,9 @@ import {Camera, Corda, Mundo, alturaMorro} from './Mundo';
 import {Cachorro, Caique, Vizinho, VoLurdinha} from './Personagens';
 import {Capsula, Toon} from './toon';
 
-// "Sobe, Vó!" · Ep. 1 "A lama desceu". Câmera em primeira pessoa (você).
+// "Sobe, Vó!" · Ep. 1 "A lama desceu". Câmera em primeira pessoa (você),
+// com campo de visão bem aberto, estilo "Quake Pro".
+export const FOV_POV = 125;
 // Tempos provisórios até as vozes chegarem.
 
 type V3 = [number, number, number];
@@ -29,11 +31,11 @@ const OLHARES: [number, V3, number][] = [
   [360, [1.5, 11, -27], 0.02],
   [385, [-0.4, -1.0, -2.2], 0.03],
   [460, [-0.4, -1.0, -2.2], 0.03],
-  [475, [2.8, 2.0, -5], 0.03],
-  [515, [2.8, 2.0, -5], 0.03],
+  [475, [2.4, 2.0, -3.6], 0.03],
+  [515, [2.4, 2.0, -3.6], 0.03],
   [530, [-0.4, -1.0, -2.2], 0.03],
   [690, [-0.4, -0.9, -2.2], 0.03],
-  [705, [2.8, 2.3, -5], 0.05],
+  [705, [2.4, 2.3, -3.6], 0.05],
   [740, [0.2, -0.4, -1.2], 0.06],
   [760, [-0.4, -1.1, -2.1], 0.09],
   [900, [-0.4, 0.0, -1.4], 0.09],
@@ -42,10 +44,10 @@ const OLHARES: [number, V3, number][] = [
   [1020, [-0.4, 0.6, -0.9], 0.03],
   [1040, [1.5, 11, -27], 0.02],
   [1140, [1.5, 11, -27], 0.02],
-  [1152, [-3.1, -1.2, 2.9], 0.06],
-  [1245, [-3.1, -1.2, 2.9], 0.06],
-  [1257, [4.2, 0.6, 2.2], 0.06],
-  [1350, [4.2, 0.6, 2.2], 0.05],
+  [1152, [-2.8, -1.2, 2.5], 0.06],
+  [1245, [-2.8, -1.2, 2.5], 0.06],
+  [1257, [3.4, 0.6, 2.0], 0.06],
+  [1350, [3.4, 0.6, 2.0], 0.05],
   [1362, [0, -1.2, -1.4], 0.04],
   [1470, [0, -1.2, -1.4], 0.04],
   [1490, [-7, 13, -25], 0.05],
@@ -226,15 +228,16 @@ const Maos: React.FC<{f: number; t: number}> = ({f, t}) => {
   const corda = f >= 740 && f < 1470;
   const pega = f >= 700 && f < 740;
   const puxa = corda ? Math.sin(t * 7) * 0.04 : 0;
+  const ativa = corda || pega;
   // fora da ação, as mãos descem e saem da tela
   const baixo = corda ? 0.08 : pega ? 0.2 : -0.75;
   return (
     <>
       <ambientLight intensity={1.5} />
       <directionalLight position={[2, 3, 4]} intensity={2} />
-      {corda && <Toon geo={<cylinderGeometry args={[0.02, 0.02, 3, 8]} />} cor="#c9a66b" pos={[-0.02, -0.45, -1.5]} rot={[1.3, 0, 0.2]} contorno={0.18} />}
-      <Mao pos={[-0.17, -0.5 + baixo + puxa, -0.95]} rot={[0.5, 0, -0.35]} fechada={corda} />
-      <Mao pos={[0.17, -0.54 + baixo - puxa, -1.0]} rot={[0.5, 0, 0.35]} espelho fechada={corda} />
+      {corda && <Toon geo={<cylinderGeometry args={[0.012, 0.012, 2, 8]} />} cor="#c9a66b" pos={[-0.01, -0.3, -0.95]} rot={[1.3, 0, 0.2]} contorno={0.18} />}
+      <Mao pos={[-0.14, -0.34 + (ativa ? baixo * 0.6 : -0.9) + puxa, -0.42]} rot={[0.5, 0, -0.35]} fechada={corda} />
+      <Mao pos={[0.14, -0.36 + (ativa ? baixo * 0.6 : -0.9) - puxa, -0.45]} rot={[0.5, 0, 0.35]} espelho fechada={corda} />
     </>
   );
 };
@@ -249,15 +252,15 @@ const Cena: React.FC<{f: number; t: number}> = ({f, t}) => {
   const lado = interpolate(f, [990, 1030], [0, 1], clamp);
   const voPos: V3 = [-0.4 - lado * 0.8, -1.6 + subida * 1.6, -2.2 + subida * 1.2 + lado * 0.8];
   const lancando = f >= 700 && f < 745;
-  const maoCaique: V3 = [3.15, 2.45, -4.9];
+  const maoCaique: V3 = [2.75, 2.45, -3.5];
   const suaMao: V3 = [0.05, 1.2, 0.1];
   return (
     <>
       <Camera pos={OLHO} alvo={alvo} treme={treme} t={t} />
       <Mundo t={t} onda={onda} racha={racha} />
       <Caique
-        pos={[2.8, 1.05, -5.0]}
-        rot={-0.46}
+        pos={[2.4, 1.05, -3.6]}
+        rot={-0.5}
         t={t}
         fala={falando(f, 'CAÍQUE')}
         susto={f < 100}
@@ -265,8 +268,8 @@ const Cena: React.FC<{f: number; t: number}> = ({f, t}) => {
         bracoE={f < 100 ? [-2.4, -0.3] : [-0.3, 0]}
       />
       <VoLurdinha pos={voPos} rot={0.23 + lado * 1.2} t={t} fala={falando(f, 'VÓ')} susto={f >= 920 && f < 960} />
-      <Cachorro pos={[-3.1, -1.6, 2.9]} rot={2.3} t={t} late={falando(f, 'CACHORRO')} />
-      <Vizinho pos={[4.2, -0.8, 2.2]} rot={-1.9} t={t} fala={falando(f, 'VIZINHO')} />
+      <Cachorro pos={[-2.8, -1.6, 2.5]} rot={2.3} t={t} late={falando(f, 'CACHORRO')} />
+      <Vizinho pos={[3.4, -0.8, 2.0]} rot={-1.9} t={t} fala={falando(f, 'VIZINHO')} />
       {lancando && <Corda a={maoCaique} b={suaMao} barriga={interpolate(f, [700, 745], [1.2, 0.3])} />}
       {f >= 745 && f < 1000 && <Corda a={suaMao} b={[voPos[0], voPos[1] + 1.0, voPos[2] + 0.3]} barriga={0.15} />}
       {f >= 745 && f < 1470 && <Corda a={maoCaique} b={suaMao} barriga={0.35} />}
@@ -280,11 +283,11 @@ export const SobeVoEp01: React.FC = () => {
   const t = f / fps;
   return (
     <AbsoluteFill style={{background: '#8fa3b8'}}>
-      <ThreeCanvas width={width} height={height} camera={{fov: 72, near: 0.05, far: 80, position: OLHO}}>
+      <ThreeCanvas width={width} height={height} camera={{fov: FOV_POV, near: 0.05, far: 80, position: OLHO}}>
         <Cena f={f} t={t} />
       </ThreeCanvas>
       <AbsoluteFill>
-        <ThreeCanvas width={width} height={height} camera={{fov: 72, near: 0.05, far: 10, position: [0, 0, 0]}}>
+        <ThreeCanvas width={width} height={height} camera={{fov: FOV_POV, near: 0.02, far: 10, position: [0, 0, 0]}}>
           <Maos f={f} t={t} />
         </ThreeCanvas>
       </AbsoluteFill>

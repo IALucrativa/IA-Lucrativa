@@ -66,7 +66,7 @@ const Casas: React.FC = () => {
         const x = i * 2.0 + ((k * 7) % 3) * 0.12;
         if (Math.abs(x - VIELA_X) < 1.25) continue; // a viela
         if (fila <= 0 && Math.abs(x) < 2.4) continue; // sua laje e a casa da vó
-        if (fila === 0 && Math.abs(x - 2.8) < 1.4) continue; // laje do Caíque
+        if (fila <= 0 && Math.abs(x - 2.4) < 1.6) continue; // laje do Caíque
         const larg = 1.7 + ((k * 37) % 5) * 0.06;
         const alt = 1.6 + ((k * 13) % 4) * 0.4;
         const base = alturaMorro(z);
@@ -188,13 +188,13 @@ const Barranco: React.FC<{racha: number}> = ({racha}) => {
 // Laje baixa onde fica o portão do cachorro.
 const LajeCachorro: React.FC = () => (
   <group>
-    <Toon geo={Caixa(2.6, 3, 2.6)} cor="#d9667a" pos={[-3.2, -3.1, 2.4]} contorno={0.015} />
+    <Toon geo={Caixa(2.4, 3, 2.4)} cor="#d9667a" pos={[-2.9, -3.1, 2.0]} contorno={0.015} />
   </group>
 );
 
 // Portão onde o cachorro ficou preso (atrás, à esquerda).
 export const Portao: React.FC = () => (
-  <group position={[-3.2, -1.6, 2.4]}>
+  <group position={[-2.9, -1.6, 2.0]}>
     {[-0.6, -0.3, 0, 0.3, 0.6].map((x) => (
       <Toon key={x} geo={Caixa(0.06, 1.2, 0.06)} cor="#5a5560" pos={[x, 0.6, 0]} contorno={0.1} />
     ))}
@@ -208,7 +208,7 @@ export const Portao: React.FC = () => (
 
 // Birosca do vizinho (atrás, à direita).
 export const Birosca: React.FC = () => (
-  <group position={[4.2, -2.6, 2.2]}>
+  <group position={[3.4, -2.6, 2.0]}>
     <Toon geo={Caixa(2.6, 1.8, 2.2)} cor="#e8e1d0" pos={[0, 0.9, 0]} contorno={0.015} />
     <Placa texto="BIROSCA DO DITO" pos={[0, 1.4, 1.12]} larg={2.3} fundo="#d6443a" cor="#ffffff" />
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.05, 1.6]}>
@@ -221,8 +221,8 @@ export const Birosca: React.FC = () => (
 // Laje do Caíque, à frente e à direita.
 const LajeCaique: React.FC = () => (
   <group>
-    <Toon geo={Caixa(2.0, 4.0, 2.0)} cor="#f29e4c" pos={[2.8, -1.1, -5.0]} contorno={0.015} />
-    <Toon geo={Caixa(2.1, 0.2, 2.1)} cor="#c9c2b6" pos={[2.8, 0.95, -5.0]} contorno={0.02} />
+    <Toon geo={Caixa(2.0, 4.0, 2.0)} cor="#f29e4c" pos={[2.4, -1.1, -3.6]} contorno={0.015} />
+    <Toon geo={Caixa(2.1, 0.2, 2.1)} cor="#c9c2b6" pos={[2.4, 0.95, -3.6]} contorno={0.02} />
   </group>
 );
 
