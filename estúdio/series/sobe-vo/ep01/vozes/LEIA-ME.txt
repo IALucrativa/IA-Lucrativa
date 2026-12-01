@@ -1,0 +1,12 @@
+Como gerar as vozes do Ep. 1 no ElevenLabs
+
+Gere UM áudio por arquivo, cada um com a sua voz:
+- 01-NARRADOR.txt  → voz grave e séria, de suspense (pode ser a mesma do Bilhete na Porta).
+- 02-CAIQUE.txt    → voz masculina jovem, gritando, cheia de energia.
+- 03-VO-LURDINHA.txt → voz de senhora idosa, firme e engraçada.
+- 04-VIZINHO.txt   → voz masculina adulta, desesperada.
+
+Deixe as linhas em branco entre as frases: elas viram pausas, e é por elas que eu separo cada fala.
+Mande cada áudio dizendo de qual personagem é.
+
+Efeito do latido: se quiser, gere em "Sound Effects" do ElevenLabs com o texto "cachorro pequeno latindo assustado, 3 segundos". Se não, eu faço um latido simples por código.

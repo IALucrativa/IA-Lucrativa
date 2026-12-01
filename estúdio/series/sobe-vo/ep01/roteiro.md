@@ -1,4 +1,4 @@
-# Ep. 1: "A lama desceu" (roteiro, aguardando aprovação)
+# Ep. 1: "A lama desceu" (roteiro aprovado em 2026-12-01)
 
 - **Duração estimada:** ~75 s. **Vozes:** NARRADOR, CAÍQUE, VÓ LURDINHA (+ latido e grito de socorro).
 - **Começo impactante:** o primeiro segundo já é a lama estourando na viela e o grito.

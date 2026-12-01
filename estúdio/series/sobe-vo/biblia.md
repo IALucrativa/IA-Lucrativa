@@ -1,4 +1,4 @@
-# Bíblia: (nome a decidir) — série nova, criada a partir da referência em `referencias/nova-referencia/`
+# Bíblia: Sobe, Vó! — série nova, criada a partir da referência em `referencias/nova-referencia/`
 
 > Estrutura herdada da referência (pode usar): câmera em primeira pessoa, começo no meio da ação, perigo novo a cada 3–5 s, falas curtas e gritadas com o nome de quem fala, câmera tremendo. Nada da identidade dela foi copiado.
 
