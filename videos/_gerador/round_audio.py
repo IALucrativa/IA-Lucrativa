@@ -16,6 +16,9 @@ for r in meta['rounds']:
     elif th == 'fuga':   # sirene de dois tons chegando + motor
         f2 = np.where((t * 2.2) % 1 < 0.5, 720, 960)
         add(np.sin(2 * np.pi * np.cumsum(f2) / SR) * (0.02 + 0.13 * p ** 1.5) + lp(np.sign(np.sin(2*np.pi*np.cumsum(55+30*p)/SR)), 20) * 0.05, t0)
+    elif th == 'crab':   # mar + garras estalando
+        add(lp(rng.standard_normal(n), 40) * 0.08, t0)
+        add(np.diff(rng.standard_normal(n), prepend=0) * (np.sin(2 * np.pi * np.cumsum(2 + 8 * p) / SR) > 0.97) * 0.4, t0)
     elif th == 'praia':  # mar e onda crescendo
         add(lp(rng.standard_normal(n), 40) * (0.08 + 0.5 * p ** 1.5) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.5 * t)), t0)
     elif th == 'domino': # suspense baixinho (os 'toc' vem dos eventos)
@@ -90,7 +93,7 @@ for r in meta['rounds']:
         add(np.sin(2 * np.pi * f * tm) * np.exp(-tm / 0.02) * 0.08, tb + 0.05 + rng.uniform(0, 0.5))
 for f in meta['events']:
     m = int(0.05 * SR); tm = np.arange(m) / SR
-    add((np.sin(2 * np.pi * ({'prensa':180,'fuga':1568,'refri':220,'bomba':3200,'jacare':140,'micro':3400,'gato':500,'pipoca':2600,'dog':900,'liqui':1200,'chaleira':600,'torra':2200,'pneu':160,'sorvete':1500,'espumante':700,'vulcao':300,'arroz':2400,'privada':170,'chiclete':500,'lapis':3000,'borracha':1800,'caneta':2600,'aviao':600,'foguete':200,'torre':400,'domino':900,'praia':700}.get(th, 2400)) * tm)) * np.exp(-tm / 0.012) * 0.12, f / FPS)
+    add((np.sin(2 * np.pi * ({'prensa':180,'fuga':1568,'refri':220,'bomba':3200,'jacare':140,'micro':3400,'gato':500,'pipoca':2600,'dog':900,'liqui':1200,'chaleira':600,'torra':2200,'pneu':160,'sorvete':1500,'espumante':700,'vulcao':300,'arroz':2400,'privada':170,'chiclete':500,'lapis':3000,'borracha':1800,'caneta':2600,'aviao':600,'foguete':200,'torre':400,'domino':900,'praia':700,'crab':2000}.get(th, 2400)) * tm)) * np.exp(-tm / 0.012) * 0.12, f / FPS)
 to = meta['outro'] / FPS; n = int(0.5 * SR); t = np.arange(n) / SR
 add(lp(rng.standard_normal(n), 30) * np.sin(np.pi * t / 0.5) * 0.6, to)
 a = a / np.max(np.abs(a)) * 0.89
