@@ -214,9 +214,9 @@
   <section style="padding-top:0">
     <h2>Por só R$ 4,90, <span data-art>o</span> <span data-name>João</span> ganha:</h2>
     <ul class="items">
-      <li><span class="ico">🎬</span><div><b>Vídeo personalizado do Papai Noel</b><small>Com o nome, a idade e a foto dele</small></div><span class="check">✓</span></li>
+      <li><span class="ico">🎬</span><div><b>Vídeo personalizado do Papai Noel</b><small>Com o nome, a idade e a foto <span data-pron2>dele</span></small></div><span class="check">✓</span></li>
       <li><span class="ico">📜</span><div><b>Certificado Oficial do Polo Norte</b><small>Lista dos Bem-Comportados, pronto para imprimir</small></div><span class="check">✓</span></li>
-      <li><span class="ico">🎁</span><div><b>O presente que ele pediu</b><small>O Papai Noel fala do presente que ele tanto quer</small></div><span class="check">✓</span></li>
+      <li><span class="ico">🎁</span><div><b>O presente que <span data-pron>ele</span> pediu</b><small>O Papai Noel fala do presente que <span data-pron>ele</span> tanto quer</small></div><span class="check">✓</span></li>
       <li><span class="ico">💬</span><div><b>Chega tudo no seu WhatsApp</b><small>Fácil de mostrar e de guardar para sempre</small></div><span class="check">✓</span></li>
     </ul>
   </section>
@@ -314,7 +314,7 @@
   <!-- URGÊNCIA -->
   <div class="urgency">
     <h2>Essa fase passa rápido 💛</h2>
-    <p style="font-size:.92rem;opacity:.95">Um dia ele vai parar de acreditar. Este ano, deixe o Papai Noel chamar <span data-art>o</span> <span data-name>João</span> pelo nome.</p>
+    <p style="font-size:.92rem;opacity:.95">Um dia <span data-pron>ele</span> vai parar de acreditar. Este ano, deixe o Papai Noel chamar <span data-art>o</span> <span data-name>João</span> pelo nome.</p>
     <div class="countdown" id="countdown">
       <div><b id="cd-d">00</b><small>dias</small></div>
       <div><b id="cd-h">00</b><small>horas</small></div>
@@ -416,6 +416,8 @@ document.querySelectorAll('#generos .chip').forEach(b => b.onclick = () => {
   $('#certArt').textContent = genero === 'f' ? 'uma menina' : 'um menino';
   $('#certEnd').textContent = genero === 'f' ? 'a' : 'o';
   document.querySelectorAll('[data-art]').forEach(el => el.textContent = genero === 'f' ? 'a' : 'o');
+  document.querySelectorAll('[data-pron]').forEach(el => el.textContent = genero === 'f' ? 'ela' : 'ele');
+  document.querySelectorAll('[data-pron2]').forEach(el => el.textContent = genero === 'f' ? 'dela' : 'dele');
 });
 
 function erro(msg){ const e = $('#erro'); e.textContent = msg; e.style.display = msg ? 'block' : 'none'; }
