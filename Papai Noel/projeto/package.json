@@ -6,6 +6,7 @@
     "render": "remotion render"
   },
   "dependencies": {
+    "@fontsource/playfair-display": "^5.2.8",
     "@remotion/cli": "4.0.541",
     "react": "19.3.1",
     "react-dom": "19.3.1",

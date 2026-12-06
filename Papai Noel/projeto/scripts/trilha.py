@@ -1,5 +1,5 @@
 """Trilha original do vídeo: caixinha de música + guizos de trenó + 'plim' nas trocas de cena.
-Tudo sintetizado aqui (sem música de ninguém). Uso: python3 scripts/trilha.py public/trilha.wav"""
+Tudo sintetizado aqui (sem música de ninguém). Uso: python3 scripts/trilha.py public/trilha.wav [trocas em segundos, ex.: 4,13,19,22]"""
 import sys, wave
 import numpy as np
 
@@ -40,7 +40,8 @@ while t < DUR - 1.5:
 nota(hz(84), DUR - 1.4, dur=1.4, vol=0.25)  # acorde final
 nota(hz(79), DUR - 1.4, dur=1.4, vol=0.18)
 nota(hz(76), DUR - 1.4, dur=1.4, vol=0.18)
-for s in (3.0, 12.0, 18.0, 21.0):  # 'plim' nas trocas de cena
+trocas = [float(x) for x in sys.argv[2].split(",")] if len(sys.argv) > 2 else [3.0, 12.0, 18.0, 21.0]
+for s in trocas:  # 'plim' nas trocas de cena
     nota(hz(96), s, dur=0.8, vol=0.18); nota(hz(100), s + 0.06, dur=0.8, vol=0.14)
 
 fade = int(0.8 * SR); mix[-fade:] *= np.linspace(1, 0, fade)
