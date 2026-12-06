@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Recadinho do Noel - artes</title>
+<style>
+body{margin:0;background:#111}
+.a{display:block}
+svg{display:block}
+</style></head><body>
+<div id="artes"></div>
+<script>
+// Artes do perfil "Recadinho do Noel". Noel desenhado aqui (marca própria), nada copiado.
+const F = "Inter, Arial, sans-serif";
+const VERM = '#c8202f', VERM2 = '#e8404c', VERDE = '#1f6b45', VERDE2 = '#2f8c5c', OURO = '#f5c84a', CREME = '#fff6e6', ESC = '#3a1c14';
+
+// Flocos de neve espalhados (posições fixas, para a arte sair sempre igual).
+const neve = (w, h, n, op = 0.7) => {
+  let s = '', seed = 7;
+  const r = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < n; i++) s += `<circle cx="${(r() * w).toFixed(0)}" cy="${(r() * h).toFixed(0)}" r="${(2 + r() * 5).toFixed(1)}" fill="#fff" opacity="${(op * (0.4 + r() * 0.6)).toFixed(2)}"/>`;
+  return s;
+};
+
+// O Noel (rosto, barba e gorro), centrado em (0,0), cabe num círculo de raio ~300.
+const noel = (sorriso = true) => `
+  <g>
+    <!-- barba -->
+    <path d="M-190,10 Q-215,150 -130,240 Q-70,300 0,305 Q70,300 130,240 Q215,150 190,10 Q120,70 0,70 Q-120,70 -190,10 Z" fill="#fff" stroke="#e3d9cc" stroke-width="6"/>
+    <circle cx="-150" cy="150" r="48" fill="#fff"/><circle cx="150" cy="150" r="48" fill="#fff"/>
+    <circle cx="-90" cy="235" r="50" fill="#fff"/><circle cx="90" cy="235" r="50" fill="#fff"/><circle cx="0" cy="262" r="52" fill="#fff"/>
+    <!-- rosto -->
+    <ellipse cx="0" cy="-10" rx="150" ry="140" fill="#f4c7a4"/>
+    <ellipse cx="-88" cy="35" rx="38" ry="26" fill="#ef8f86" opacity="0.65"/>
+    <ellipse cx="88" cy="35" rx="38" ry="26" fill="#ef8f86" opacity="0.65"/>
+    <!-- olhos fechadinhos de sorriso -->
+    <path d="M-80,-15 Q-55,-42 -30,-15" fill="none" stroke="${ESC}" stroke-width="12" stroke-linecap="round"/>
+    <path d="M30,-15 Q55,-42 80,-15" fill="none" stroke="${ESC}" stroke-width="12" stroke-linecap="round"/>
+    <!-- sobrancelhas -->
+    <path d="M-100,-70 Q-60,-95 -20,-75" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/>
+    <path d="M20,-75 Q60,-95 100,-70" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/>
+    <!-- nariz -->
+    <ellipse cx="0" cy="25" rx="30" ry="26" fill="#e9967f"/>
+    <!-- bigode -->
+    <path d="M0,58 Q-40,35 -95,60 Q-120,75 -125,100 Q-80,80 -45,92 Q-15,100 0,80 Q15,100 45,92 Q80,80 125,100 Q120,75 95,60 Q40,35 0,58 Z" fill="#fff" stroke="#e3d9cc" stroke-width="5"/>
+    ${sorriso ? `<path d="M-38,112 Q0,150 38,112 Z" fill="#8b2a2a"/>` : ''}
+    <!-- gorro -->
+    <path d="M-165,-95 Q-150,-280 40,-300 Q190,-305 250,-170 Q270,-120 250,-90 Q205,-170 150,-170 Q160,-120 165,-95 Z" fill="${VERM}"/>
+    <path d="M-60,-270 Q40,-300 140,-260" fill="none" stroke="${VERM2}" stroke-width="18" stroke-linecap="round" opacity="0.6"/>
+    <rect x="-185" y="-130" width="370" height="76" rx="38" fill="#fff" stroke="#e3d9cc" stroke-width="5"/>
+    <circle cx="250" cy="-80" r="48" fill="#fff" stroke="#e3d9cc" stroke-width="5"/>
+  </g>`;
+
+const art = (id, w, h, corpo) => `<div class="a" id="${id}" style="width:${w}px;height:${h}px"><svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">${corpo}</svg></div>`;
+
+const fundoVerm = (w, h) => `<defs><radialGradient id="gv${w}${h}" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="${VERM2}"/><stop offset="1" stop-color="#8e1420"/></radialGradient></defs><rect width="${w}" height="${h}" fill="url(#gv${w}${h})"/>`;
+const fundoVerde = (w, h) => `<defs><radialGradient id="gg${w}${h}" cx="0.5" cy="0.35" r="0.8"><stop offset="0" stop-color="${VERDE2}"/><stop offset="1" stop-color="#0f3d27"/></radialGradient></defs><rect width="${w}" height="${h}" fill="url(#gg${w}${h})"/>`;
+
+const titulo = (x, y, linhas, tam, cor = '#fff') => linhas.map((l, i) =>
+  `<text x="${x}" y="${y + i * tam * 1.12}" font-family="${F}" font-size="${tam}" font-weight="900" text-anchor="middle" fill="${Array.isArray(l) ? OURO : cor}" stroke="#5a0d14" stroke-width="${tam / 7}" paint-order="stroke">${Array.isArray(l) ? l[0] : l}</text>`).join('');
+const texto = (x, y, linhas, tam, cor = CREME) => linhas.map((l, i) =>
+  `<text x="${x}" y="${y + i * tam * 1.35}" font-family="${F}" font-size="${tam}" font-weight="700" text-anchor="middle" fill="${cor}">${l}</text>`).join('');
+const pilula = (x, y, w, t, fundo = OURO, cor = ESC, tam = 40) =>
+  `<rect x="${x - w / 2}" y="${y}" width="${w}" height="${tam * 2}" rx="${tam}" fill="${fundo}"/><text x="${x}" y="${y + tam * 1.35}" font-family="${F}" font-size="${tam}" font-weight="900" text-anchor="middle" fill="${cor}">${t}</text>`;
+const pontos = (n, total, y) => Array.from({length: total}, (_, i) => `<circle cx="${540 - (total - 1) * 20 + i * 40}" cy="${y}" r="10" fill="${i + 1 === n ? OURO : '#ffffff66'}"/>`).join('');
+
+// --- ícones dos destaques (no círculo do meio de 1080x1920) ---
+const icone = {
+  criar: `<rect x="-150" y="-60" width="300" height="200" rx="16" fill="#fff"/><rect x="-170" y="-120" width="340" height="70" rx="14" fill="#fff"/>
+          <rect x="-25" y="-120" width="50" height="260" fill="${VERM}"/>
+          <path d="M0,-120 Q-90,-210 -120,-150 Q-130,-110 0,-120 Z" fill="none" stroke="#fff" stroke-width="24"/>
+          <path d="M0,-120 Q90,-210 120,-150 Q130,-110 0,-120 Z" fill="none" stroke="#fff" stroke-width="24"/>`,
+  depo: `<path d="M0,150 L-150,0 A85,85 0 0 1 0,-110 A85,85 0 0 1 150,0 Z" fill="#fff"/>`,
+  como: `<circle cx="0" cy="0" r="150" fill="none" stroke="#fff" stroke-width="28"/><path d="M-50,-60 L80,0 L-50,60 Z" fill="#fff" stroke="#fff" stroke-width="24" stroke-linejoin="round"/>`,
+  duvidas: `<text x="0" y="95" font-family="${F}" font-size="290" font-weight="900" text-anchor="middle" fill="#fff">?</text>`,
+};
+const destaque = (id, fundo, ic) => art(id, 1080, 1920,
+  `${fundo === 'v' ? fundoVerm(1080, 1920) : fundoVerde(1080, 1920)}${neve(1080, 1920, 90, 0.35)}
+   <circle cx="540" cy="960" r="420" fill="${fundo === 'v' ? '#ffffff1f' : '#ffffff1a'}" stroke="${OURO}" stroke-width="10"/>
+   <g transform="translate(540,960)">${ic}</g>`);
+
+let html = '';
+// 1. Foto de perfil
+html += art('foto-perfil', 1080, 1080, `${fundoVerde(1080, 1080)}${neve(1080, 1080, 70, 0.5)}<g transform="translate(540,575) scale(1.3)">${noel()}</g>`);
+// 2. Destaques
+html += destaque('destaque-criar-video', 'g', icone.criar);
+html += destaque('destaque-depoimentos', 'v', icone.depo);
+html += destaque('destaque-como-funciona', 'g', icone.como);
+html += destaque('destaque-duvidas', 'v', icone.duvidas);
+// 3. Carrossel "Como funciona" (1080x1350, 4 telas)
+const tela = (n, corpo) => art('como-funciona-' + n, 1080, 1350, `${n % 2 ? fundoVerm(1080, 1350) : fundoVerde(1080, 1350)}${neve(1080, 1350, 80, 0.45)}${corpo}${pontos(n, 4, 1290)}${n < 4 ? `<text x="1010" y="1240" font-family="${F}" font-size="34" font-weight="900" text-anchor="end" fill="${OURO}">deslize →</text>` : ''}`);
+const passo = (n) => `<circle cx="540" cy="150" r="70" fill="${OURO}"/><text x="540" y="180" font-family="${F}" font-size="84" font-weight="900" text-anchor="middle" fill="${ESC}">${n}</text>`;
+html += tela(1, `${titulo(540, 190, ['O NOEL VAI', ['FALAR O NOME'], 'DO SEU FILHO'], 92)}
+  <g transform="translate(540,780) scale(0.85)">${noel()}</g>
+  ${pilula(540, 1135, 640, 'VÍDEO PERSONALIZADO 🎅', '#fff', VERM, 38)}`);
+html += tela(2, `${passo(1)}${titulo(540, 340, ['CONTE SOBRE', ['A CRIANÇA']], 92)}
+  ${texto(540, 520, ['Nome, idade, o que ela', 'mais gostou de fazer no ano', 'e o presente que pediu. 🎁'], 46)}
+  <g transform="translate(540,960)"><rect x="-300" y="-170" width="600" height="340" rx="24" fill="${CREME}"/>
+  ${['Nome: Ana', 'Idade: 6 anos', 'Pediu: uma bicicleta'].map((l, i) => `<text x="-250" y="${-80 + i * 90}" font-family="${F}" font-size="46" font-weight="800" fill="${ESC}">${l}</text>`).join('')}</g>`);
+html += tela(3, `${passo(2)}${titulo(540, 340, ['O NOEL GRAVA', ['SÓ PRA ELA']], 92)}
+  ${texto(540, 520, ['Ele chama pelo nome, elogia', 'o ano dela e fala do presente.'], 46)}
+  <g transform="translate(540,960)"><rect x="-260" y="-250" width="520" height="460" rx="40" fill="#1b1b1b"/><rect x="-235" y="-225" width="470" height="410" rx="24" fill="${VERDE2}"/>
+  <g transform="translate(0,-20) scale(0.6)">${noel()}</g>
+  <rect x="-190" y="125" width="380" height="54" rx="27" fill="#000" opacity="0.55"/><text x="0" y="163" font-family="${F}" font-size="34" font-weight="900" text-anchor="middle" fill="#fff">"Oi, Ana! Ho ho ho!"</text></g>`);
+html += tela(4, `${passo(3)}${titulo(540, 340, ['RECEBA E', ['EMOCIONE']], 100)}
+  ${texto(540, 530, ['O vídeo chega no seu celular.', 'É só mostrar e ver a reação. ❤️'], 46)}
+  ${pilula(540, 720, 760, 'PEÇA NO LINK DA BIO 👇', OURO, ESC, 46)}
+  ${texto(540, 870, ['Peça antes do Natal e', 'guarde essa reação pra sempre. 🎄'], 44, '#fff')}
+  <g transform="translate(540,1165)"><rect x="-130" y="-60" width="260" height="150" rx="14" fill="#fff"/><rect x="-150" y="-100" width="300" height="56" rx="12" fill="#fff"/>
+  <rect x="-20" y="-100" width="40" height="190" fill="${VERM}"/>
+  <path d="M0,-100 Q-70,-170 -95,-125 Q-102,-92 0,-100 Z" fill="none" stroke="#fff" stroke-width="18"/><path d="M0,-100 Q70,-170 95,-125 Q102,-92 0,-100 Z" fill="none" stroke="#fff" stroke-width="18"/></g>`);
+document.getElementById('artes').innerHTML = html;
+</script></body></html>
