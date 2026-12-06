@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noel Chamou – Vídeo personalizado do Papai Noel por R$ 4,90</title>
+<meta name="description" content="Seu filho recebe um vídeo do Papai Noel falando o nome, a idade e o presente que ele pediu. Certificado de bom comportamento incluso. Prévia grátis antes de pagar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#c8102e; --red-dark:#8b0a1e; --red-deep:#4a0610;
+    --gold:#f5c542; --gold-dark:#c99a1d;
+    --cream:#fdf6ec; --green:#1fa64a; --green-dark:#15803a;
+    --text:#2b1a1a; --muted:#7a6464; --radius:18px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins',sans-serif;background:var(--red-deep);color:var(--text);line-height:1.5;overflow-x:hidden}
+  .wrap{max-width:480px;margin:0 auto;background:var(--cream);min-height:100vh;position:relative;padding-bottom:96px}
+  section{padding:32px 20px}
+  h2{font-size:1.45rem;font-weight:800;line-height:1.2;text-align:center;margin-bottom:18px;color:var(--red-dark)}
+  .script{font-family:'Great Vibes',cursive;font-weight:400}
+
+  /* neve */
+  .snow{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+  .snow i{position:absolute;top:-10px;color:#fff;opacity:.8;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+
+  /* topo */
+  .topbar{background:var(--red);color:#fff;text-align:center;font-size:.8rem;font-weight:600;padding:8px 12px}
+  .topbar b{color:var(--gold)}
+  .hero{background:radial-gradient(ellipse at top,#a3122a 0%,var(--red-dark) 55%,var(--red-deep) 100%);color:#fff;text-align:center;padding:26px 20px 34px;position:relative;overflow:hidden}
+  .brand{display:inline-flex;align-items:center;gap:6px;background:var(--red);border:2px solid var(--gold);border-radius:999px;padding:4px 14px 4px 8px;font-size:1.25rem;margin-bottom:18px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+  .brand span.script{font-size:1.5rem;line-height:1}
+  .hook{display:inline-block;background:#fff;color:#111;font-weight:700;font-size:1rem;border-radius:10px;padding:6px 12px;line-height:1.35;margin-bottom:6px}
+  .hero h1{font-size:1.75rem;font-weight:900;line-height:1.15;margin:16px 0 10px}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p.sub{opacity:.9;font-size:.95rem;margin-bottom:20px}
+
+  /* "vídeo" de demonstração */
+  .demo{position:relative;border-radius:22px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.45);aspect-ratio:9/12;background:linear-gradient(180deg,#2a0b10,#5a0d18);margin:0 auto 22px;max-width:340px}
+  .demo .lights{position:absolute;inset:0;background:
+     radial-gradient(circle at 12% 18%,#ffd76a 0 3px,transparent 4px),radial-gradient(circle at 30% 8%,#ff8a8a 0 3px,transparent 4px),
+     radial-gradient(circle at 78% 14%,#ffd76a 0 3px,transparent 4px),radial-gradient(circle at 90% 32%,#9effa8 0 3px,transparent 4px),
+     radial-gradient(circle at 8% 44%,#9effa8 0 3px,transparent 4px),radial-gradient(circle at 60% 6%,#ffd76a 0 3px,transparent 4px);
+     animation:twinkle 1.6s ease-in-out infinite alternate}
+  @keyframes twinkle{from{opacity:.4}to{opacity:1}}
+  .demo .santa{position:absolute;left:50%;bottom:-6%;transform:translateX(-50%);font-size:11rem;line-height:1;filter:drop-shadow(0 8px 20px rgba(0,0,0,.5))}
+  .demo .bubble{position:absolute;left:50%;top:12%;transform:translateX(-50%);background:#fff;color:var(--red);font-weight:900;font-size:1.15rem;text-transform:uppercase;border-radius:12px;padding:6px 14px;white-space:nowrap;box-shadow:0 4px 0 var(--red-dark);transition:opacity .3s}
+  .demo .play{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;font-size:.75rem;padding:5px 10px}
+  .seal{position:absolute;right:-6px;top:10px;width:104px;height:104px;border-radius:50%;background:var(--red);border:3px dashed var(--gold);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(12deg);box-shadow:0 6px 16px rgba(0,0,0,.4);font-weight:800;z-index:2}
+  .seal small{font-size:.75rem;color:var(--gold)}
+  .seal strong{font-size:1.35rem;color:var(--gold);line-height:1}
+  .seal span{font-size:.5rem;letter-spacing:.06em}
+
+  /* botões */
+  .btn{display:block;width:100%;border:0;cursor:pointer;background:linear-gradient(180deg,#2bc25b,var(--green));color:#fff;font-family:inherit;font-weight:800;font-size:1.1rem;text-transform:uppercase;padding:16px 18px;border-radius:999px;box-shadow:0 6px 0 var(--green-dark),0 10px 24px rgba(31,166,74,.35);text-align:center;text-decoration:none;line-height:1.2;transition:transform .1s}
+  .btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--green-dark)}
+  .btn.pulse{animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+  .free{display:inline-block;background:#fff;color:#1a1a1a;font-size:.8rem;font-weight:600;border-radius:8px;padding:4px 10px;margin:10px 0 0}
+  .arrow{font-size:1.8rem;color:var(--gold);animation:bounce 1s infinite;display:block;margin-top:4px}
+  @keyframes bounce{50%{transform:translateY(6px)}}
+
+  /* reações */
+  .quote{background:#fff;border-radius:var(--radius);padding:16px;box-shadow:0 4px 14px rgba(139,10,30,.08);margin-bottom:12px;border-left:4px solid var(--gold)}
+  .quote p{font-size:.95rem}
+  .quote .who{font-size:.8rem;color:var(--muted);margin-top:6px;font-weight:600}
+  .stars{color:var(--gold-dark);font-size:.9rem}
+
+  /* o que recebe */
+  .items{list-style:none;display:grid;gap:10px}
+  .items li{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 3px 10px rgba(139,10,30,.07)}
+  .items .ico{font-size:1.8rem;width:44px;height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:center;background:var(--cream);border-radius:12px}
+  .items b{display:block;font-size:.95rem}
+  .items small{color:var(--muted);font-size:.8rem}
+  .check{color:#fff;background:var(--green);border-radius:50%;width:22px;height:22px;flex:0 0 22px;display:flex;align-items:center;justify-content:center;font-size:.8rem;margin-left:auto}
+
+  /* formulário */
+  .form-card{background:#fff;border-radius:24px;padding:22px 18px;box-shadow:0 10px 30px rgba(139,10,30,.15);border:2px solid #f3dede}
+  .form-card .title{text-align:center;color:var(--red);font-size:2rem;margin-bottom:10px}
+  label.q{display:block;font-weight:700;margin:16px 0 8px;font-size:1rem}
+  input[type=text]{width:100%;font-family:inherit;font-size:1rem;padding:12px 14px;border:2px solid #efc9cf;border-radius:12px;outline:none;background:#fffdfa}
+  input[type=text]:focus{border-color:var(--red)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:2px solid #eee;background:#fff;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:600;font-size:.9rem;cursor:pointer;color:#444}
+  .chip.on{background:var(--red);border-color:var(--red);color:#fff}
+  .photo{display:flex;align-items:center;gap:14px;border:2px dashed #efc9cf;border-radius:14px;padding:12px;cursor:pointer}
+  .photo .avatar{width:64px;height:64px;border-radius:50%;background:var(--cream) center/cover;border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex:0 0 64px}
+  .photo input{display:none}
+  .photo span{font-size:.9rem;color:var(--muted)}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:.78rem;color:var(--muted);margin-top:16px}
+  .consent input{margin-top:3px;accent-color:var(--red)}
+
+  /* prévia */
+  .preview{margin-top:22px;display:none}
+  .preview.show{display:block;animation:fadeUp .5s ease}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .wa{background:#e5ddd5;border-radius:18px;padding:12px;margin-bottom:16px}
+  .wa .head{display:flex;align-items:center;gap:8px;background:#075e54;color:#fff;margin:-12px -12px 12px;padding:10px 12px;border-radius:18px 18px 0 0;font-weight:600;font-size:.9rem}
+  .wa .msg{background:#fff;border-radius:0 12px 12px 12px;padding:8px;max-width:88%;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+  .wa .thumb{position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#3a0c14,#7a1020);height:150px;display:flex;align-items:flex-end;justify-content:center;font-size:5.5rem}
+  .wa .thumb::after{content:"▶";position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:1.1rem;display:flex;align-items:center;justify-content:center}
+  .wa .thumb .wm{position:absolute;top:8px;left:8px;font-size:.6rem;color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:6px;letter-spacing:.05em}
+  .wa .txt{font-size:.85rem;margin-top:6px}
+  .wa .time{font-size:.65rem;color:#999;text-align:right}
+
+  .cert{background:#fffaf0;border:6px double var(--red);border-radius:6px;padding:20px 16px;text-align:center;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+  .cert .np{font-size:.7rem;font-weight:800;letter-spacing:.25em;color:var(--muted)}
+  .cert h3{color:var(--red);font-weight:900;font-size:1.35rem;line-height:1.1;margin:4px 0}
+  .cert .list{font-size:.75rem;font-weight:600}
+  .cert .name{font-family:'Great Vibes',cursive;font-size:2.8rem;color:var(--red-dark);margin:6px 0 2px;line-height:1.1}
+  .cert p{font-size:.78rem;max-width:260px;margin:0 auto}
+  .cert .stamp{position:absolute;right:12px;bottom:10px;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle,#ffe58a,var(--gold-dark));display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:800;color:#6b4a00;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  .cert .sign{font-family:'Great Vibes',cursive;font-size:1.3rem;margin-top:8px;color:#333}
+  .print{background:none;border:0;color:var(--red);font-family:inherit;font-weight:700;text-decoration:underline;cursor:pointer;margin:10px auto 0;display:block;font-size:.85rem}
+
+  /* oferta */
+  .offer{background:linear-gradient(180deg,var(--red-dark),var(--red-deep));color:#fff;text-align:center;border-radius:24px;padding:24px 18px;margin-top:22px}
+  .tag{display:inline-block;position:relative;background:var(--red);border:3px solid var(--gold);border-radius:12px 40px 40px 12px;padding:6px 44px 6px 22px;transform:rotate(-3deg);margin:8px 0 14px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+  .tag::after{content:"";position:absolute;right:16px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--red-deep);border:2px solid var(--gold)}
+  .tag small{display:block;font-weight:800;color:var(--gold);font-size:.9rem;line-height:1}
+  .tag strong{font-size:2.3rem;font-weight:900;color:var(--gold);line-height:1.1}
+  .old{text-decoration:line-through;opacity:.6;font-size:.85rem}
+  .bumps{text-align:left;display:grid;gap:10px;margin:16px 0}
+  .bump{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.08);border:2px dashed var(--gold);border-radius:14px;padding:12px;cursor:pointer;font-size:.85rem}
+  .bump input{margin-top:4px;width:18px;height:18px;accent-color:var(--gold);flex:0 0 18px}
+  .bump b{color:var(--gold)}
+  .total{font-size:1rem;margin:6px 0 14px}
+  .total b{font-size:1.3rem;color:var(--gold)}
+  .safe{font-size:.75rem;opacity:.8;margin-top:12px}
+
+  /* como funciona */
+  .steps{counter-reset:s;display:grid;gap:12px}
+  .step{display:flex;gap:12px;align-items:flex-start}
+  .step::before{counter-increment:s;content:counter(s);flex:0 0 34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--gold)}
+  .step p{font-size:.92rem;padding-top:5px}
+
+  /* faq */
+  details{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:0 3px 10px rgba(139,10,30,.06)}
+  summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;font-size:.95rem}
+  summary::after{content:"+";color:var(--red);font-size:1.3rem;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{font-size:.88rem;color:#555;margin-top:8px}
+
+  .urgency{background:var(--red);color:#fff;text-align:center;padding:24px 20px}
+  .urgency h2{color:#fff}
+  .countdown{display:flex;justify-content:center;gap:8px;margin:12px 0 18px}
+  .countdown div{background:rgba(0,0,0,.25);border:1px solid var(--gold);border-radius:10px;padding:6px 10px;min-width:62px}
+  .countdown b{display:block;font-size:1.5rem;color:var(--gold);line-height:1.1}
+  .countdown small{font-size:.65rem;text-transform:uppercase;letter-spacing:.06em}
+
+  footer{text-align:center;font-size:.72rem;color:var(--muted);padding:24px 20px 10px}
+  footer a{color:var(--muted)}
+
+  .sticky{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;padding:10px 14px 14px;background:linear-gradient(180deg,rgba(253,246,236,0),var(--cream) 30%);z-index:40;transition:transform .3s}
+  .sticky.hide{transform:translate(-50%,120%)}
+  .sticky .btn{font-size:1rem;padding:14px}
+
+  @media print{
+    body *{visibility:hidden}
+    .cert,.cert *{visibility:visible}
+    .cert{position:fixed;left:0;top:0;width:100%;border-width:10px;padding:60px 40px}
+    .cert .name{font-size:5rem}
+    .cert h3{font-size:2.4rem}
+    .cert p{max-width:none;font-size:1.1rem}
+  }
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<div class="wrap">
+  <div class="topbar">🎄 Pedidos para o Natal 2026 encerram em <b id="daysLeft">poucos dias</b> 🎄</div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="brand">🎅 <span class="script">Noel Chamou</span></div><br>
+    <span class="hook">o <span data-name>João</span> não acreditava no Papai Noel…</span><br>
+    <span class="hook">até ouvir o nome dele 😮</span>
+
+    <h1>Um vídeo do <em>Papai Noel</em> falando o nome, a idade e o presente do seu filho</h1>
+    <p class="sub">Você preenche em 1 minuto. Ele recebe uma lembrança para a vida toda.</p>
+
+    <div class="demo" id="demo">
+      <div class="lights"></div>
+      <div class="seal"><small>SÓ</small><strong>R$4,90</strong><span>NOEL CHAMOU</span></div>
+      <div class="bubble" id="bubble">Olá, João!</div>
+      <div class="santa">🎅</div>
+      <div class="play">▶ exemplo</div>
+    </div>
+
+    <a href="#criar" class="btn pulse">Quero o vídeo do <span data-name>João</span></a>
+    <span class="free">✓ Prévia grátis antes de pagar</span>
+  </header>
+
+  <!-- REAÇÕES -->
+  <section>
+    <h2>"Mãe, ele falou meu nome!" 🥹</h2>
+    <!-- ATENÇÃO: os depoimentos abaixo são MODELOS. Troque por depoimentos reais de clientes (com autorização) antes de anunciar. -->
+    <p style="text-align:center;font-size:.75rem;color:var(--muted);margin:-8px 0 12px">[modelo – substituir por depoimentos reais]</p>
+    <div class="quote"><div class="stars">★★★★★</div><p>Meu filho de 5 anos ficou parado olhando o celular e depois saiu correndo pra me abraçar. Chorei junto.</p><div class="who">— Mãe do Pedro, 5 anos</div></div>
+    <div class="quote"><div class="stars">★★★★★</div><p>Quando o Papai Noel falou da boneca que ela pediu, ela gritou! Imprimi o certificado e colei na geladeira.</p><div class="who">— Mãe da Alice, 4 anos</div></div>
+    <div class="quote"><div class="stars">★★★★★</div><p>Fiz para os dois irmãos. Melhor R$ 4,90 que já gastei.</p><div class="who">— Mãe do Davi e da Sofia</div></div>
+  </section>
+
+  <!-- O QUE RECEBE -->
+  <section style="padding-top:0">
+    <h2>Por só R$ 4,90, o <span data-name>João</span> ganha:</h2>
+    <ul class="items">
+      <li><span class="ico">🎬</span><div><b>Vídeo personalizado do Papai Noel</b><small>Com o nome, a idade e a foto dele</small></div><span class="check">✓</span></li>
+      <li><span class="ico">📜</span><div><b>Certificado Oficial do Polo Norte</b><small>Lista dos Bem-Comportados, pronto para imprimir</small></div><span class="check">✓</span></li>
+      <li><span class="ico">🎁</span><div><b>O presente que ele pediu</b><small>O Papai Noel fala do presente que ele tanto quer</small></div><span class="check">✓</span></li>
+      <li><span class="ico">💬</span><div><b>Chega tudo no seu WhatsApp</b><small>Fácil de mostrar e de guardar para sempre</small></div><span class="check">✓</span></li>
+    </ul>
+  </section>
+
+  <!-- FORMULÁRIO + PRÉVIA -->
+  <section id="criar" style="padding-top:8px">
+    <div class="form-card">
+      <div class="title script">Noel Chamou</div>
+
+      <label class="q" for="nome">Como a criança se chama?</label>
+      <input type="text" id="nome" maxlength="20" placeholder="Ex.: João" autocomplete="off">
+
+      <label class="q">Quantos anos ela tem?</label>
+      <div class="chips" id="idades"></div>
+
+      <label class="q" for="presente">Qual presente ela pediu?</label>
+      <input type="text" id="presente" maxlength="40" placeholder="Ex.: caminhão de bombeiro">
+
+      <label class="q">Foto da criança</label>
+      <label class="photo">
+        <div class="avatar" id="avatar">📷</div>
+        <span id="photoTxt">Toque para enviar uma foto do rosto</span>
+        <input type="file" id="foto" accept="image/*">
+      </label>
+
+      <label class="consent">
+        <input type="checkbox" id="consent">
+        <span>Sou pai, mãe ou responsável legal e autorizo o uso da foto e dos dados apenas para criar o vídeo. Os dados são apagados após a entrega (LGPD).</span>
+      </label>
+
+      <button class="btn" id="gerar" style="margin-top:18px">Ver prévia grátis</button>
+
+      <div class="preview" id="preview">
+        <h2 style="margin:6px 0 14px">Olha como vai ficar! 👇</h2>
+
+        <div class="wa">
+          <div class="head">🎅 Papai Noel ✓</div>
+          <div class="msg">
+            <div class="thumb"><span class="wm">PRÉVIA • NOEL CHAMOU</span>🎅</div>
+            <div class="txt">🎄 O vídeo do Papai Noel para o <b data-name>João</b> está prontinho!</div>
+            <div class="time">20:41 ✓✓</div>
+          </div>
+        </div>
+
+        <div class="cert" id="cert">
+          <div class="np">POLO NORTE</div>
+          <h3>CERTIFICADO<br>OFICIAL</h3>
+          <div class="list">Lista dos Bem-Comportados</div>
+          <div class="name" data-name>João</div>
+          <p>é <span id="certArt">um menino</span> muito bem-comportad<span id="certEnd">o</span><span id="certAge"></span> e está na lista do Natal de 2026!</p>
+          <div class="sign">Papai Noel</div>
+          <div class="stamp">2026</div>
+        </div>
+        <button class="print" onclick="window.print()">🖨️ Ver certificado em tela cheia para imprimir</button>
+      </div>
+    </div>
+
+    <!-- OFERTA -->
+    <div class="offer" id="oferta">
+      <div class="old" style="text-decoration:none">Oferta de Natal</div>
+      <div class="tag"><small>SÓ</small><strong>R$ 4,90</strong></div>
+
+      <div class="bumps">
+        <label class="bump"><input type="checkbox" data-price="4.90"><span><b>+ Irmão ou irmã (R$ 4,90)</b><br>Mais um vídeo personalizado para outra criança.</span></label>
+        <label class="bump"><input type="checkbox" data-price="7.90"><span><b>+ Kit Polo Norte para imprimir (R$ 7,90)</b><br>Carta-resposta do Noel, passaporte mágico e 10 atividades de Natal.</span></label>
+        <label class="bump"><input type="checkbox" data-price="14.90"><span><b>+ Ligação do Noel na noite de 24/12 (R$ 14,90)</b><br>Áudio surpresa do Papai Noel dizendo que já está a caminho.</span></label>
+      </div>
+
+      <div class="total">Total: <b id="total">R$ 4,90</b></div>
+      <button class="btn pulse" id="comprar">Garanta o vídeo do <span data-name>João</span></button>
+      <span class="free">✓ Prévia grátis antes de pagar</span>
+      <div class="safe">🔒 Pagamento via Pix ou cartão • Entrega no WhatsApp</div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section style="padding-top:8px">
+    <h2>Como funciona</h2>
+    <div class="steps">
+      <div class="step"><p>Você preenche o <b>nome, a idade, a foto e o presente</b> da criança.</p></div>
+      <div class="step"><p>Vê a <b>prévia grátis</b> e confirma o pedido.</p></div>
+      <div class="step"><p>O vídeo e o certificado chegam <b>no seu WhatsApp</b>.</p></div>
+      <div class="step"><p>Você mostra e <b>registra a reação</b>, uma lembrança para guardar.</p></div>
+    </div>
+  </section>
+
+  <!-- URGÊNCIA -->
+  <div class="urgency">
+    <h2>Essa fase passa rápido 💛</h2>
+    <p style="font-size:.92rem;opacity:.95">Um dia ele vai parar de acreditar. Este ano, deixe o Papai Noel chamar o <span data-name>João</span> pelo nome.</p>
+    <div class="countdown" id="countdown">
+      <div><b id="cd-d">00</b><small>dias</small></div>
+      <div><b id="cd-h">00</b><small>horas</small></div>
+      <div><b id="cd-m">00</b><small>min</small></div>
+    </div>
+    <a href="#criar" class="btn">Criar o vídeo agora</a>
+    <span class="arrow" style="margin-top:8px">⬆</span>
+  </div>
+
+  <!-- FAQ -->
+  <section>
+    <h2>Dúvidas frequentes</h2>
+    <details><summary>Em quanto tempo recebo o vídeo?</summary><p>Na maioria dos casos, em poucos minutos depois da confirmação do pagamento, direto no seu WhatsApp. Em dias de muito movimento, em até 24 horas.</p></details>
+    <details><summary>Posso ver antes de pagar?</summary><p>Sim! Você vê uma prévia grátis com o nome da criança e o certificado antes de concluir o pedido.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Se não ficar satisfeito, devolvemos 100% do valor.</p></details>
+    <details><summary>O que acontece com a foto do meu filho?</summary><p>A foto é usada só para montar o vídeo e é apagada após a entrega. Não usamos nenhuma imagem em divulgação sem autorização por escrito.</p></details>
+    <details><summary>Funciona para qualquer idade?</summary><p>Sim. O vídeo é ideal para crianças de 2 a 10 anos, e a fala do Papai Noel se adapta à idade informada.</p></details>
+  </section>
+
+  <footer>
+    Noel Chamou © 2026 • Vídeos personalizados de Natal<br>
+    Personagem e voz criados para a marca. Não temos vínculo com nenhuma empresa ou personagem de terceiros.<br>
+    <a href="#">Termos de uso</a> • <a href="#">Política de privacidade (LGPD)</a>
+  </footer>
+
+  <div class="sticky" id="sticky"><a href="#criar" class="btn">🎅 Garanta o vídeo do <span data-name>João</span> • R$ 4,90</a></div>
+</div>
+
+<script>
+/* ===== CONFIGURAÇÃO =====
+   Troque pelo link do seu checkout (Kiwify, Cakto, Mercado Pago etc.).
+   Os dados do formulário são enviados como parâmetros na URL. */
+const CHECKOUT_URL = "https://seu-checkout.com/noel-chamou";
+const EXEMPLO = "João";
+const NATAL = new Date("2026-12-24T23:59:59-03:00");
+
+const $ = s => document.querySelector(s);
+const nomeEl = $('#nome');
+let idade = 5;
+
+function nomeAtual(){
+  const n = nomeEl.value.trim();
+  return n ? n.charAt(0).toUpperCase() + n.slice(1) : EXEMPLO;
+}
+function atualizarNome(){
+  const n = nomeAtual();
+  document.querySelectorAll('[data-name]').forEach(el => el.textContent = n);
+  $('#bubble').textContent = 'Olá, ' + n + '!';
+}
+nomeEl.addEventListener('input', atualizarNome);
+
+/* idades */
+const idades = $('#idades');
+[2,3,4,5,6,7,8,9,10].forEach(i => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'chip' + (i === idade ? ' on' : '');
+  b.textContent = i + ' anos';
+  b.onclick = () => { idade = i; idades.querySelectorAll('.chip').forEach(c => c.classList.remove('on')); b.classList.add('on'); };
+  idades.appendChild(b);
+});
+
+/* foto (só pré-visualização local, nada é enviado) */
+$('#foto').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const url = URL.createObjectURL(f);
+  const av = $('#avatar'); av.style.backgroundImage = `url(${url})`; av.textContent = '';
+  $('#photoTxt').textContent = 'Foto adicionada ✓';
+});
+
+/* balão do vídeo de exemplo */
+const falas = () => ['Olá, ' + nomeAtual() + '!', 'Eu sei que você tem ' + idade + ' anos!', ($('#presente').value.trim() || 'Caminhão de bombeiro') + '!', 'Você está na minha lista! 🎁'];
+let fi = 0;
+setInterval(() => {
+  const b = $('#bubble'); b.style.opacity = 0;
+  setTimeout(() => { fi = (fi + 1) % 4; b.textContent = falas()[fi]; b.style.opacity = 1; }, 300);
+}, 2200);
+
+/* prévia */
+$('#gerar').addEventListener('click', () => {
+  if (!nomeEl.value.trim()) { nomeEl.focus(); nomeEl.style.borderColor = 'var(--red)'; nomeEl.placeholder = 'Digite o nome da criança 🎅'; return; }
+  if (!$('#consent').checked) { alert('Para criar a prévia, confirme a autorização do responsável.'); return; }
+  atualizarNome();
+  $('#certAge').textContent = ', de ' + idade + ' anos,';
+  $('#preview').classList.add('show');
+  $('#preview').scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+/* menino/menina no certificado (heurística simples pela última letra) */
+nomeEl.addEventListener('input', () => {
+  const n = nomeEl.value.trim().toLowerCase();
+  const fem = /a$/.test(n) && !/(luca|joshua|nicolas)$/.test(n);
+  $('#certArt').textContent = fem ? 'uma menina' : 'um menino';
+  $('#certEnd').textContent = fem ? 'a' : 'o';
+});
+
+/* extras e total */
+const bumps = document.querySelectorAll('.bump input');
+function total(){ let t = 4.90; bumps.forEach(b => { if (b.checked) t += +b.dataset.price; }); return t; }
+bumps.forEach(b => b.addEventListener('change', () => { $('#total').textContent = 'R$ ' + total().toFixed(2).replace('.', ','); }));
+
+/* comprar */
+$('#comprar').addEventListener('click', () => {
+  if (!nomeEl.value.trim()) { document.getElementById('criar').scrollIntoView({behavior:'smooth'}); nomeEl.focus(); return; }
+  const extras = [...bumps].map((b, i) => b.checked ? i + 1 : null).filter(Boolean).join(',');
+  const p = new URLSearchParams({ nome: nomeAtual(), idade, presente: $('#presente').value.trim(), extras, total: total().toFixed(2) });
+  window.location.href = CHECKOUT_URL + '?' + p.toString();
+});
+
+/* contagem regressiva */
+function tick(){
+  let ms = Math.max(0, NATAL - new Date());
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+  $('#cd-d').textContent = String(d).padStart(2, '0');
+  $('#cd-h').textContent = String(h).padStart(2, '0');
+  $('#cd-m').textContent = String(m).padStart(2, '0');
+  $('#daysLeft').textContent = d > 1 ? d + ' dias' : d === 1 ? '1 dia' : 'poucas horas';
+}
+tick(); setInterval(tick, 30000);
+
+/* barra fixa some quando o formulário/oferta está na tela */
+const sticky = $('#sticky');
+new IntersectionObserver(es => es.forEach(e => sticky.classList.toggle('hide', e.isIntersecting)), {threshold:.15})
+  .observe(document.getElementById('criar'));
+
+/* neve */
+const snow = $('#snow');
+for (let i = 0; i < 22; i++) {
+  const f = document.createElement('i'); f.textContent = '❄';
+  f.style.left = Math.random() * 100 + '%';
+  f.style.fontSize = (8 + Math.random() * 10) + 'px';
+  f.style.animationDuration = (7 + Math.random() * 8) + 's';
+  f.style.animationDelay = (-Math.random() * 15) + 's';
+  snow.appendChild(f);
+}
+</script>
+</body>
+</html>
