@@ -1,5 +1,22 @@
 # Montagem final no CapCut (≈40s, 9:16)
 
+> **Versão animada pronta:** `anuncio-completo-sem-audio.mp4` (40s) já junta as 4 cenas em estilo desenho:
+> `1-abertura-animada.mp4` (10s) + `2-oferta.mp4` (17s) + `3-emocao-animada.mp4` (5s) + `4-cta.mp4` (8s).
+> No CapCut, basta colocar os áudios do ElevenLabs nos tempos abaixo, mais a trilha.
+>
+> | Áudio | Começa em |
+> |---|---|
+> | `1a-noel.mp3` | 0,2s |
+> | `1b-crianca-1.mp3` | 3,5s |
+> | `1c-crianca-2.mp3` | 7,8s |
+> | `2-narracao-oferta.mp3` | 10s |
+> | `3-narracao-emocao.mp3` | 27,2s |
+> | `4-narracao-cta.mp3` | 32,3s |
+>
+> A boca dos personagens mexe em tempos fixos. Se o áudio ficar mais rápido ou mais lento, ajuste as janelas `NOEL_FALA` e `CRIANCA_FALA` em `render/cenas-animadas.js` e rode `node render.js` de novo.
+>
+> O guia abaixo serve para a versão com vídeos realistas (HeyGen/Kling).
+
 ## Arquivos
 
 | Arquivo | O que é | Status |

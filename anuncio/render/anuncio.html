@@ -111,6 +111,7 @@ html,body{width:720px;height:1280px;overflow:hidden;font-family:P,sans-serif;bac
 </head>
 <body>
 <div id="stage"></div>
+<script src="cenas-animadas.js"></script>
 <script>
 /* ======= CONFIGURAÇÃO — troque aqui ======= */
 const CFG = {
@@ -244,6 +245,7 @@ window.setT=function(t){
       e.style.left=(360+Math.cos(a)*r)+'px';e.style.top=(475+Math.sin(a)*r*.6)+'px';e.style.opacity=(.4+.6*Math.abs(Math.sin(t*3+i)))*seg(t,.6,1)});
   }
 };
+if(window.EXTRA&&EXTRA[scene]){st.innerHTML=EXTRA[scene].html();window.setT=t=>EXTRA[scene].update(t);}
 setT(0);
 </script>
 </body>
