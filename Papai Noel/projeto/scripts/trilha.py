@@ -3,7 +3,8 @@ Tudo sintetizado aqui (sem música de ninguém). Uso: python3 scripts/trilha.py 
 import sys, wave
 import numpy as np
 
-SR, DUR = 48000, 25.0
+SR = 48000
+DUR = float(sys.argv[3]) if len(sys.argv) > 3 else 25.0
 n = int(SR * DUR)
 mix = np.zeros(n)
 rng = np.random.default_rng(3)
