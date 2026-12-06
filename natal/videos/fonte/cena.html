@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<style>
+@font-face{font-family:P;font-weight:900;src:url(fonts/Poppins-Black.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(fonts/Poppins-ExtraBold.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(fonts/Poppins-SemiBold.ttf)}
+@font-face{font-family:GV;src:url(fonts/GreatVibes-Regular.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:720px;height:1280px;overflow:hidden;background:#000;font-family:P,'Noto Color Emoji',sans-serif}
+#stage{position:relative;width:720px;height:1280px;overflow:hidden}
+.abs{position:absolute}
+#bg{inset:-30px;background:radial-gradient(ellipse at 50% 35%,#6a1420 0%,#3a0a12 45%,#160306 100%)}
+#bokeh{inset:0}
+#bokeh i{position:absolute;border-radius:50%;filter:blur(7px)}
+#tree{left:-40px;bottom:120px;width:300px;filter:blur(3px)}
+#tree2{right:-60px;bottom:180px;width:260px;filter:blur(5px);opacity:.8}
+#santa{left:60px;width:600px;transform-origin:300px 700px}
+#dim{inset:0;background:linear-gradient(180deg,rgba(20,3,6,0) 40%,rgba(20,3,6,.88) 62%,rgba(20,3,6,.95) 100%);opacity:0}
+.pill{left:50%;top:44px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#c8102e;border:3px solid #f5c542;border-radius:999px;padding:4px 22px 6px 12px;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.45);white-space:nowrap}
+.pill b{font-family:GV;font-weight:400;font-size:40px;line-height:1}
+.pill span{font-size:30px}
+#headline{left:50%;top:124px;background:#fff;color:#111;font-weight:800;font-size:29px;border-radius:14px;padding:8px 18px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+#cap{left:0;right:0;text-align:center;padding:0 40px}
+#cap span{display:inline-block;font-weight:900;font-size:50px;line-height:1.12;text-transform:uppercase;color:#fff;-webkit-text-stroke:10px #b00d26;paint-order:stroke fill;text-shadow:0 6px 0 #6d0715,0 10px 22px rgba(0,0,0,.5)}
+#cap em{font-style:normal;color:#ffd447}
+.seal{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0263f,#9c0b20);border:4px dashed #f5c542;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 0 6px #b30f27}
+.seal small{font-size:22px;color:#f5c542;line-height:1}
+.seal strong{font-size:36px;color:#f5c542;line-height:1.05}
+.seal span{font-size:11px;letter-spacing:.08em;font-weight:800}
+.notif{left:30px;right:30px;top:200px;background:rgba(255,255,255,.97);border-radius:26px;padding:16px 20px;display:flex;gap:16px;align-items:center;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.notif .ic{width:72px;height:72px;border-radius:18px;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:44px;flex:0 0 72px}
+.notif .t{font-size:22px;color:#666;font-weight:600}
+.notif .m{font-size:27px;color:#111;font-weight:800;line-height:1.25}
+.lista{right:24px;top:560px;width:330px;background:#fff8e7;border-radius:10px;padding:20px 24px 22px;box-shadow:0 16px 40px rgba(0,0,0,.55);border:4px solid #c8102e}
+.lista h4{font-weight:900;color:#c8102e;font-size:24px;text-align:center;line-height:1.1;margin-bottom:10px}
+.lista div{font-family:GV;font-size:42px;color:#3a1a1a;line-height:1.1;display:flex;justify-content:space-between;align-items:center}
+.lista div i{font-style:normal;font-family:P;font-size:26px;color:#1fa64a;font-weight:900}
+.lista .q{color:#c8102e}
+.lista .q i{color:#c8102e}
+.stamp{left:50%;top:735px;border:8px solid #e01b3a;color:#e01b3a;font-weight:900;font-size:58px;padding:2px 26px;border-radius:16px;background:rgba(255,255,255,.92);white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+/* final */
+.tag{left:50%;display:flex;flex-direction:column;align-items:flex-start;background:linear-gradient(180deg,#e0263f,#a50d22);border:5px solid #f5c542;border-radius:22px 90px 90px 22px;padding:14px 120px 18px 46px;box-shadow:0 18px 40px rgba(0,0,0,.5);white-space:nowrap}
+.tag::after{content:"";position:absolute;right:40px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:#3a0a12;border:4px solid #f5c542}
+.tag small{font-weight:900;color:#ffd447;font-size:38px;line-height:1}
+.tag strong{font-weight:900;color:#ffd447;font-size:96px;line-height:1;letter-spacing:-1px}
+.tag .shine{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.tag .shine::before{content:"";position:absolute;top:-20%;bottom:-20%;width:70px;left:var(--sx,-120px);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg)}
+.check{left:60px;right:60px;background:#fff;border-radius:18px;padding:14px 20px;display:flex;align-items:center;gap:16px;font-weight:800;font-size:31px;color:#222;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.check i{font-style:normal;width:44px;height:44px;border-radius:50%;background:#1fa64a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;flex:0 0 44px}
+.check span{font-size:36px}
+.free{left:50%;background:#fff;color:#111;font-weight:800;font-size:30px;border-radius:12px;padding:8px 20px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.free b{color:#1fa64a}
+.btn{left:50%;background:linear-gradient(180deg,#34cf66,#1fa64a);color:#fff;font-weight:900;font-size:38px;line-height:1.15;text-align:center;border-radius:999px;padding:22px 50px;border:4px solid #fff;box-shadow:0 10px 0 #127a35,0 18px 40px rgba(31,166,74,.5);white-space:nowrap}
+.arrow{left:50%;font-size:90px;color:#ffd447;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));font-weight:900}
+.spark{position:absolute;color:#ffe38a;font-size:26px;text-shadow:0 0 12px #ffd447}
+</style></head>
+<body><div id="stage">
+  <div id="bg" class="abs"></div>
+  <div id="bokeh" class="abs"></div>
+  <svg id="tree" class="abs" viewBox="0 0 300 520"></svg>
+  <svg id="tree2" class="abs" viewBox="0 0 300 520"></svg>
+
+  <!-- ================= PAPAI NOEL ================= -->
+  <svg id="santa" class="abs" viewBox="0 0 600 800">
+    <defs>
+      <radialGradient id="skin" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#ffd9bf"/><stop offset="1" stop-color="#eeb08e"/></radialGradient>
+      <linearGradient id="suit" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d72034"/><stop offset="1" stop-color="#8e0c1e"/></linearGradient>
+      <linearGradient id="hat" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e3263b"/><stop offset="1" stop-color="#99101f"/></linearGradient>
+      <radialGradient id="fur" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".75" stop-color="#f1f3f6"/><stop offset="1" stop-color="#d9dee5"/></radialGradient>
+      <radialGradient id="cheek"><stop offset="0" stop-color="#ff7d7d" stop-opacity=".65"/><stop offset="1" stop-color="#ff7d7d" stop-opacity="0"/></radialGradient>
+    </defs>
+    <!-- corpo -->
+    <g id="body">
+      <path d="M20 800 C30 690 70 610 150 585 C220 565 380 565 450 585 C530 610 570 690 580 800 Z" fill="url(#suit)"/>
+      <path d="M150 585 C120 640 105 720 100 800" stroke="#7a0a19" stroke-width="6" fill="none" opacity=".5"/>
+      <path d="M450 585 C480 640 495 720 500 800" stroke="#7a0a19" stroke-width="6" fill="none" opacity=".5"/>
+      <rect x="262" y="600" width="76" height="210" rx="30" fill="url(#fur)"/>
+      <circle cx="300" cy="700" r="9" fill="#2a2a2a"/><circle cx="300" cy="760" r="9" fill="#2a2a2a"/>
+    </g>
+    <g id="head">
+      <!-- gorro (parte de trás / ponta) -->
+      <path id="hatcone" d="M150 215 C165 95 290 25 405 55 C470 72 515 130 540 250 L505 262 C480 175 455 140 430 130 L450 215 Z" fill="url(#hat)"/>
+      <!-- orelhas -->
+      <ellipse cx="163" cy="315" rx="22" ry="34" fill="#efb595"/><ellipse cx="437" cy="315" rx="22" ry="34" fill="#efb595"/>
+      <!-- rosto -->
+      <ellipse cx="300" cy="305" rx="140" ry="150" fill="url(#skin)"/>
+      <!-- barba -->
+      <g id="beard" fill="url(#fur)">
+        <path d="M158 300 C150 420 175 560 230 625 C262 662 338 662 370 625 C425 560 450 420 442 300 C430 360 400 395 380 400 C340 372 260 372 220 400 C200 395 170 360 158 300 Z"/>
+        <circle cx="190" cy="470" r="52"/><circle cx="410" cy="470" r="52"/>
+        <circle cx="215" cy="545" r="55"/><circle cx="385" cy="545" r="55"/>
+        <circle cx="255" cy="605" r="52"/><circle cx="345" cy="605" r="52"/>
+        <circle cx="300" cy="625" r="55"/><circle cx="175" cy="395" r="40"/><circle cx="425" cy="395" r="40"/>
+        <path d="M240 600 q20 25 10 50 M300 610 q10 25 0 45 M360 600 q-20 25 -10 50 M205 520 q0 30 15 45 M395 520 q0 30 -15 45" stroke="#d3d9e1" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </g>
+      <!-- boca -->
+      <g id="mouth">
+        <ellipse id="mo" cx="300" cy="432" rx="40" ry="10" fill="#5e0d19"/>
+        <ellipse id="tongue" cx="300" cy="440" rx="24" ry="6" fill="#e2677a"/>
+        <rect id="teeth" x="276" y="424" width="48" height="9" rx="4" fill="#fff"/>
+      </g>
+      <!-- bigode -->
+      <g id="stache" fill="url(#fur)">
+        <path d="M300 395 C270 375 230 380 205 400 C185 415 170 432 150 430 C175 455 225 445 255 425 C275 412 292 410 300 412 Z"/>
+        <path d="M300 395 C330 375 370 380 395 400 C415 415 430 432 450 430 C425 455 375 445 345 425 C325 412 308 410 300 412 Z"/>
+      </g>
+      <!-- nariz e bochechas -->
+      <circle cx="205" cy="345" r="40" fill="url(#cheek)"/><circle cx="395" cy="345" r="40" fill="url(#cheek)"/>
+      <ellipse cx="300" cy="350" rx="30" ry="25" fill="#ec9a83"/><ellipse cx="292" cy="342" rx="10" ry="7" fill="#fff" opacity=".45"/>
+      <!-- olhos -->
+      <g id="eyes">
+        <g id="eyeL"><ellipse cx="250" cy="298" rx="14" ry="17" fill="#2b1a14"/><circle cx="255" cy="291" r="5" fill="#fff"/></g>
+        <g id="eyeR"><ellipse cx="350" cy="298" rx="14" ry="17" fill="#2b1a14"/><circle cx="355" cy="291" r="5" fill="#fff"/></g>
+      </g>
+      <!-- óculos -->
+      <g fill="none" stroke="#c9a04a" stroke-width="5">
+        <circle cx="250" cy="300" r="36"/><circle cx="350" cy="300" r="36"/><path d="M286 296 Q300 286 314 296"/>
+        <path d="M214 292 L170 280"/><path d="M386 292 L430 280"/>
+      </g>
+      <!-- sobrancelhas -->
+      <g id="brows" fill="#fbfbfb">
+        <path d="M205 255 C215 232 255 225 285 242 C270 248 240 245 215 262 Z"/>
+        <path d="M395 255 C385 232 345 225 315 242 C330 248 360 245 385 262 Z"/>
+      </g>
+      <!-- faixa de pelo do gorro -->
+      <g fill="url(#fur)">
+        <rect x="128" y="168" width="344" height="78" rx="39"/>
+        <circle cx="150" cy="205" r="34"/><circle cx="450" cy="205" r="34"/>
+      </g>
+      <!-- pompom -->
+      <circle id="pom" cx="530" cy="262" r="36" fill="url(#fur)"/>
+    </g>
+  </svg>
+
+  <div id="dim" class="abs"></div>
+  <div id="layer" class="abs" style="inset:0"></div>
+  <div id="cap" class="abs"></div>
+</div>
+
+<script>
+const TL = window.TL;            // injetado: {duration,fps,segs,env}
+const MODE = window.MODE;        // 'inicio' | 'final'
+const $ = s => document.querySelector(s);
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease = x => 1-Math.pow(1-clamp(x),3);
+const spring = x => x<=0?0: 1 - Math.exp(-7*x)*Math.cos(13*x);
+const ev = name => (TL.segs.find(s=>s.ev===name)||{start:1e9}).start;
+const evEnd = name => (TL.segs.find(s=>s.ev===name)||{end:1e9}).end;
+
+/* -------- fundo determinístico -------- */
+let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const BOKEH=[]; const cols=['#ffcf6b','#ff8a5c','#fff1c4','#ffb347','#ff6b6b','#9fffb0'];
+for(let i=0;i<34;i++){const d=document.createElement('i');const s=14+rnd()*60;
+  Object.assign(d.style,{width:s+'px',height:s+'px',left:rnd()*720+'px',top:rnd()*1280+'px',background:cols[i%cols.length]});
+  $('#bokeh').appendChild(d); BOKEH.push({d,ph:rnd()*6.28,sp:.6+rnd()*1.4});}
+function tree(svg){let h='';
+  [[150,40,60,170],[150,110,95,250],[150,190,130,340],[150,280,150,440]].forEach(([x,y,w,b])=>h+=`<path d="M${x} ${y} L${x-w} ${b} Q${x} ${b+25} ${x+w} ${b} Z" fill="#0d4a2c"/>`);
+  h+='<rect x="135" y="440" width="30" height="60" fill="#4a2b14"/><text x="150" y="58" font-size="56" text-anchor="middle">⭐</text>';
+  const L=[];for(let i=0;i<40;i++){const yy=80+rnd()*350,ww=(yy-40)/400*140;const xx=150+(rnd()*2-1)*ww;
+    h+=`<circle class="lt" cx="${xx}" cy="${yy}" r="7" fill="${cols[i%cols.length]}"/>`;} svg.innerHTML=h;
+  return [...svg.querySelectorAll('.lt')].map(e=>({e,ph:rnd()*6.28}));}
+const LIGHTS=[...tree($('#tree')),...tree($('#tree2'))];
+
+/* -------- legendas em blocos de poucas palavras -------- */
+const KEY=/^(JOÃO|JOÃO…|NOME|NOME\.|NOME,|R\$|4,90,|NATAL…|FILHO|GRÁTIS|WHATSAPP\.|PRESENTE|CERTIFICADO|HO|HO!|ESPERA!|PAPAI|NOEL\.|IMPRIMIR\.|ACREDITOU!)$/;
+const CHUNKS=[];
+TL.segs.forEach(s=>{const w=s.text.split(' ');const groups=[];let cur=[];
+  w.forEach(x=>{cur.push(x);const len=cur.join(' ').length;if(len>=15||/[,.!…]$/.test(x)&&len>8){groups.push(cur);cur=[];}});
+  if(cur.length){ if(groups.length && cur.join(' ').length<6) groups[groups.length-1].push(...cur); else groups.push(cur);}
+  const tot=groups.reduce((a,g)=>a+g.join(' ').length,0);let t=s.start;const D=s.end-s.start;
+  groups.forEach(g=>{const d=D*g.join(' ').length/tot;CHUNKS.push({t0:t,t1:t+d,html:g.map(x=>KEY.test(x)?`<em>${x}</em>`:x).join(' ')});t+=d;});
+});
+// estende cada bloco até o próximo (sem tela vazia em pausas curtas)
+CHUNKS.forEach((c,i)=>{const n=CHUNKS[i+1];c.t1=n?Math.min(n.t0,c.t1+.6):c.t1+.6;});
+
+/* -------- camadas por modo -------- */
+const layer=$('#layer');
+function el(html,cls,style){const d=document.createElement('div');d.className='abs '+cls;d.innerHTML=html;Object.assign(d.style,style||{});layer.appendChild(d);return d;}
+const pill=el('<span>🎅</span><b>Noel Chamou</b>','pill');
+let O={};
+if(MODE==='inicio'){
+  $('#santa').style.top='205px'; $('#santa').style.left='60px';
+  $('#cap').style.top='1040px';
+  O.head=el('📢 RECADO URGENTE DO POLO NORTE','',{});O.head.id='headline';
+  O.seal=el('<small>SÓ</small><strong>R$4,90</strong><span>NOEL CHAMOU</span>','seal',{right:'26px',top:'215px'});
+  O.notif=el('<div class="ic">💬</div><div><div class="t">Papai Noel 🎅 • agora</div><div class="m">O vídeo do <b style="color:#c8102e">João</b> está prontinho! 🎬</div></div>','notif');
+  O.lista=el('<h4>📜 LISTA DO NATAL<br>2026</h4><div>João <i>✓</i></div><div>Alice <i>✓</i></div><div>Pedro <i>✓</i></div><div>Davi <i>✓</i></div><div class="q" id="q">Seu filho <i>?</i></div>','lista');
+  O.stamp=el('FALTA O SEU! ⏳','stamp');
+}else{
+  $('#santa').style.top='10px';
+  $('#cap').style.top='1158px';
+  O.tag=el('<div class="shine"></div><small>SÓ</small><strong>R$ 4,90</strong>','tag');
+  O.checks=[['👤','Nome, idade e foto','c1'],['🎁','O presente que ele pediu','c2'],['📜','Certificado p/ imprimir','c3'],['💬','Chega no WhatsApp','c4']]
+    .map(([e,t,k],i)=>{const d=el(`<i>✓</i><span>${e}</span>${t}`,'check',{top:(720+i*92)+'px'});d.k=k;return d;});
+  O.free=el('✓ Prévia <b>grátis</b> antes de pagar','free');
+  O.btn=el('GARANTA O VÍDEO<br>DO SEU FILHO','btn');
+  O.arrow=el('<svg width="70" height="64" viewBox="0 0 70 64"><path d="M22 0h26v30h20L35 64 2 30h20z" fill="#ffd447" stroke="#8a5a00" stroke-width="3" stroke-linejoin="round"/></svg>','arrow');
+  O.sparks=[...Array(10)].map((_,i)=>{const s=document.createElement('div');s.className='spark';s.textContent='✦';layer.appendChild(s);return {s,a:i/10*6.28,r:220+rnd()*80};});
+}
+
+/* -------- render(t) -------- */
+window.render=function(t){
+  const fi=Math.min(TL.env.length-1,Math.floor(t*TL.fps));
+  const a=(TL.env[fi]+(TL.env[fi-1]||0)*.5+(TL.env[fi+1]||0)*.5)/2;   // suaviza
+  const cur=TL.segs.find(s=>t>=s.start-.05&&t<=s.end+.1);
+  const ho=cur&&cur.ev==='ho';
+  const emph=cur&&['espera','acreditou','preco','ho','falta','cta'].includes(cur.ev);
+
+  // fundo
+  BOKEH.forEach(b=>b.d.style.opacity=(.25+.35*(.5+.5*Math.sin(t*b.sp+b.ph))).toFixed(3));
+  LIGHTS.forEach(l=>l.e.setAttribute('opacity',(.45+.55*(.5+.5*Math.sin(t*3+l.ph))).toFixed(2)));
+  $('#bg').style.transform=`scale(${1.04+.02*Math.sin(t*.3)})`;
+
+  // Noel
+  const rot=Math.sin(t*1.1)*2.2+(ho?Math.sin(t*22)*2.5:0)+a*1.2;
+  const bob=Math.sin(t*1.7)*5+(ho?Math.abs(Math.sin(t*11))*-10:0);
+  const zoom=MODE==='inicio'?1+.06*ease((t-ev('nome'))/4)+ .04*ease((t-ev('falta'))/2):1;
+  $('#santa').style.transform=`translateY(${bob}px) scale(${zoom})`;
+  $('#head').setAttribute('transform',`rotate(${rot.toFixed(2)} 300 420)`);
+  $('#body').setAttribute('transform',`translate(0 ${(Math.sin(t*1.7)*3).toFixed(1)})`);
+  const open=ho?.7+.3*Math.abs(Math.sin(t*11)):a;
+  $('#mo').setAttribute('ry',(5+30*open).toFixed(1)); $('#mo').setAttribute('cy',(430+12*open).toFixed(1));
+  $('#mo').setAttribute('rx',(38+6*open).toFixed(1));
+  $('#tongue').setAttribute('cy',(436+24*open).toFixed(1)); $('#tongue').setAttribute('ry',(3+8*open).toFixed(1));
+  $('#teeth').setAttribute('opacity',open>.15?1:0); $('#teeth').setAttribute('y',(420+0*open).toFixed(1));
+  $('#stache').setAttribute('transform',`translate(0 ${(-5*open).toFixed(1)})`);
+  $('#beard').setAttribute('transform',`translate(0 ${(5*open).toFixed(1)})`);
+  $('#brows').setAttribute('transform',`translate(0 ${emph?-12:-2*a})`);
+  const bt=(t+.4)%3.4; const blink=bt<.14?Math.max(.08,Math.abs(bt-.07)/.07):1;
+  ['#eyeL','#eyeR'].forEach((e,i)=>$(e).setAttribute('transform',`translate(${i?350:250} 298) scale(1 ${ho?.35:blink}) translate(${i?-350:-250} -298)`));
+  $('#pom').setAttribute('transform',`translate(${Math.sin(t*2.3)*5} ${Math.cos(t*2.3)*3})`);
+
+  // pill
+  pill.style.transform=`translateX(-50%) scale(${spring(t*1.2)})`;
+
+  // legenda
+  const c=CHUNKS.find(c=>t>=c.t0&&t<c.t1);
+  const cap=$('#cap');
+  if(c){ if(cap.dataset.k!==String(c.t0)){cap.innerHTML=`<span>${c.html}</span>`;cap.dataset.k=c.t0;}
+    cap.firstChild.style.transform=`scale(${(.6+.4*spring((t-c.t0)*2.2)).toFixed(3)})`; cap.style.opacity=1;}
+  else cap.style.opacity=0;
+
+  if(MODE==='inicio'){
+    const sh=t>ev('espera')&&t<ev('espera')+.6?Math.sin(t*70)*6:0;
+    O.head.style.transform=`translateX(calc(-50% + ${sh}px)) scale(${spring((t-.25)*1.4)})`;
+    O.seal.style.transform=`rotate(${12+Math.sin(t*2)*4}deg) scale(${spring((t-ev('noel'))*1.3)*(1+.05*Math.sin(t*5))})`;
+    // notificação do João
+    const n0=ev('joao')-.1,n1=ev('lista')-.1;
+    const ny=t<n0?-260:t<n1?-260+260*ease((t-n0)*3):-260*ease((t-n1)*3);
+    O.notif.style.transform=`translateY(${ny}px)`;O.notif.style.opacity=t>n0&&t<n1+.4?1:0;
+    // lista
+    const l0=ev('lista');
+    O.lista.style.transform=`translateX(${(1-ease((t-l0)*2.5))*420}px) rotate(${4+Math.sin(t*1.5)}deg)`;
+    $('#q').style.opacity=t>ev('falta')?(Math.sin(t*12)>0?1:.25):1;
+    // carimbo
+    const s0=ev('falta')+1.1;
+    O.stamp.style.opacity=t>s0?1:0;
+    O.stamp.style.transform=`translateX(-50%) rotate(-8deg) scale(${t>s0?2.2-1.2*spring((t-s0)*1.6):2})`;
+  }else{
+    const p0=ev('preco'),c1=ev('c1'),pv=ev('previa'),cta=ev('cta');
+    // escurece a parte de baixo quando a oferta entra
+    $('#dim').style.opacity=ease((t-p0+.2)*2);
+    // etiqueta: entra grande no centro, vai p/ canto, volta no CTA
+    let tx=0,ty=820,sc=spring((t-p0)*1.4),rt=-4+Math.sin(t*2)*2;
+    if(t>c1){const k=ease((t-c1)*2.5);tx=180*k;ty=820-260*k;sc=1-.45*k;}
+    if(t>cta-.3){const k=ease((t-cta+.3)*2.5);tx=180*(1-k);ty=560+(690-560)*k;sc=.55+.45*k;}
+    O.tag.style.top='0';O.tag.style.transform=`translate(calc(-50% + ${tx}px),${ty}px) rotate(${rt}deg) scale(${sc})`;
+    O.tag.style.setProperty('--sx',(((t*260)%900)-150)+'px');
+    // checklist
+    O.checks.forEach((d,i)=>{const s=ev(d.k);const out=t>cta-.3?ease((t-cta+.3)*3):0;
+      d.style.opacity=(t>s?1:0)*(1-out);d.style.transform=`translateX(${(1-ease((t-s)*3))*-500}px) scale(${1-.1*out})`;});
+    // prévia grátis
+    const fy=t>cta-.3?885:1082;
+    O.free.style.top=fy+'px';O.free.style.opacity=t>pv?1:0;
+    O.free.style.transform=`translateX(-50%) scale(${spring((t-pv)*1.6)})`;
+    // botão + seta
+    O.btn.style.top='950px';O.btn.style.opacity=t>cta?1:0;
+    O.btn.style.transform=`translateX(-50%) scale(${spring((t-cta)*1.5)*(1+.04*Math.sin(t*7))})`;
+    O.arrow.style.top=(1092+Math.abs(Math.sin(t*5))*16)+'px';O.arrow.style.opacity=t>cta+.4?1:0;
+    O.arrow.style.transform='translateX(-50%)';
+    O.sparks.forEach((s,i)=>{const on=t>p0;const ang=s.a+t*.6;const cx=360+tx,cy=ty+95;
+      s.s.style.left=(cx+Math.cos(ang)*s.r*sc)+'px';s.s.style.top=(cy+Math.sin(ang)*s.r*.45*sc)+'px';
+      s.s.style.opacity=on?(.4+.6*Math.abs(Math.sin(t*4+i))):0;});
+    $('#cap').style.top=(t>cta-.3?1178:1158)+'px';
+  }
+};
+</script>
+</body></html>
