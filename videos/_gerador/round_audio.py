@@ -16,6 +16,8 @@ for r in meta['rounds']:
     elif th == 'fuga':   # sirene de dois tons chegando + motor
         f2 = np.where((t * 2.2) % 1 < 0.5, 720, 960)
         add(np.sin(2 * np.pi * np.cumsum(f2) / SR) * (0.02 + 0.13 * p ** 1.5) + lp(np.sign(np.sin(2*np.pi*np.cumsum(55+30*p)/SR)), 20) * 0.05, t0)
+    elif th == 'picole': # pingos + calor
+        add(np.sin(2 * np.pi * 4200 * t) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 30 * t))) * 0.015, t0)
     elif th == 'marsh':  # fogueira estalando
         add(lp(rng.standard_normal(n), 20) * 0.06 + np.diff(rng.standard_normal(n), prepend=0) * (rng.random(n) < 0.004 + 0.02 * p) * 0.8, t0)
     elif th == 'boliche': # bola rolando na pista
@@ -92,7 +94,7 @@ for r in meta['rounds']:
     else:                # chiado da panela + apito subindo
         add(np.diff(rng.standard_normal(n), prepend=0) * (0.02 + 0.22 * p ** 1.5), t0)
         add(np.sin(2 * np.pi * np.cumsum(900 + 1400 * p ** 2) / SR) * 0.08 * p ** 2, t0)
-    tb = tc + 1 / FPS + ({'gato':0.25,'sorvete':0.22,'privada':0.25}.get(th, 0)); n = int(0.7 * SR); t = np.arange(n) / SR
+    tb = tc + 1 / FPS + ({'gato':0.25,'sorvete':0.22,'privada':0.25,'picole':0.25}.get(th, 0)); n = int(0.7 * SR); t = np.arange(n) / SR
     add(np.sin(2 * np.pi * (100 * np.exp(-t * 10) + 40) * t) * np.exp(-t / 0.15) * 0.9, tb)
     add(lp(rng.standard_normal(n), 3) * np.exp(-t / 0.05) * 0.6, tb)
     for _ in range(16):
@@ -101,7 +103,7 @@ for r in meta['rounds']:
         add(np.sin(2 * np.pi * f * tm) * np.exp(-tm / 0.02) * 0.08, tb + 0.05 + rng.uniform(0, 0.5))
 for f in meta['events']:
     m = int(0.05 * SR); tm = np.arange(m) / SR
-    add((np.sin(2 * np.pi * ({'prensa':180,'fuga':1568,'refri':220,'bomba':3200,'jacare':140,'micro':3400,'gato':500,'pipoca':2600,'dog':900,'liqui':1200,'chaleira':600,'torra':2200,'pneu':160,'sorvete':1500,'espumante':700,'vulcao':300,'arroz':2400,'privada':170,'chiclete':500,'lapis':3000,'borracha':1800,'caneta':2600,'aviao':600,'foguete':200,'torre':400,'domino':900,'praia':700,'crab':2000,'gull':1400,'vento':900,'boliche':500,'marsh':1600}.get(th, 2400)) * tm)) * np.exp(-tm / 0.012) * 0.12, f / FPS)
+    add((np.sin(2 * np.pi * ({'prensa':180,'fuga':1568,'refri':220,'bomba':3200,'jacare':140,'micro':3400,'gato':500,'pipoca':2600,'dog':900,'liqui':1200,'chaleira':600,'torra':2200,'pneu':160,'sorvete':1500,'espumante':700,'vulcao':300,'arroz':2400,'privada':170,'chiclete':500,'lapis':3000,'borracha':1800,'caneta':2600,'aviao':600,'foguete':200,'torre':400,'domino':900,'praia':700,'crab':2000,'gull':1400,'vento':900,'boliche':500,'marsh':1600,'picole':1300}.get(th, 2400)) * tm)) * np.exp(-tm / 0.012) * 0.12, f / FPS)
 to = meta['outro'] / FPS; n = int(0.5 * SR); t = np.arange(n) / SR
 add(lp(rng.standard_normal(n), 30) * np.sin(np.pi * t / 0.5) * 0.6, to)
 a = a / np.max(np.abs(a)) * 0.89
