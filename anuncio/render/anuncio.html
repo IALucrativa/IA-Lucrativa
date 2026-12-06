@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Anúncio – Mensagem do Polo Norte</title>
+<style>
+@font-face{font-family:P;font-weight:400;src:url(fonts/poppins-latin-400-normal.woff2)}
+@font-face{font-family:P;font-weight:600;src:url(fonts/poppins-latin-600-normal.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/poppins-latin-700-normal.woff2)}
+@font-face{font-family:P;font-weight:800;src:url(fonts/poppins-latin-800-normal.woff2)}
+@font-face{font-family:P;font-weight:900;src:url(fonts/poppins-latin-900-normal.woff2)}
+@font-face{font-family:GV;src:url(fonts/great-vibes-latin-400-normal.woff2)}
+:root{--red:#c8102e;--red2:#8e0a1f;--gold:#f5c842;--gold2:#d9a521;--cream:#fff8e7;--green:#1fa64a;--green2:#15803a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:720px;height:1280px;overflow:hidden;font-family:P,sans-serif;background:transparent}
+#stage{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+/* fundo */
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#7a0f1e 0%,#3d0710 55%,#160307 100%)}
+.bok{position:absolute;border-radius:50%;filter:blur(14px)}
+.snow{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55) 100%)}
+/* marca */
+.brand{left:50%;top:70px;transform:translateX(-50%);background:linear-gradient(#d4142f,#a00c22);border:3px solid var(--gold);color:var(--cream);
+  font-weight:700;font-size:22px;padding:8px 22px;border-radius:40px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+/* etiqueta de preço */
+.tag{width:220px;height:96px;padding-right:34px;background:linear-gradient(135deg,#e01b38,#a50d24);border:4px solid var(--gold);border-radius:14px 48px 48px 14px;
+  color:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.45);transform-origin:50% -40px}
+.tag .s{font-weight:800;font-size:18px;line-height:1;color:var(--cream)}
+.tag .v{font-weight:900;font-size:40px;line-height:1.05;text-shadow:0 3px 0 #6b0614}
+.tag::after{content:"";position:absolute;right:18px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#3d0710;border:3px solid var(--gold)}
+.tag .str{position:absolute;left:50%;top:-44px;width:3px;height:44px;background:var(--gold);transform:rotate(-10deg)}
+/* selo grande */
+#seal{left:110px;top:330px;width:500px;height:500px}
+#seal svg{position:absolute;inset:0}
+#seal .txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gold)}
+#seal .s{font-size:52px;font-weight:800;color:var(--cream);line-height:1}
+#seal .v{font-size:110px;font-weight:900;line-height:1.05;text-shadow:0 5px 0 #6b0614}
+#seal .n{font-size:24px;font-weight:700;color:var(--cream);letter-spacing:3px}
+#lead{left:0;right:0;top:880px;text-align:center;color:#fff;font-weight:900;font-size:46px;text-shadow:0 4px 14px rgba(0,0,0,.6)}
+/* celular */
+#phone{left:180px;top:250px;width:360px;height:700px;background:#0d0d0f;border-radius:52px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 0 0 2px #333}
+#screen{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:var(--cream)}
+#notch{position:absolute;left:50%;top:10px;width:110px;height:30px;margin-left:-55px;background:#0d0d0f;border-radius:20px;z-index:9}
+.scr{position:absolute;inset:0;padding:56px 24px 24px}
+/* formulário */
+.logo{font-family:GV;font-size:28px;white-space:nowrap;color:var(--red);text-align:center;margin-bottom:14px}
+.lbl{font-weight:700;font-size:17px;color:#222;margin:12px 0 8px}
+.inp{height:48px;border:2px solid #e2b3ba;border-radius:12px;background:#fff;font-size:20px;font-weight:600;padding:9px 14px;color:#222}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.opt{padding:8px 16px;border-radius:10px;background:#f1e7d4;font-weight:600;font-size:16px;color:#555}
+.opt.on{background:var(--red);color:#fff}
+.photo{margin:8px auto 0;width:110px;height:110px;border-radius:50%;border:4px dashed #e2b3ba;display:flex;align-items:center;justify-content:center;font-size:56px;overflow:hidden;background:#fff}
+.caret{display:inline-block;width:2px;height:22px;background:var(--red);vertical-align:middle;margin-left:2px}
+/* certificado */
+.cert{position:absolute;left:18px;right:18px;top:60px;bottom:96px;border:5px double var(--red);background:#fffdf5;border-radius:6px;padding:22px 14px;text-align:center}
+.cert .t1{font-weight:700;font-size:14px;letter-spacing:3px;color:#7a5a20}
+.cert .t2{font-weight:900;font-size:28px;color:var(--red);line-height:1.1;margin:6px 0}
+.cert .t3{font-weight:600;font-size:14px;color:#555}
+.cert .nm{font-family:GV;font-size:66px;color:#7a1020;margin:18px 0 8px;line-height:1}
+.cert .t4{font-size:14px;color:#444;line-height:1.45}
+.cert .medal{width:72px;height:72px;border-radius:50%;margin:16px auto 0;background:radial-gradient(circle at 35% 30%,#ffe58a,#d9a521 60%,#a87710);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#6b4a07;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.btn-print{position:absolute;left:30px;right:30px;bottom:26px;height:54px;border-radius:14px;background:var(--green);color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;gap:8px}
+/* presente */
+#sGift{background:radial-gradient(circle at 50% 55%,#4a0c17,#1a0408)}
+#sGift .h{color:#ff6b7d;text-align:center;font-weight:800;font-size:24px;margin-top:30px}
+#sGift .em{position:absolute;left:0;right:0;text-align:center}
+/* whatsapp */
+#sWa{background:#efe7dd;padding:0}
+.wa-top{height:104px;background:#075e54;padding:52px 16px 0;display:flex;align-items:center;gap:10px;color:#fff}
+.wa-av{width:40px;height:40px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:26px}
+.wa-nm{font-weight:700;font-size:18px;line-height:1.1}.wa-st{font-size:12px;opacity:.8}
+.bubble{position:absolute;left:14px;right:40px;background:#fff;border-radius:4px 16px 16px 16px;padding:8px;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.thumb{height:230px;border-radius:10px;background:radial-gradient(circle at 50% 35%,#b3122c,#4a0612);position:relative;display:flex;align-items:center;justify-content:center;font-size:120px;overflow:hidden}
+.play{position:absolute;width:66px;height:66px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+.play::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+.msg{font-size:16px;color:#111;padding:8px 4px 2px;line-height:1.35}
+.time{text-align:right;font-size:11px;color:#888}
+/* selos de check */
+.chk{background:#fff;color:#14532d;font-weight:700;font-size:20px;padding:10px 16px;border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.35);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.chk i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px}
+/* CTA */
+#bigtag{left:110px;top:360px;width:500px;height:230px;transform-origin:50% -120px}
+#bigtag .body{position:absolute;inset:0;background:linear-gradient(135deg,#e01b38,#a50d24);border:6px solid var(--gold);border-radius:26px 110px 110px 26px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+#bigtag .s{font-weight:800;font-size:40px;color:var(--cream);line-height:1}
+#bigtag .v{font-weight:900;font-size:104px;line-height:1.02;text-shadow:0 5px 0 #6b0614}
+#bigtag .hole{position:absolute;right:46px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:#3d0710;border:5px solid var(--gold)}
+#bigtag .str{position:absolute;left:50%;top:-120px;width:4px;height:120px;background:var(--gold);transform:rotate(-8deg)}
+#shine{position:absolute;inset:0;border-radius:26px 110px 110px 26px;overflow:hidden;pointer-events:none}
+#shine::before{content:"";position:absolute;top:-20%;bottom:-20%;width:90px;left:var(--sx,-200px);background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg)}
+#free{left:50%;top:640px;transform:translateX(-50%);background:#fff;color:#14532d;font-weight:700;font-size:26px;padding:10px 22px;border-radius:12px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+#cta{left:50%;top:730px;width:520px;height:110px;margin-left:-260px;border-radius:60px;background:linear-gradient(#2bc35a,var(--green2));border:4px solid #b9f5c9;
+  color:#fff;font-weight:900;font-size:34px;line-height:1.1;text-align:center;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+#arrow{left:50%;top:880px;margin-left:-40px;width:80px;font-size:90px;text-align:center;color:#ffd21f;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+#head{left:30px;right:30px;top:180px;text-align:center;color:#fff;font-weight:900;font-size:44px;line-height:1.15;text-shadow:0 4px 14px rgba(0,0,0,.6)}
+#head b{color:var(--gold)}
+.spark{position:absolute;color:#ffe58a;font-size:22px}
+/* overlay da tela dividida */
+#ovTitle{left:30px;right:30px;top:70px;text-align:center}
+#ovTitle span{display:inline;background:#fff;color:#111;font-weight:800;font-size:30px;line-height:1.55;padding:4px 12px;border-radius:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#ovBrand{left:24px;top:612px;transform:none}
+#ovSeal{left:500px;top:520px;width:200px;height:200px}
+#ovSeal svg{position:absolute;inset:0}
+#ovSeal .txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gold)}
+#ovSeal .s{font-size:22px;font-weight:800;color:var(--cream);line-height:1}
+#ovSeal .v{font-size:44px;font-weight:900;line-height:1.05;text-shadow:0 3px 0 #6b0614}
+#ovSeal .n{font-size:11px;font-weight:700;color:var(--cream);letter-spacing:1px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+/* ======= CONFIGURAÇÃO — troque aqui ======= */
+const CFG = {
+  marca: "Mensagem do Polo Norte",
+  preco: "R$ 4,90",
+  nome: "Davi",
+  idade: "5 anos",
+  presente: "🚲",          // emoji do presente pedido
+  presenteTxt: "a bicicleta vermelha",
+  ano: "2026",
+  tituloGancho: "o Davi duvidava do Papai Noel… até ouvir o próprio nome 😱",
+  botao: "QUERO O VÍDEO<br>DO MEU FILHO",
+};
+/* ========================================== */
+const scene = new URLSearchParams(location.search).get('scene') || 'oferta';
+const $ = s => document.querySelector(s);
+const st = $('#stage');
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3);
+const eBack=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+function sealSVG(){ // selo de cera recortado
+  let p=[],n=28;for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2,r=i%2?47:50;p.push((50+r*Math.cos(a)).toFixed(2)+','+(50+r*Math.sin(a)).toFixed(2))}
+  return `<svg viewBox="0 0 100 100"><defs><radialGradient id="g" cx="40%" cy="35%"><stop offset="0" stop-color="#e8243f"/><stop offset=".7" stop-color="#b30f27"/><stop offset="1" stop-color="#7d0819"/></radialGradient></defs>
+  <polygon points="${p.join(' ')}" fill="url(#g)"/><circle cx="50" cy="50" r="40" fill="none" stroke="#f5c842" stroke-width="1.2" stroke-dasharray="2 2"/></svg>`;
+}
+function bgHTML(){
+  let h='<div id="bg"></div>';seed=7;
+  for(let i=0;i<26;i++){const s=40+rnd()*130,c=rnd()<.5?'rgba(245,200,66,':'rgba(255,90,90,';h+=`<div class="bok" data-x="${rnd()*720}" data-y="${rnd()*1280}" data-sp="${.3+rnd()}" style="width:${s}px;height:${s}px;background:${c}${(.12+rnd()*.25).toFixed(2)})"></div>`}
+  for(let i=0;i<40;i++)h+=`<div class="snow" data-x="${rnd()*720}" data-y="${rnd()*1280}" data-sp="${30+rnd()*60}" data-sz="${2+rnd()*5}"></div>`;
+  return h+'<div id="vig"></div>';
+}
+function bgUpdate(t){
+  document.querySelectorAll('.bok').forEach((e,i)=>{const sp=+e.dataset.sp;e.style.transform=`translate(${+e.dataset.x+Math.sin(t*sp+i)*20}px,${+e.dataset.y+Math.cos(t*sp*.7+i)*16}px)`});
+  document.querySelectorAll('.snow').forEach((e,i)=>{const sz=+e.dataset.sz,y=(+e.dataset.y+t*+e.dataset.sp)%1300-10;e.style.width=e.style.height=sz+'px';e.style.transform=`translate(${+e.dataset.x+Math.sin(t+i)*14}px,${y}px)`});
+}
+const brand=`<div class="abs brand" id="brand">🎅 ${CFG.marca}</div>`;
+const smallTag=`<div class="abs tag" id="tag" style="left:478px;top:150px"><div class="str"></div><div class="s">SÓ</div><div class="v">${CFG.preco}</div></div>`;
+
+/* ---------------- CENA: OFERTA (17s) ---------------- */
+if(scene==='oferta'){
+  st.innerHTML = bgHTML() + brand + `
+  <div class="abs" id="seal">${sealSVG()}<div class="txt"><div class="s">SÓ</div><div class="v">${CFG.preco}</div><div class="n">MENSAGEM DO NOEL</div></div></div>
+  <div class="abs" id="lead">Vídeo personalizado<br>do Papai Noel 🎄</div>
+  ${smallTag}
+  <div class="abs" id="phone"><div id="screen"><div id="notch"></div>
+    <div class="scr" id="sForm"><div class="logo">${CFG.marca}</div>
+      <div class="lbl">Como a criança se chama?</div><div class="inp" id="inName"></div>
+      <div class="lbl">Quantos anos ela tem?</div><div class="opts"><div class="opt">4 anos</div><div class="opt" id="o5">5 anos</div><div class="opt">6 anos</div><div class="opt">7 anos</div></div>
+      <div class="lbl">O que pediu de presente?</div><div class="inp" id="inGift"></div>
+      <div class="lbl" style="text-align:center">Foto da criança</div><div class="photo" id="photo">📷</div></div>
+    <div class="scr" id="sCert" style="padding:0"><div class="cert">
+      <div class="t1">POLO NORTE</div><div class="t2">CERTIFICADO<br>OFICIAL</div><div class="t3">Lista das Crianças Bem-Comportadas</div>
+      <div class="nm" id="cName">${CFG.nome}</div><div class="t4">foi uma criança muito especial<br>e está na lista do Papai Noel<br>no Natal de ${CFG.ano}!</div>
+      <div class="medal">${CFG.ano}</div></div>
+      <div class="btn-print" id="bPrint">🖨️ Pronto para imprimir</div></div>
+    <div class="scr" id="sGift"><div class="h">o presente que<br>ele pediu</div>
+      <div class="em" id="gItem" style="top:190px;font-size:120px">${CFG.presente}</div>
+      <div class="em" id="gBox" style="top:370px;font-size:150px">🎁</div></div>
+    <div class="scr" id="sWa"><div class="wa-top"><div class="wa-av">🎅</div><div><div class="wa-nm">Papai Noel</div><div class="wa-st">online</div></div></div>
+      <div class="bubble" id="bub" style="top:130px"><div class="thumb">🎅<div class="play"></div></div>
+      <div class="msg">🎄 O vídeo do Papai Noel para o <b>${CFG.nome}</b> está prontinho!</div><div class="time">20:41 ✓✓</div></div></div>
+  </div></div>
+  <div class="abs chk" id="c1" style="left:28px;top:300px"><i>✓</i>Nome, idade e foto</div>
+  <div class="abs chk" id="c2" style="left:400px;top:770px"><i>✓</i>Certificado p/ imprimir</div>
+  <div class="abs chk" id="c3" style="left:24px;top:640px"><i>✓</i>Fala do presente</div>
+  <div class="abs chk" id="c4" style="left:380px;top:860px"><i>✓</i>Chega no WhatsApp</div>`;
+}
+/* ---------------- CENA: CTA (8s) ---------------- */
+if(scene==='cta'){
+  st.innerHTML = bgHTML() + brand + `
+  <div class="abs" id="head">A fase da magia<br><b>passa rápido</b> ✨</div>
+  <div class="abs" id="bigtag"><div class="str"></div><div class="body"><div class="s">SÓ</div><div class="v">${CFG.preco}</div><div class="hole"></div><div id="shine"></div></div></div>
+  <div class="abs" id="free">✓ Prévia grátis antes de pagar</div>
+  <div class="abs" id="cta">${CFG.botao}</div>
+  <div class="abs" id="arrow">⬇</div>
+  ${Array.from({length:14},(_,i)=>`<span class="spark" data-i="${i}">✦</span>`).join('')}`;
+}
+/* ---------------- CENA: OVERLAY da tela dividida (PNG transparente) ---------------- */
+if(scene==='overlay'){
+  st.innerHTML = `<div class="abs" id="ovTitle"><span>${CFG.tituloGancho}</span></div>
+  <div class="abs brand" id="ovBrand">🎅 ${CFG.marca}</div>
+  <div class="abs" id="ovSeal">${sealSVG()}<div class="txt"><div class="s">SÓ</div><div class="v">${CFG.preco}</div><div class="n">MENSAGEM DO NOEL</div></div></div>`;
+}
+
+const show=(el,o,tr)=>{el.style.opacity=o;if(tr!==undefined)el.style.transform=tr};
+window.setT=function(t){
+  if(scene==='overlay')return;
+  bgUpdate(t);
+  if(scene==='oferta'){
+    // selo grande 0–2.6s
+    const sIn=eBack(seg(t,0,.6)), sOut=eOut(seg(t,2.2,2.8));
+    show($('#seal'),1-sOut,`translate(${sOut*260}px,${-sOut*300}px) scale(${(.2+.8*sIn)*(1-.7*sOut)}) rotate(${(1-sIn)*-40+Math.sin(t*2)*3}deg)`);
+    show($('#lead'),seg(t,.4,.8)*(1-seg(t,2,2.4)),`translateY(${(1-eOut(seg(t,.4,.9)))*40}px)`);
+    // etiqueta pequena aparece quando o selo sai
+    const tg=eBack(seg(t,2.6,3.1));show($('#tag'),seg(t,2.6,2.8),`scale(${tg}) rotate(${Math.sin(t*2.4)*6}deg)`);
+    // celular sobe
+    const ph=eOut(seg(t,2.5,3.2));show($('#phone'),ph,`translateY(${(1-ph)*700}px)`);
+    // telas
+    const scr={sForm:[0,7.2],sCert:[7.2,11.4],sGift:[11.4,14.2],sWa:[14.2,99]};
+    for(const k in scr){const [a,b]=scr[k];const o=seg(t,a-.01,a+.3)*(1-seg(t,b,b+.3));show($('#'+k),k==='sForm'?(1-seg(t,7.2,7.5)):o)}
+    // formulário
+    const nm=CFG.nome, nc=Math.floor(clamp((t-3.6)/.18,0,nm.length));
+    $('#inName').innerHTML=nm.slice(0,nc)+(t>3.4&&t<5&&Math.floor(t*3)%2?'<span class="caret"></span>':'');
+    $('#o5').classList.toggle('on',t>5.0);
+    const gTxt=CFG.presenteTxt, gc=Math.floor(clamp((t-5.3)/.06,0,gTxt.length));
+    $('#inGift').textContent=gTxt.slice(0,gc);
+    $('#photo').textContent=t>6.5?'👦':'📷';$('#photo').style.borderStyle=t>6.5?'solid':'dashed';
+    $('#photo').style.transform=`scale(${t>6.5?eBack(seg(t,6.5,6.9)):1})`;
+    // certificado
+    $('#cName').style.opacity=seg(t,8.0,8.6);$('#cName').style.transform=`scale(${.8+.2*eOut(seg(t,8,8.6))})`;
+    show($('#bPrint'),seg(t,9.6,9.9),`translateY(${(1-eOut(seg(t,9.6,10)))*30}px)`);
+    // presente
+    const gi=eBack(seg(t,11.8,12.3));$('#gItem').style.transform=`scale(${gi}) translateY(${Math.sin(t*4)*6}px)`;
+    $('#gBox').style.transform=`scale(${eBack(seg(t,12.2,12.7))}) rotate(${Math.sin(t*6)*5}deg)`;
+    // whatsapp
+    show($('#bub'),seg(t,14.6,14.9),`translateY(${(1-eOut(seg(t,14.6,15)))*40}px)`);
+    // selos de check
+    [['#c1',5.6],['#c2',9.9],['#c3',12.8],['#c4',15.2]].forEach(([s,a],i)=>{const k=eBack(seg(t,a,a+.4));show($(s),seg(t,a,a+.15),`scale(${k}) rotate(${i%2?3:-3}deg)`)});
+  }
+  if(scene==='cta'){
+    const hi=eOut(seg(t,0,.5));show($('#head'),hi,`translateY(${(1-hi)*-30}px)`);
+    const bi=eBack(seg(t,.2,.8));show($('#bigtag'),seg(t,.2,.35),`scale(${bi}) rotate(${Math.sin(t*2.2)*5*(1-seg(t,0,8)*.3)}deg)`);
+    $('#shine').style.setProperty('--sx',((t*260)%900-200)+'px');
+    const fi=eBack(seg(t,1.2,1.6));show($('#free'),seg(t,1.2,1.3),`translateX(-50%) scale(${fi})`);
+    const ci=eBack(seg(t,1.8,2.3));show($('#cta'),seg(t,1.8,1.9),`scale(${ci*(1+.04*Math.sin(t*6))})`);
+    show($('#arrow'),seg(t,2.6,2.8),`translateY(${Math.abs(Math.sin(t*4))*-24}px)`);
+    document.querySelectorAll('.spark').forEach((e,i)=>{const a=i/14*Math.PI*2+t*.4,r=270+Math.sin(t*2+i)*20;
+      e.style.left=(360+Math.cos(a)*r)+'px';e.style.top=(475+Math.sin(a)*r*.6)+'px';e.style.opacity=(.4+.6*Math.abs(Math.sin(t*3+i)))*seg(t,.6,1)});
+  }
+};
+setT(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificado do Polo Norte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+@page{size:A4 landscape;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,sans-serif;background:#e9e1d6;display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:14px}
+.tools input{font:inherit;padding:8px 12px;border:2px solid #d8bfc3;border-radius:10px;width:200px}
+.tools button{font:inherit;font-weight:700;background:#1fa64a;color:#fff;border:0;border-radius:10px;padding:9px 18px;cursor:pointer}
+.cert{width:297mm;height:210mm;background:#fffdf5;position:relative;padding:14mm;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+.b1{position:absolute;inset:8mm;border:3px solid #c8102e}
+.b2{position:absolute;inset:11mm;border:1.5px solid #d9a521}
+.corner{position:absolute;font-size:34px}
+.in{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.t1{letter-spacing:8px;font-weight:700;color:#8a6420;font-size:18px}
+.t2{font-weight:900;color:#c8102e;font-size:56px;line-height:1.05;margin:4px 0}
+.t3{font-weight:600;color:#555;font-size:20px}
+.cert-dash{width:60%;border:0;border-top:2px dashed #e2c7a0;margin:14px auto}
+.nm{font-family:'Great Vibes',cursive;font-size:104px;color:#7a1020;line-height:1.1;outline:none;min-width:200px}
+.txt{font-size:19px;color:#444;max-width:620px;line-height:1.55}
+.foot{display:flex;align-items:flex-end;justify-content:space-between;width:80%;margin-top:22px}
+.sig{text-align:center;font-size:14px;color:#555;width:200px}
+.sig .s{font-family:'Great Vibes',cursive;font-size:40px;color:#222;border-bottom:1.5px solid #888;line-height:1.2}
+.medal{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe58a,#d9a521 60%,#a87710);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#5e3f06;font-weight:900;box-shadow:0 6px 14px rgba(0,0,0,.25),inset 0 0 0 6px rgba(255,255,255,.35)}
+.medal span{font-size:12px;letter-spacing:2px;font-weight:700}.medal b{font-size:28px;line-height:1}
+@media print{body{background:none;padding:0}.tools{display:none}.cert{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="tools">
+  <input id="iNome" placeholder="Nome da criança">
+  <input id="iAno" placeholder="Ano" style="width:90px">
+  <button onclick="print()">🖨️ Imprimir / Salvar PDF</button>
+</div>
+<div class="cert">
+  <div class="b1"></div><div class="b2"></div>
+  <div class="corner" style="left:16mm;top:14mm">🎄</div><div class="corner" style="right:16mm;top:14mm">⭐</div>
+  <div class="corner" style="left:16mm;bottom:14mm">🎁</div><div class="corner" style="right:16mm;bottom:14mm">❄️</div>
+  <div class="in">
+    <div class="t1">POLO NORTE</div>
+    <div class="t2">CERTIFICADO OFICIAL</div>
+    <div class="t3">Lista das Crianças Bem-Comportadas</div>
+    <hr class="cert-dash">
+    <div class="txt">O Papai Noel certifica, com muito orgulho, que</div>
+    <div class="nm" id="nm">Davi</div>
+    <div class="txt">foi uma criança muito especial este ano e está oficialmente na<br>Lista das Crianças Bem-Comportadas do Natal de <b id="ano">2026</b>!</div>
+    <div class="foot">
+      <div class="sig"><div class="s">Papai Noel</div>Papai Noel</div>
+      <div class="medal"><span>NATAL</span><b id="ano2">2026</b><span>✦ ✦ ✦</span></div>
+      <div class="sig"><div class="s">Duende Chefe</div>Oficina do Polo Norte</div>
+    </div>
+  </div>
+</div>
+<script>
+// Também aceita ?nome=Davi&ano=2026 na URL
+const q=new URLSearchParams(location.search);
+const nm=document.getElementById('nm'),iN=document.getElementById('iNome'),iA=document.getElementById('iAno');
+const set=()=>{nm.textContent=iN.value||'Davi';document.getElementById('ano').textContent=document.getElementById('ano2').textContent=iA.value||'2026'};
+iN.value=q.get('nome')||'';iA.value=q.get('ano')||'';set();
+iN.oninput=iA.oninput=set;
+</script>
+</body>
+</html>
