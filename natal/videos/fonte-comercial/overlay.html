@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<style>
+@font-face{font-family:P;font-weight:900;src:url(fonts/Poppins-Black.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(fonts/Poppins-ExtraBold.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(fonts/Poppins-SemiBold.ttf)}
+@font-face{font-family:GV;src:url(fonts/GreatVibes-Regular.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:720px;height:1280px;overflow:hidden;background:transparent;font-family:P,'Noto Color Emoji',sans-serif}
+.abs{position:absolute}
+.hook{left:50%;background:#fff;color:#111;font-weight:800;font-size:28px;border-radius:12px;padding:4px 16px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.pill{left:50%;top:40px;display:flex;align-items:center;gap:8px;background:#c8102e;border:3px solid #f5c542;border-radius:999px;padding:3px 20px 5px 10px;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.45);white-space:nowrap}
+.pill b{font-family:GV;font-weight:400;font-size:34px;line-height:1}.pill span{font-size:24px}
+#cap{left:0;right:0;text-align:center;padding:0 40px}
+#cap span{display:inline-block;font-weight:900;font-size:44px;line-height:1.15;text-transform:uppercase;color:#fff;-webkit-text-stroke:9px #b00d26;paint-order:stroke fill;text-shadow:0 5px 0 #6d0715,0 8px 20px rgba(0,0,0,.45)}
+#cap em{font-style:normal;color:#ffd447}
+#cap.soft span{-webkit-text-stroke:0;text-shadow:0 2px 12px rgba(0,0,0,.9),0 0 30px rgba(0,0,0,.6);font-weight:800;font-size:40px;text-transform:none}
+.dust{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff6d6,rgba(255,220,140,0) 70%)}
+/* escrita no livro */
+#page{transform-origin:0 0}
+.ink{position:absolute;white-space:nowrap;font-family:GV;color:#3a2210;opacity:.88;text-shadow:0 0 1px rgba(58,34,16,.5);clip-path:inset(0 100% 0 0)}
+/* celular */
+#phone{left:50%;top:250px;width:340px;height:690px;margin-left:-170px;background:#111;border-radius:54px;padding:12px;box-shadow:0 30px 70px rgba(0,0,0,.65),inset 0 0 0 3px #444}
+#phone .notch{position:absolute;left:50%;top:22px;width:100px;height:28px;margin-left:-50px;background:#000;border-radius:20px;z-index:5}
+.screen{position:absolute;inset:12px;border-radius:44px;overflow:hidden;background:#fbf6ee}
+.scr{position:absolute;inset:0;padding:66px 22px 20px}
+.scr .hd{font-family:GV;color:#c8102e;font-size:32px;text-align:center;border-bottom:1px solid #eee;padding-bottom:6px;margin:-10px -22px 12px}
+.q{font-weight:800;font-size:18px;color:#222;line-height:1.2;margin:10px 0 7px}
+.inp{border:2px solid #e3dfd8;border-radius:10px;height:42px;padding:0 12px;font-weight:600;font-size:18px;display:flex;align-items:center;background:#fff}
+.inp.on{border-color:#e86a7d}
+.cur{width:2px;height:22px;background:#c8102e;margin-left:2px}
+.chips{display:flex;gap:8px}.chip{border:2px solid #eee;border-radius:9px;padding:5px 12px;font-weight:600;font-size:15px;background:#fff;color:#444}.chip.on{background:#c8102e;border-color:#c8102e;color:#fff}
+.av{width:78px;height:78px;border-radius:50%;margin:4px auto 0;background:#f3e3cf;border:4px solid #f5c542;display:flex;align-items:center;justify-content:center;font-size:46px}
+.wa{background:#efe7dd}
+.wa .bar{position:absolute;left:0;right:0;top:0;height:112px;background:#075e54;color:#fff;padding:58px 16px 0;display:flex;gap:10px;align-items:center}
+.wa .bar .ic{width:40px;height:40px;border-radius:50%;background:url(sc_santa.png) 50% 28%/240%;flex:0 0 40px}
+.wa .bar b{display:block;font-size:16px;line-height:1.1}.wa .bar small{font-size:12px;opacity:.85}
+.bub{position:absolute;left:16px;right:30px;top:136px;background:#fff;border-radius:0 14px 14px 14px;padding:7px;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.bub .th{height:270px;border-radius:10px;background:url(sc_santa.png) 50% 22%/cover;position:relative}
+.bub .th::after{content:"▶";position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center}
+.bub .tx{font-size:15px;padding:6px 4px 0;line-height:1.3}.bub .tm{font-size:11px;color:#999;text-align:right}
+.cert{border:6px double #c8102e;border-radius:4px;background:#fffaf0;padding:18px 12px 30px;text-align:center;position:relative}
+.cert .np{font-size:11px;font-weight:800;letter-spacing:.25em;color:#8a6f6f}.cert h3{color:#c8102e;font-weight:900;font-size:24px;line-height:1.05;margin:4px 0}
+.cert .l{font-size:12px;font-weight:600}.cert .nm{font-family:GV;font-size:56px;color:#8b0a1e;line-height:1.1;margin:6px 0}.cert p{font-size:12px;line-height:1.35}
+.cert .st{position:absolute;right:10px;bottom:8px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,#ffe58a,#c99a1d);font-size:10px;font-weight:800;color:#6b4a00;display:flex;align-items:center;justify-content:center}
+.print{margin:14px auto 0;background:#1fa64a;color:#fff;font-weight:800;font-size:17px;border-radius:10px;padding:10px 0;text-align:center;width:82%}
+#vid{position:absolute;inset:0;background:url(sc_santa.png) 50% 22%/cover}
+#vid .bubble{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:#fff;color:#c8102e;font-weight:900;font-size:26px;border-radius:12px;padding:4px 14px;white-space:nowrap;box-shadow:0 4px 0 #8b0a1e}
+#vid .rec{position:absolute;left:18px;top:60px;color:#fff;font-weight:800;font-size:13px;background:rgba(0,0,0,.45);border-radius:6px;padding:2px 8px}
+.chk{display:flex;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:6px 14px 6px 8px;font-weight:800;font-size:19px;color:#1a1a1a;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.chk i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#1fa64a;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center}
+.tag{display:flex;flex-direction:column;align-items:flex-start;background:linear-gradient(180deg,#e0263f,#a50d22);border:5px solid #f5c542;border-radius:22px 90px 90px 22px;padding:12px 110px 16px 40px;box-shadow:0 18px 40px rgba(0,0,0,.5);white-space:nowrap;left:0;top:0}
+.tag::after{content:"";position:absolute;right:36px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:#3a0a12;border:4px solid #f5c542}
+.tag small{font-weight:900;color:#ffd447;font-size:34px;line-height:1}.tag strong{font-weight:900;color:#ffd447;font-size:88px;line-height:1;letter-spacing:-1px}
+.tag .sh{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.tag .sh::before{content:"";position:absolute;top:-20%;bottom:-20%;width:70px;left:var(--sx,-120px);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg)}
+.free{left:50%;top:0;background:#fff;color:#111;font-weight:800;font-size:27px;border-radius:10px;padding:6px 18px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.free b{color:#1fa64a}
+.bigfree{left:50%;top:0;width:430px;margin-left:-215px;background:#fff;border-radius:26px;padding:26px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.55);border:5px solid #1fa64a}
+.bigfree .ic{width:84px;height:84px;margin:0 auto 10px;border-radius:50%;background:#1fa64a;color:#fff;font-size:50px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.bigfree b{display:block;font-weight:900;font-size:40px;color:#1fa64a;line-height:1}.bigfree span{font-weight:800;font-size:26px;color:#222}
+.btn{left:50%;top:0;background:linear-gradient(180deg,#34cf66,#1fa64a);color:#fff;font-weight:900;font-size:34px;line-height:1.15;text-align:center;border-radius:999px;padding:18px 46px;border:4px solid #fff;box-shadow:0 10px 0 #127a35,0 18px 40px rgba(31,166,74,.5);white-space:nowrap}
+.urg{left:50%;top:0;background:#c8102e;color:#fff;font-weight:800;font-size:24px;border-radius:999px;padding:6px 18px;white-space:nowrap;border:2px solid #ffd447;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.spark{position:absolute;color:#ffe38a;font-size:24px;text-shadow:0 0 12px #ffd447}
+.heart{position:absolute;font-size:34px}
+</style></head><body>
+<div id="L" class="abs" style="inset:0"></div><div id="cap" class="abs"></div>
+<script>
+const TL=window.TL, PAGE=window.PAGE, $=s=>document.querySelector(s), L=$('#L');
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ease=x=>1-Math.pow(1-clamp(x),3), mix=(a,b,k)=>a+(b-a)*k;
+const spring=x=>x<=0?0:1-Math.exp(-7*x)*Math.cos(13*x);
+const S={};TL.segs.forEach(s=>S[s.id.slice(0,2)]=s);
+const st=k=>S[k].start, en=k=>S[k].end;
+function el(h,c,css){const d=document.createElement('div');d.className='abs '+(c||'');d.innerHTML=h;Object.assign(d.style,css||{});L.appendChild(d);return d;}
+
+/* poeira dourada flutuando (cenas do Noel) */
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const DUST=[...Array(26)].map(()=>{const d=document.createElement('div');d.className='dust';const s=4+rnd()*10;Object.assign(d.style,{width:s+'px',height:s+'px'});L.appendChild(d);return{d,x:rnd()*720,y:rnd()*1280,v:8+rnd()*22,ph:rnd()*6.28,a:.25+rnd()*.5};});
+
+/* escrita no livro (posições definidas pela página do livro na imagem) */
+const page=el('','',{});page.id='page';
+const INK=[['Lista do Natal 2026',null,40,0,.95],['João',"w_nome",62,58,1.1],['5 aninhos',"w_idade",48,128,1.0],['caminhão de bombeiro',"w_presente",36,190,1.4]]
+ .map(([t,k,fs,y,dur])=>{const d=document.createElement('div');d.className='ink';d.textContent=t;Object.assign(d.style,{fontSize:fs+'px',top:y+'px',left:(y*.62)+'px'});page.appendChild(d);return{d,k,dur};});
+const star=document.createElement('div');star.className='ink';star.textContent='✓ bem-comportado';Object.assign(star.style,{fontSize:'32px',top:'248px',left:'150px',color:'#9c0b20'});page.appendChild(star);
+
+const hook1=el('mãe, não deixa seu filho','hook',{top:'108px'}), hook2=el('ver esse vídeo… 🤫','hook',{top:'156px'});
+const pill=el('<span>🎅</span><b>Noel Chamou</b>','pill');
+
+const phone=el(`<div class="notch"></div><div class="screen">
+ <div class="scr" id="sVid" style="padding:0"><div id="vid"><div class="rec">● Vídeo do Papai Noel</div><div class="bubble">OLÁ, JOÃO! 🎅</div></div></div>
+ <div class="scr" id="sForm"><div class="hd">Noel Chamou</div>
+   <div class="q">Como a criança se chama?</div><div class="inp" id="in1"><span id="ty1"></span><span class="cur" id="cu1"></span></div>
+   <div class="q">Quantos anos ela tem?</div><div class="chips"><span class="chip">4 anos</span><span class="chip" id="c5">5 anos</span><span class="chip">6 anos</span></div>
+   <div class="q">Foto da criança</div><div class="av" id="av">👦</div>
+   <div class="q">O que ela pediu ao Noel?</div><div class="inp" id="in2"><span id="ty2"></span><span class="cur" id="cu2"></span></div></div>
+ <div class="scr wa" id="sWa"><div class="bar"><div class="ic"></div><div><b>Papai Noel 🎅</b><small>online</small></div></div>
+   <div class="bub"><div class="th"></div><div class="tx">🎄 O vídeo do Papai Noel para o <b>João</b> está prontinho!</div><div class="tm">20:41 ✓✓</div></div></div>
+ <div class="scr" id="sCert"><div class="hd">Noel Chamou</div><div class="cert"><div class="np">POLO NORTE</div><h3>CERTIFICADO<br>OFICIAL</h3><div class="l">Lista dos Bem-Comportados</div><div class="nm">João</div><p>é um menino muito bem-comportado e está na lista do Natal de 2026!</p><div class="st">2026</div></div><div class="print">🖨️ Pronto para imprimir</div></div>
+</div>`);phone.id='phone';
+const CH=[['Nome e idade','w_idade2',-160,180],['Foto','w_foto',165,300],['O presente que ele pediu','w_pres2',-150,860],['Chega no WhatsApp','w_wpp',160,420],['Certificado p/ imprimir','w_cert',-150,560]]
+ .map(([t,k,dx,y])=>{const d=el(`<i>✓</i>${t}`,'chk',{left:'50%',top:y+'px'});d.k=k;d.dx=dx;return d;});
+const tag=el('<div class="sh"></div><small>SÓ</small><strong>R$ 4,90</strong>','tag');
+const bigfree=el('<div class="ic">✓</div><b>PRÉVIA GRÁTIS</b><span>você vê antes de pagar</span>','bigfree');
+const free=el('✓ Prévia <b>grátis</b> antes de pagar','free');
+const btn=el('GARANTA O VÍDEO<br>DO SEU FILHO','btn');
+const urg=el('⏳ A lista fecha antes do Natal','urg');
+const arrow=el('<svg width="64" height="58" viewBox="0 0 70 64"><path d="M22 0h26v30h20L35 64 2 30h20z" fill="#ffd447" stroke="#8a5a00" stroke-width="3" stroke-linejoin="round"/></svg>','',{left:'50%',top:'0'});
+const sparks=[...Array(10)].map((_,i)=>{const s=document.createElement('div');s.className='spark';s.textContent='✦';L.appendChild(s);return{s,a:i/10*6.283,r:200+(i%3)*40};});
+const hearts=[...Array(9)].map((_,i)=>{const s=document.createElement('div');s.className='heart';s.textContent=['💛','❤️','✨'][i%3];L.appendChild(s);return{s,x:170+((i*97)%380),d:i*.22};});
+
+/* legendas */
+const KEY=/^(PSIU…|MAMÃE!|JOÃO|SURPRESA|NOME…|5|ANINHOS…|CAMINHÃO|BOMBEIRO!|ROSTINHO|"MÃE…|CONHECE!"|R\$|4,90,|WHATSAPP|CERTIFICADO|GRÁTIS|RÁPIDO.|NATAL,|ESQUECER.|CLICA|MAMÃE.|CORRE,|NATAL!|HO)$/;
+const CHK=[];TL.segs.forEach(s=>{const w=s.text.split(' ');const g=[];let c=[];
+  w.forEach(x=>{c.push(x);const n=c.join(' ').length;if(n>=17||(/[,.!…?]$/.test(x)&&n>7)){g.push(c);c=[];}});
+  if(c.length){if(g.length&&c.join(' ').length<7)g[g.length-1].push(...c);else g.push(c);}
+  const tot=g.reduce((a,x)=>a+x.join(' ').length,0);let t=s.start;const D=s.end-s.start;
+  g.forEach(x=>{const d=D*x.join(' ').length/tot;CHK.push({t0:t,t1:t+d,id:s.id,html:x.map(y=>KEY.test(y)?`<em>${y}</em>`:y).join(' ')});t+=d;});});
+CHK.forEach((c,i)=>{const n=CHK[i+1];c.t1=n?Math.min(n.t0,c.t1+.5):c.t1+.8;});
+
+window.render=function(t){
+  const T02=st('02')-.2,T03=st('03')-.25,TC=S['03'].w_conhece-.7,T04=st('04')-.25,T06=st('06')-.1,T07=st('07')-.25,T08=st('08')-.35,T09=st('09')-.1,END=TL.duration;
+  // poeira só nas cenas do Noel
+  const dustOn=(t<TC||(t>T07&&t<T08)||t>T09)?1:0;
+  DUST.forEach(p=>{const y=(p.y-t*p.v+1280*4)%1280,x=p.x+Math.sin(t*.6+p.ph)*24;p.d.style.transform=`translate(${x}px,${y}px)`;p.d.style.opacity=dustOn*p.a*(.6+.4*Math.sin(t*2+p.ph));});
+  // gancho
+  const hk=t<T02-.1?1:0;
+  hook1.style.transform=`translateX(-50%) scale(${spring((t-.2)*1.5)*hk})`;hook2.style.transform=`translateX(-50%) scale(${spring((t-.35)*1.5)*hk})`;
+  pill.style.transform=`translateX(-50%) scale(${spring((t-.1)*1.3)})`;
+  // livro
+  const inBook=t>=T02&&t<T03; page.style.display=inBook?'block':'none';
+  if(inBook){const u=(t-T02)/(T03-T02);const p=PAGE;
+    const z=1.02+.07*u, cx=360, cy=640, r=.012*u, dx=p.x-cx, dy=p.y-cy;
+    const X=cx+(Math.cos(r)*dx-Math.sin(r)*dy)*z, Y=cy+(Math.sin(r)*dx+Math.cos(r)*dy)*z;
+    page.style.transform=`translate(${X}px,${Y}px) rotate(${p.rot+r*57.3}deg) scale(${p.s*z})`;
+    INK.forEach((o,i)=>{const t0=o.k?S['02'][o.k]-.1:T02+.25;o.d.style.clipPath=`inset(-20px ${(1-clamp((t-t0)/o.dur))*100}% -20px 0)`;});
+    star.style.clipPath=`inset(-20px ${(1-clamp((t-en('02')+.4)/.9))*100}% -20px 0)`;}
+  // celular
+  const pOn=t>=TC&&t<T06+.3, pIn=ease((t-TC)/.5), pOut=ease((t-T06)/.4);
+  phone.style.opacity=pOn?1:0;
+  const pz=t<T04?mix(1.12,1.12,0):1;
+  phone.style.transform=`translateY(${(1-pIn)*700+pOut*800}px) rotate(${Math.sin(t*1.1)*1.2}deg) scale(${t<T04?1.1:1})`;
+  const show=(id,a,b)=>$('#'+id).style.opacity=(t>=a&&t<b)?1:0;
+  show('sVid',0,T04);show('sForm',T04,S['05'].w_wpp-.15);show('sWa',S['05'].w_wpp-.15,S['05'].w_cert-.15);show('sCert',S['05'].w_cert-.15,99);
+  $('#vid').style.backgroundSize=(100+8*clamp((t-TC)/3))+'%';
+  const type=(el,txt,t0,dur)=>{const k=clamp((t-t0)/dur);el.textContent=txt.slice(0,Math.round(k*txt.length));};
+  type($('#ty1'),'João',S['04'].w_nome2-.2,.5);$('#in1').className='inp'+(t>S['04'].w_nome2-.2?' on':'');
+  $('#cu1').style.opacity=(t<S['04'].w_pres2-.2&&Math.sin(t*12)>0)?1:0;
+  $('#c5').className='chip'+(t>S['04'].w_idade2?' on':'');
+  $('#av').style.transform=`scale(${t>S['04'].w_foto?spring((t-S['04'].w_foto)*1.5):1})`;$('#av').style.opacity=t>S['04'].w_foto?1:.25;
+  type($('#ty2'),'Caminhão de bombeiro 🚒',S['04'].w_pres2-.1,.9);$('#in2').className='inp'+(t>S['04'].w_pres2-.1?' on':'');
+  $('#cu2').style.opacity=(t>S['04'].w_pres2-.2&&Math.sin(t*12)>0)?1:0;
+  CH.forEach(d=>{const s=S[d.k==='w_wpp'||d.k==='w_cert'?'05':'04'][d.k]+.05;const k=spring((t-s)*1.6);
+    d.style.opacity=(t>s&&t<T06+.2)?1:0;d.style.transform=`translate(calc(-50% + ${d.dx*clamp(k,0,1.15)}px),0) scale(${clamp(k,0,1.15)})`;});
+  hearts.forEach(h=>{const tt=t-(S['03'].w_conhece-.2)-h.d;const on=tt>0&&t<T04;h.s.style.opacity=on?clamp(1-tt/1.8):0;h.s.style.left=(h.x+Math.sin(tt*3+h.d)*20)+'px';h.s.style.top=(900-tt*260)+'px';});
+  // preço
+  const wp=S['04'].w_preco-.15; let tx=360,ty=560,ts=1.0,to=0;
+  if(t>wp&&t<T06+.3){to=1;const k=ease((t-wp-.9)/.5);tx=mix(360,560,k);ty=mix(600,235,k);ts=mix(spring((t-wp)*1.4),.42,k);}
+  if(t>=T08){to=1;const k=ease((t-T08)/.6);tx=360;ty=mix(470,540,k);ts=spring((t-T08)*1.3);
+    if(t>T09){const k2=ease((t-T09)/.5);tx=mix(360,540,k2);ty=mix(540,560,k2);ts=mix(1,.55,k2);}}
+  tag.style.opacity=to;tag.style.transform=`translate(calc(${tx}px - 50%),calc(${ty}px - 50%)) rotate(${-4+Math.sin(t*2)*2}deg) scale(${ts})`;
+  tag.style.setProperty('--sx',(((t*300)%1000)-150)+'px');
+  sparks.forEach((s,i)=>{const on=t>T08&&t<T09;const ang=s.a+t*.7;s.s.style.left=(tx-12+Math.cos(ang)*s.r*ts)+'px';s.s.style.top=(ty-14+Math.sin(ang)*s.r*.5*ts)+'px';s.s.style.opacity=on?(.35+.65*Math.abs(Math.sin(t*4+i))):0;});
+  // prévia grátis
+  const bf=t>=T06&&t<T07; bigfree.style.opacity=bf?1:0;bigfree.style.transform=`translateY(420px) scale(${spring((t-T06-.1)*1.4)*(1+.02*Math.sin(t*6))})`;
+  // CTA
+  const ctaOn=t>=T08, e9=t>T09?ease((t-T09)/.5):0;
+  free.style.opacity=ctaOn&&t>T08+.5?1:0;free.style.transform=`translate(-50%,${mix(690,930,e9)}px) scale(${spring((t-T08-.5)*1.6)})`;
+  btn.style.opacity=ctaOn&&t>T08+.8?1:0;btn.style.transform=`translate(-50%,${mix(760,995,e9)}px) scale(${spring((t-T08-.8)*1.5)*(1+.035*Math.sin(t*7))})`;
+  arrow.style.opacity=ctaOn&&t>T08+1.2?1:0;arrow.style.transform=`translate(-50%,${mix(915,1150,e9)+Math.abs(Math.sin(t*5))*14}px)`;
+  const wc=S['08'].w_corre-.1;urg.style.opacity=t>wc?1:0;urg.style.transform=`translate(-50%,${mix(390,765,e9)}px) scale(${spring((t-wc)*1.5)*(1+.05*Math.abs(Math.sin(t*5)))})`;
+  // legendas
+  const c=CHK.find(c=>t>=c.t0&&t<c.t1),cap=$('#cap');
+  let cy=1070; const soft=t>=T07&&t<T08;
+  if(t>=TC&&t<T07)cy=1110; if(t>=T08&&t<T09)cy=1050; if(t>=T09)cy=640; if(soft)cy=1000;
+  cap.className='abs'+(soft?' soft':'');cap.style.top=cy+'px';
+  if(c){if(cap.dataset.k!==String(c.t0)){cap.innerHTML=`<span>${c.html}</span>`;cap.dataset.k=c.t0;}
+    cap.firstChild.style.transform=`scale(${(soft?.9+.1*ease((t-c.t0)*3):.6+.4*spring((t-c.t0)*2.2)).toFixed(3)})`;cap.firstChild.style.opacity=soft?ease((t-c.t0)*4):1;cap.style.opacity=1;}
+  else cap.style.opacity=0;
+};
+</script></body></html>
