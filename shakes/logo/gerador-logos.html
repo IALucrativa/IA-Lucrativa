@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="UTF-8">
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Pacifico&family=Poppins:wght@700;800;900&family=Titan+One&display=swap" rel="stylesheet">
-<style>body{margin:0;background:#888} svg{display:block;margin-bottom:10px}</style></head>
+<style>body{margin:0;background:transparent} svg{display:block;margin-bottom:10px}</style></head>
 <body><div id="out"></div>
 <script>
 const C = { choc:'#3B1A0E', choc2:'#5C2E1A', pink:'#FF5C93', hot:'#FF2E7E', cream:'#FFF6E8', yellow:'#FFD23F', mint:'#3DDBB4', sky:'#5BC0EB', white:'#fff', cherry:'#E3173E' };
@@ -58,19 +58,38 @@ out.push(svg('logo-A', C.yellow, `
   </g>
 `));
 
-/* OPÇÃO B — Selo redondo */
-out.push(svg('logo-B', C.choc, `
-  <defs><path id="arcTop" d="M210 540 A330 330 0 0 1 870 540"/><path id="arcBot" d="M190 540 A350 350 0 0 0 890 540"/>
-  <clipPath id="inB"><circle cx="540" cy="540" r="392"/></clipPath></defs>
-  <circle cx="540" cy="540" r="480" fill="${C.pink}" stroke="${C.cream}" stroke-width="10"/>
-  <circle cx="540" cy="540" r="448" fill="none" stroke="${C.cream}" stroke-width="8" stroke-dasharray="2 22" stroke-linecap="round"/>
-  <circle cx="540" cy="540" r="400" fill="${C.cream}" stroke="${C.choc}" stroke-width="16"/>
-  <g clip-path="url(#inB)"><path fill="${C.choc2}" d="${dripPath(140, 100, 800, 150, [0,.6,0,1,0,.5,0,.8,0,.4,0])}"/></g>
-  <text font-family="${POP}" font-weight="900" font-size="34" letter-spacing="8" fill="${C.cream}"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">★ MILKSHAKE ★</textPath></text>
-  <text font-family="${POP}" font-weight="900" font-size="44" letter-spacing="12" fill="${C.hot}"><textPath href="#arcBot" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">ARTESANAL</textPath></text>
-  ${word3D({ id:'B', y:640, size:150, face:C.hot, outline:C.choc, extrude:C.choc, depth:12, dx:0, dy:1, sw:18 })}
-  ${cherry(540, 470, .9)}
-`));
+/* OPÇÃO B — Selo redondo (revisado) */
+const ringStar = (x, y, s, fill) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -22 L6.5 -7 L22 -6.8 L10 3.5 L13.6 19 L0 10.8 L-13.6 19 L-10 3.5 L-22 -6.8 L-6.5 -7Z" fill="${fill}"/>`;
+function badgeB(id, bg) {
+  const cx = 540, cy = 540, R_OUT = 500, R_IN = 395;
+  return svg(id, bg, `
+  <defs>
+    <path id="arcTop${id}" d="M${cx-432} ${cy} A432 432 0 0 1 ${cx+432} ${cy}"/>
+    <path id="arcBot${id}" d="M${cx-466} ${cy} A466 466 0 0 0 ${cx+466} ${cy}"/>
+    <clipPath id="in${id}"><circle cx="${cx}" cy="${cy}" r="${R_IN}"/></clipPath>
+  </defs>
+  <!-- anel externo -->
+  <circle cx="${cx}" cy="${cy}" r="${R_OUT+16}" fill="${C.choc}"/>
+  <circle cx="${cx}" cy="${cy}" r="${R_OUT}" fill="${C.hot}"/>
+  <circle cx="${cx}" cy="${cy}" r="${R_OUT-12}" fill="none" stroke="${C.cream}" stroke-width="5" stroke-dasharray="1 17" stroke-linecap="round"/>
+  <text font-family="${POP}" font-weight="900" font-size="50" letter-spacing="14" fill="${C.cream}"><textPath href="#arcTop${id}" startOffset="50%" text-anchor="middle">MILKSHAKE</textPath></text>
+  <text font-family="${POP}" font-weight="900" font-size="50" letter-spacing="14" fill="${C.cream}"><textPath href="#arcBot${id}" startOffset="50%" text-anchor="middle">ARTESANAL</textPath></text>
+  ${ringStar(cx-448, cy, 1.15, C.yellow)}${ringStar(cx+448, cy, 1.15, C.yellow)}
+  <!-- miolo -->
+  <circle cx="${cx}" cy="${cy}" r="${R_IN+14}" fill="${C.choc}"/>
+  <circle cx="${cx}" cy="${cy}" r="${R_IN}" fill="${C.cream}"/>
+  <g clip-path="url(#in${id})">
+    <path fill="${C.choc2}" d="${dripPath(cx-R_IN, cy-R_IN-10, R_IN*2, 175, [0,.55,0,.9,0,.35,.6,0,.4,0,.8,0,.5,0])}"/>
+    <path fill="${C.pink}" d="${dripPath(cx-R_IN, cy-R_IN-10, R_IN*2, 95, [.6,0,.45,0,0,.7,0,0,.55,0,.3,0,.65,0])}"/>
+    ${[[330,800,25,C.mint],[700,815,-30,C.yellow],[440,850,60,C.sky],[600,860,-50,C.hot],[520,790,10,C.mint],[770,760,40,C.pink],[280,750,-20,C.yellow]].map(s=>`<rect x="${s[0]}" y="${s[1]}" width="40" height="13" rx="6.5" fill="${s[3]}" transform="rotate(${s[2]} ${s[0]+20} ${s[1]+6})"/>`).join('')}
+  </g>
+  ${cherry(cx+18, 478, .95)}
+  ${word3D({ id:'w'+id, x:cx, y:645, size:158, face:C.hot, outline:C.choc, extrude:C.choc, depth:14, dx:.35, dy:1, sw:20 })}
+  <text x="${cx}" y="728" text-anchor="middle" font-family="${SCRIPT}" font-size="46" fill="${C.choc}">feito na hora</text>
+`);
+}
+out.push(badgeB('logo-B', C.choc));
+out.push(badgeB('logo-B-transparente', 'none'));
 
 /* OPÇÃO C — Neon doce */
 out.push(svg('logo-C', '#1E0F2E', `
