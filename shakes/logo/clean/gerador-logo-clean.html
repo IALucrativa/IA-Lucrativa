@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:transparent} svg{display:block;margin-bottom:10px}</style></head>
+<body><div id="out"></div>
+<script>
+const C = { choc:'#3B1A0E', pink:'#FF4F8B', cream:'#FFF6E8', white:'#FFFFFF' };
+const BAGEL = "'Bagel Fat One',Arial Black,sans-serif", POP = "Poppins,Arial,sans-serif";
+const svg = (id, bg, body) => `<svg id="${id}" xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">${bg?`<rect width="1080" height="1080" fill="${bg}"/>`:''}${body}</svg>`;
+
+/* calda simples: faixa com 3 gotas */
+function drip(cx, top, w, h, drops) {
+  const x0 = cx - w/2, by = top + h; let d = `M${x0} ${top} H${x0+w} V${by}`;
+  const sorted = [...drops].sort((a,b)=>b[0]-a[0]);   // [posição relativa 0..1, comprimento, largura]
+  for (const [p, L, r] of sorted) { const m = x0 + p*w;
+    d += ` H${m+r*1.8} Q${m+r} ${by} ${m+r} ${by+r} V${by+L} A${r} ${r} 0 0 1 ${m-r} ${by+L} V${by+r} Q${m-r} ${by} ${m-r*1.8} ${by}`; }
+  return d + ` H${x0}Z`;
+}
+const word = (x, y, size, fill) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="${BAGEL}" font-size="${size}" fill="${fill}">SHAKE'S</text>`;
+const small = (x, y, txt, fill, size=34, ls=12) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="${POP}" font-weight="600" font-size="${size}" letter-spacing="${ls}" fill="${fill}">${txt}</text>`;
+
+/* 1 — Selo clean: círculo chocolate, calda rosa, nome rosa */
+const selo = (id, bg) => svg(id, bg, `
+  <defs>
+    <clipPath id="c${id}"><circle cx="540" cy="540" r="470"/></clipPath>
+    <path id="t${id}" d="M150 540 A390 390 0 0 1 930 540"/>
+    <path id="b${id}" d="M122 540 A418 418 0 0 0 958 540"/>
+  </defs>
+  <circle cx="540" cy="540" r="470" fill="${C.choc}"/>
+<circle cx="540" cy="540" r="440" fill="none" stroke="${C.cream}" stroke-width="3" opacity=".5"/>
+  <g clip-path="url(#c${id})"><path fill="${C.pink}" d="${drip(540, 0, 1080, 215, [[.36,95,24],[.55,150,24],[.7,70,22]])}"/></g>
+  ${word(540, 625, 168, C.cream)}
+  <line x1="390" y1="685" x2="690" y2="685" stroke="${C.pink}" stroke-width="5" stroke-linecap="round"/>
+  ${small(540, 755, 'MILKSHAKE ARTESANAL', C.cream, 30, 10)}
+`);
+
+/* 2 — Rosa sólido: tudo em uma cor + creme */
+const rosa = (id, bg) => svg(id, bg, `
+  <defs><clipPath id="c${id}"><circle cx="540" cy="540" r="470"/></clipPath></defs>
+  <circle cx="540" cy="540" r="470" fill="${C.pink}"/>
+  <g clip-path="url(#c${id})"><path fill="${C.choc}" d="${drip(540, 0, 1080, 240, [[.33,110,26],[.5,170,26],[.68,80,24]])}"/></g>
+  ${word(540, 650, 168, C.white)}
+  ${small(540, 745, 'MILKSHAKE ARTESANAL', C.choc, 30, 10)}
+`);
+
+/* 3 — Minimalista: só o nome com uma gota */
+const mini = (id, bg) => svg(id, bg, `
+  <defs><clipPath id="w${id}"><text x="540" y="600" text-anchor="middle" font-family="${BAGEL}" font-size="190">SHAKE'S</text></clipPath></defs>
+  ${word(540, 600, 190, C.pink)}
+  <g clip-path="url(#w${id})"><path fill="${C.choc}" d="${drip(540, 400, 1000, 82, [[.2,50,15],[.47,85,15],[.8,62,15]])}"/></g>
+  <path fill="${C.choc}" d="M${540+0.45*1000-500-14} 630 q14 -40 28 0 a14 14 0 0 1 -28 0z" opacity="0"/>
+  ${small(540, 690, 'MILKSHAKE ARTESANAL', C.choc, 30, 12)}
+`);
+
+document.getElementById('out').innerHTML = [
+  selo('clean-1', C.cream), selo('clean-1-transparente', null),
+  rosa('clean-2', C.cream), rosa('clean-2-transparente', null),
+  mini('clean-3', C.cream), mini('clean-3-transparente', null),
+].join('');
+</script></body></html>
