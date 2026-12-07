@@ -193,7 +193,7 @@
         <div class="abs" style="left:0;right:0;top:637px;height:6px;background:#fff"></div>
         <div class="abs" id="ovTitle"><span>${CFG.tituloGancho}</span></div>
         <div class="abs brand" id="ovBrand" style="top:612px">🎅 ${CFG.marca}</div>
-        <div class="abs" id="ovSeal">${sealSVG()}<div class="txt"><div class="s">SÓ</div><div class="v">${CFG.preco}</div><div class="n">MENSAGEM DO NOEL</div></div></div>
+        <div class="abs" id="ovSeal">${sealSVG()}<div class="txt"><div class="s">SÓ</div><div class="v">${CFG.preco}</div><div class="n">${CFG.marca.toUpperCase()}</div></div></div>
         ${cap('capN', 'noel')}${cap('capC', 'cri')}`,
       update(t) {
         salaUpdate('s1', t);

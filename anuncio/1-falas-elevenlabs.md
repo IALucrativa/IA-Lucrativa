@@ -1,4 +1,4 @@
-# Falas para o ElevenLabs — Anúncio "Mensagem do Polo Norte"
+# Falas para o ElevenLabs — Anúncio "Noel Chamou"
 
 São **3 vozes**. Gere cada bloco como um áudio separado e baixe em MP3. Os nomes dos arquivos já seguem a ordem da montagem.
 
@@ -32,7 +32,7 @@ São **3 vozes**. Gere cada bloco como um áudio separado e baixe em MP3. Os nom
 ### Arquivo `1a-noel.mp3` — Papai Noel (~9s)
 Este é também o áudio que você usa para animar o rosto do Noel (lip sync).
 ```
-Rô, rô, rô! Oi, Davi!
+Rô, rô, rô! Oi, João!
 Isso mesmo… eu sei o seu nome!
 E já anotei aqui o seu pedido…
 uma bicicleta vermelha!

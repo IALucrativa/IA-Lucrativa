@@ -115,14 +115,14 @@ html,body{width:720px;height:1280px;overflow:hidden;font-family:P,sans-serif;bac
 <script>
 /* ======= CONFIGURAÇÃO — troque aqui ======= */
 const CFG = {
-  marca: "Mensagem do Polo Norte",
+  marca: "Noel Chamou",
   preco: "R$ 4,90",
-  nome: "Davi",
+  nome: "João",
   idade: "5 anos",
   presente: "🚲",          // emoji do presente pedido
   presenteTxt: "a bicicleta vermelha",
   ano: "2026",
-  tituloGancho: "o Davi duvidava do Papai Noel… até ouvir o próprio nome 😱",
+  tituloGancho: "o João achou que o Noel não sabia quem ele era… 😮",
   botao: "QUERO O VÍDEO<br>DO MEU FILHO",
 };
 /* ========================================== */
@@ -156,7 +156,7 @@ const smallTag=`<div class="abs tag" id="tag" style="left:478px;top:150px"><div 
 /* ---------------- CENA: OFERTA (17s) ---------------- */
 if(scene==='oferta'){
   st.innerHTML = bgHTML() + brand + `
-  <div class="abs" id="seal">${sealSVG()}<div class="txt"><div class="s">SÓ</div><div class="v">${CFG.preco}</div><div class="n">MENSAGEM DO NOEL</div></div></div>
+  <div class="abs" id="seal">${sealSVG()}<div class="txt"><div class="s">SÓ</div><div class="v">${CFG.preco}</div><div class="n">${CFG.marca.toUpperCase()}</div></div></div>
   <div class="abs" id="lead">Vídeo personalizado<br>do Papai Noel 🎄</div>
   ${smallTag}
   <div class="abs" id="phone"><div id="screen"><div id="notch"></div>
@@ -196,7 +196,7 @@ if(scene==='cta'){
 if(scene==='overlay'){
   st.innerHTML = `<div class="abs" id="ovTitle"><span>${CFG.tituloGancho}</span></div>
   <div class="abs brand" id="ovBrand">🎅 ${CFG.marca}</div>
-  <div class="abs" id="ovSeal">${sealSVG()}<div class="txt"><div class="s">SÓ</div><div class="v">${CFG.preco}</div><div class="n">MENSAGEM DO NOEL</div></div></div>`;
+  <div class="abs" id="ovSeal">${sealSVG()}<div class="txt"><div class="s">SÓ</div><div class="v">${CFG.preco}</div><div class="n">${CFG.marca.toUpperCase()}</div></div></div>`;
 }
 
 const show=(el,o,tr)=>{el.style.opacity=o;if(tr!==undefined)el.style.transform=tr};
