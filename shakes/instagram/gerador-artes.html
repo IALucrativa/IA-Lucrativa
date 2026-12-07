@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Pacifico&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#777} .a{display:block;margin:0 0 10px}</style></head>
+<body><div id="out"></div>
+<script>
+const C = { choc:'#4A2618', pink:'#F47A9B', rasp:'#E8456F', cream:'#FFF4E6', pist:'#7FA650', ninho:'#E9B44C', cookie:'#1F1B1A', mara:'#F2A007', grape:'#6B3E9A', white:'#FFFFFF' };
+const LOGO = "'Bagel Fat One',Poppins,Arial Black,sans-serif", TXT = "Poppins,Arial,sans-serif", SCRIPT = "Pacifico,cursive";
+const DRIP_MAIN = "M0 0H600V118C600 118 590 130 572 130C552 130 548 112 548 112V178C548 196 535 206 522 206C509 206 496 196 496 178V120C496 112 486 104 472 110C460 116 456 134 438 134C420 134 414 120 404 120C394 120 390 132 390 140V232C390 250 377 262 362 262C347 262 334 250 334 232V130C334 116 322 110 310 116C298 122 290 140 270 140C250 140 246 124 234 124C222 124 218 134 218 144V176C218 192 206 202 193 202C180 202 168 192 168 176V126C168 112 156 104 142 112C128 120 124 138 104 138C84 138 82 120 70 120C58 120 56 132 56 140V196C56 212 44 222 31 222C18 222 6 212 6 196V128L0 120Z";
+const DRIP_TOP = "M0 0H600V62C590 76 578 70 568 66C556 62 548 74 548 84C548 96 538 104 528 104C518 104 508 96 508 84V72C508 64 498 58 488 64C474 72 464 82 446 76C430 70 424 60 410 68C400 74 400 86 390 92C380 98 366 94 364 82C362 70 352 64 340 70C326 78 318 90 300 84C284 78 276 66 262 72C252 76 252 92 240 98C228 104 214 98 214 86C214 74 204 66 192 72C178 80 172 92 152 86C134 80 128 64 110 70C98 74 98 88 86 92C74 96 62 90 62 78C62 66 50 62 38 68C24 76 12 76 0 66Z";
+
+const drips = (w, main, top, sy=1) => `<g transform="scale(${w/600} ${w/600*sy})"><path d="${DRIP_MAIN}" fill="${main}"/>${top?`<path d="${DRIP_TOP}" fill="${top}"/>`:''}</g>`;
+const dots = (id, a, b) => `<pattern id="${id}" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="4" fill="${a}" fill-opacity=".10"/><circle cx="30" cy="30" r="4" fill="${b}" fill-opacity=".12"/></pattern>`;
+const logo = (x, y, size, fill, stroke, shadow) => `
+  <text x="${x}" y="${y}" text-anchor="middle" font-family="${LOGO}" font-size="${size}" fill="${shadow}" stroke="${shadow}" stroke-width="${size/10}" stroke-linejoin="round" transform="translate(${size/20} ${size/17})">SHAKE'S</text>
+  <text x="${x}" y="${y}" text-anchor="middle" font-family="${LOGO}" font-size="${size}" fill="${fill}" stroke="${stroke}" stroke-width="${size/10}" stroke-linejoin="round" paint-order="stroke">SHAKE'S</text>`;
+const cup = (x, y, s, ink, body, top, accent) => `
+  <g transform="translate(${x} ${y}) scale(${s})">
+    <path d="M-26 -18 L26 -18 L19 40 Q18 48 10 48 L-10 48 Q-18 48 -19 40Z" fill="${body}" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-24 -2 L24 -2" stroke="${ink}" stroke-width="5"/>
+    <path d="M-30 -18 Q-30 -46 0 -46 Q30 -46 30 -18Z" fill="${top}" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="0" cy="-52" r="8" fill="#E23B4E" stroke="${ink}" stroke-width="4"/>
+    <path d="M8 -46 L22 -82" stroke="${ink}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-15 12 h30" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>
+  </g>`;
+const T = (x, y, s, fill, txt, o={}) => `<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="${o.f||TXT}" font-weight="${o.w||800}" font-size="${s}" fill="${fill}" ${o.ls?`letter-spacing="${o.ls}"`:''} ${o.extra||''}>${txt}</text>`;
+const lines = (x, y, s, lh, fill, arr, o={}) => arr.map((t,i)=>T(x, y+i*lh, s, fill, t, o)).join('');
+const wave = (y, w, h, fill) => { let d=`M0 ${y}`; for(let i=0;i<w;i+=w/4) d+=` Q${i+w/8} ${y-26} ${i+w/4} ${y}`; return `<path d="${d} V${h} H0Z" fill="${fill}"/>`; };
+const pill = (x, y, w, h, fill, txt, color, s=34) => `<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${fill}"/>${T(x, y+s*0.36, s, color, txt)}`;
+const footer = (w, h, fill, color) => `${wave(h-90, w, h, fill)}${T(w/2, h-34, 30, color, '@shakes.oficial', {w:700})}`;
+const svg = (id, w, h, body) => `<svg class="a" id="${id}" xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`;
+
+const A = [];
+/* ---------- Foto de perfil ---------- */
+A.push(svg('perfil', 1080, 1080, `
+  <rect width="1080" height="1080" fill="${C.choc}"/>
+  ${drips(1080, C.pink, C.cream, .75)}
+  ${cup(540, 480, 2.3, C.choc, C.cream, C.pink, C.pink)}
+  ${logo(540, 790, 210, C.cream, C.choc, C.pink)}
+`));
+
+/* ---------- Feed (1080 × 1350) ---------- */
+const W = 1080, H = 1350;
+// 1 Lançamento
+A.push(svg('post01', W, H, `
+  <defs>${dots('d1', C.choc, C.pink)}</defs>
+  <rect width="${W}" height="${H}" fill="${C.cream}"/><rect width="${W}" height="${H}" fill="url(#d1)"/>
+  ${drips(W, C.choc, C.pink, .8)}
+  ${T(540, 420, 54, C.choc, 'CHEGOU NA CIDADE', {ls:6})}
+  ${logo(540, 640, 230, C.cream, C.choc, C.pink)}
+  ${T(540, 760, 64, C.choc, 'milkshake artesanal', {f:SCRIPT, w:400})}
+  ${lines(540, 900, 46, 64, C.choc, ['Cremoso de verdade.', 'Feito na hora, na garrafinha.'], {w:600})}
+  ${pill(540, 1110, 560, 110, C.rasp, 'PEÇA O SEU 🥤', C.white, 46)}
+  ${footer(W, H, C.choc, C.cream)}
+`));
+// 2 Cardápio
+const row = (y, ml, price, c) => `
+  <rect x="120" y="${y-70}" width="840" height="140" rx="70" fill="${C.cream}" />
+  <circle cx="200" cy="${y}" r="54" fill="${c}"/>${T(200, y+14, 36, C.cream, '🥤', {w:400})}
+  ${T(290, y+18, 54, C.choc, ml, {a:'start', f:LOGO, w:400})}
+  ${T(920, y+20, 62, C.rasp, price, {a:'end', f:LOGO, w:400})}`;
+A.push(svg('post02', W, H, `
+  <rect width="${W}" height="${H}" fill="${C.choc}"/>
+  ${drips(W, C.pink, C.cream, .5)}
+  ${T(540, 330, 120, C.cream, 'CARDÁPIO', {f:LOGO, w:400})}
+  ${T(540, 400, 44, C.pink, 'escolha o seu tamanho', {f:SCRIPT, w:400})}
+  ${row(540, '300 ml', 'R$ 15', C.pink)}${row(720, '500 ml', 'R$ 25', C.ninho)}${row(900, '1 litro', 'R$ 40', C.pist)}
+  ${T(540, 1080, 38, C.cream, 'Todos os sabores no mesmo preço', {w:600})}
+  ${footer(W, H, C.pink, C.choc)}
+`));
+// 3 Sabores
+const FL = [['Chocolate', C.choc], ['Morango', C.rasp], ['Ninho', C.ninho], ['Pistache', C.pist], ['Cookies', C.cookie], ['Maracujá', C.mara]];
+const bottle = (x, y, c, n) => `
+  <g transform="translate(${x} ${y})">
+    <rect x="-34" y="-150" width="68" height="40" rx="10" fill="${C.cookie}"/>
+    <path d="M-34 -112 H34 V-84 Q34 -60 58 -42 Q80 -24 80 6 V120 Q80 150 50 150 H-50 Q-80 150 -80 120 V6 Q-80 -24 -58 -42 Q-34 -60 -34 -84Z" fill="${c}" stroke="${C.choc}" stroke-width="6"/>
+    <rect x="-60" y="-8" width="120" height="96" rx="16" fill="${C.cream}"/>
+    ${T(0, 34, 26, C.choc, "SHAKE'S", {f:LOGO, w:400})}${T(0, 66, 16, C.choc, 'artesanal', {w:600})}
+    ${T(0, 205, 40, C.choc, n, {f:SCRIPT, w:400})}
+  </g>`;
+A.push(svg('post03', W, H, `
+  <defs>${dots('d3', C.rasp, C.choc)}</defs>
+  <rect width="${W}" height="${H}" fill="#FFEFF3"/><rect width="${W}" height="${H}" fill="url(#d3)"/>
+  ${T(540, 170, 120, C.choc, 'SABORES', {f:LOGO, w:400})}
+  ${T(540, 240, 44, C.rasp, 'qual é o seu favorito?', {f:SCRIPT, w:400})}
+  ${FL.map((f,i)=>bottle(200 + (i%3)*340, 500 + Math.floor(i/3)*420, f[1], f[0])).join('')}
+  ${footer(W, H, C.rasp, C.cream)}
+`));
+// 4 Pix
+const step = (y, n, t1, t2) => `
+  <circle cx="200" cy="${y}" r="62" fill="${C.pink}" stroke="${C.choc}" stroke-width="6"/>${T(200, y+26, 72, C.choc, n, {f:LOGO, w:400})}
+  ${T(300, y-8, 50, C.cream, t1, {a:'start'})}${T(300, y+48, 36, C.cream, t2, {a:'start', w:500, extra:'fill-opacity=".85"'})}`;
+A.push(svg('post04', W, H, `
+  <rect width="${W}" height="${H}" fill="${C.choc}"/>
+  ${drips(W, C.cream, C.pink, .5)}
+  ${T(540, 340, 104, C.cream, 'PAGUE NO PIX', {f:LOGO, w:400})}
+  ${T(540, 410, 44, C.pink, 'rapidinho, direto na garrafinha', {f:SCRIPT, w:400})}
+  ${step(580, '1', 'Pegue seu shake', 'escolha o sabor e o tamanho')}
+  ${step(780, '2', 'Aponte a câmera', 'no QR Code do rótulo')}
+  ${step(980, '3', 'Pronto! 🎉', 'é só confirmar no app do banco')}
+  ${footer(W, H, C.pink, C.choc)}
+`));
+// 5 Inauguração
+A.push(svg('post05', W, H, `
+  <defs>${dots('d5', C.choc, C.white)}</defs>
+  <rect width="${W}" height="${H}" fill="${C.rasp}"/><rect width="${W}" height="${H}" fill="url(#d5)"/>
+  ${drips(W, C.choc, null, .55)}
+  ${T(540, 390, 60, C.cream, 'SEMANA DE', {ls:8})}
+  ${T(540, 540, 150, C.cream, 'INAUGURAÇÃO', {f:LOGO, w:400, extra:`stroke="${C.choc}" stroke-width="14" paint-order="stroke" stroke-linejoin="round" textLength="960" lengthAdjust="spacingAndGlyphs"`})}
+  <g transform="translate(540 790) rotate(-6)">
+    <rect x="-330" y="-140" width="660" height="280" rx="40" fill="${C.cream}" stroke="${C.choc}" stroke-width="10"/>
+    ${T(0, -40, 54, C.choc, '2º SHAKE COM')}
+    ${T(0, 90, 150, C.rasp, '20% OFF', {f:LOGO, w:400})}
+  </g>
+  ${T(540, 1060, 32, C.cream, 'Válido de __/__ a __/__ • enquanto durar o estoque', {w:600})}
+  ${footer(W, H, C.choc, C.cream)}
+`));
+// 6 Feito na hora
+A.push(svg('post06', W, H, `
+  <defs>${dots('d6', C.pist, C.choc)}</defs>
+  <rect width="${W}" height="${H}" fill="#F3F8EA"/><rect width="${W}" height="${H}" fill="url(#d6)"/>
+  ${cup(540, 360, 3, C.choc, C.cream, C.pist, C.pink)}
+  ${lines(540, 680, 100, 110, C.choc, ['FEITO NA', 'HORA'], {f:LOGO, w:400})}
+  ${T(540, 900, 46, C.pist, 'com ingredientes de verdade', {f:SCRIPT, w:400})}
+  ${lines(540, 1010, 38, 54, C.choc, ['Sorvete cremoso • leite • caldas • toppings', 'Sem pó pronto. Sem pressa.'], {w:600})}
+  ${footer(W, H, C.pist, C.cream)}
+`));
+// 7 Enquete
+A.push(svg('post07', W, H, `
+  <rect width="${W}" height="${H}" fill="${C.cream}"/>
+  ${drips(W, C.ninho, C.choc, .5)}
+  ${T(540, 340, 110, C.choc, 'QUAL É O SEU?', {f:LOGO, w:400})}
+  ${T(540, 410, 44, C.choc, 'comenta o emoji do seu sabor 👇', {w:600})}
+  ${[['🍫','Chocolate'],['🍓','Morango'],['🥛','Ninho'],['🌰','Pistache'],['🍪','Cookies'],['💛','Maracujá']].map((e,i)=>{
+    const x = 300 + (i%2)*480, y = 560 + Math.floor(i/2)*170;
+    return `<rect x="${x-210}" y="${y-62}" width="420" height="124" rx="62" fill="${C.white}" stroke="${C.choc}" stroke-width="6"/>
+            ${T(x-140, y+24, 64, C.choc, e[0], {w:400})}${T(x-80, y+18, 48, C.choc, e[1], {a:'start', f:SCRIPT, w:400})}`;}).join('')}
+  ${footer(W, H, C.choc, C.cream)}
+`));
+// 8 Como pedir
+const card = (y, ic, t1, t2, c) => `
+  <rect x="110" y="${y-90}" width="860" height="180" rx="40" fill="${C.white}" stroke="${C.choc}" stroke-width="6"/>
+  <circle cx="220" cy="${y}" r="58" fill="${c}"/>${T(220, y+22, 60, C.white, ic, {w:400})}
+  ${T(310, y-6, 50, C.choc, t1, {a:'start'})}${T(310, y+48, 34, C.choc, t2, {a:'start', w:500})}`;
+A.push(svg('post08', W, H, `
+  <defs>${dots('d8', C.choc, C.pink)}</defs>
+  <rect width="${W}" height="${H}" fill="#FFFBF0"/><rect width="${W}" height="${H}" fill="url(#d8)"/>
+  ${T(540, 200, 120, C.choc, 'COMO PEDIR', {f:LOGO, w:400})}
+  ${T(540, 270, 44, C.rasp, 'é fácil, olha só', {f:SCRIPT, w:400})}
+  ${card(450, '💬', 'WhatsApp', '(41) 99999-0000', C.pist)}
+  ${card(690, '📩', 'Direct', 'chama a gente aqui no Insta', C.rasp)}
+  ${card(930, '🛵', 'Entrega ou retirada', 'consulte sua região', C.ninho)}
+  ${footer(W, H, C.choc, C.cream)}
+`));
+// 9 Marque a gente
+A.push(svg('post09', W, H, `
+  <rect width="${W}" height="${H}" fill="${C.choc}"/>
+  ${drips(W, C.rasp, C.cream, .55)}
+  ${cup(540, 520, 2.4, C.choc, C.cream, C.pink, C.pink)}
+  ${lines(540, 800, 92, 104, C.cream, ['POSTOU,', 'MARCOU!'], {f:LOGO, w:400})}
+  ${lines(540, 1020, 40, 56, C.cream, ['Marque @shakes.oficial nos stories', 'que a gente reposta 💕'], {w:600})}
+  ${footer(W, H, C.pink, C.choc)}
+`));
+
+/* ---------- Capas de destaque (1080 × 1920, ícone no centro) ---------- */
+const HL = [['cardapio','🥤','CARDÁPIO',C.choc],['sabores','🍓','SABORES',C.rasp],['pix','💸','PIX',C.pist],['pedidos','🛵','PEDIDOS',C.ninho],['clientes','💕','CLIENTES',C.pink],['promo','🎉','PROMO',C.mara]];
+HL.forEach(([id, e, n, c]) => A.push(svg('destaque-'+id, 1080, 1920, `
+  <rect width="1080" height="1920" fill="${C.cream}"/>
+  <circle cx="540" cy="960" r="300" fill="${c}"/>
+  <circle cx="540" cy="960" r="270" fill="none" stroke="${C.cream}" stroke-width="8" stroke-dasharray="6 18" stroke-linecap="round"/>
+  ${T(540, 1010, 190, C.white, e, {w:400})}
+`)));
+
+/* ---------- Stories (1080 × 1920) ---------- */
+A.push(svg('story-cardapio-do-dia', 1080, 1920, `
+  <defs>${dots('ds1', C.choc, C.pink)}</defs>
+  <rect width="1080" height="1920" fill="${C.cream}"/><rect width="1080" height="1920" fill="url(#ds1)"/>
+  ${drips(1080, C.choc, C.pink, .7)}
+  ${logo(540, 560, 150, C.cream, C.choc, C.pink)}
+  ${T(540, 680, 90, C.choc, 'SABORES DE HOJE', {f:LOGO, w:400})}
+  ${[0,1,2,3].map(i=>`<rect x="150" y="${760+i*190}" width="780" height="150" rx="75" fill="${C.white}" stroke="${C.choc}" stroke-width="6" stroke-dasharray="${i?'0':'0'}"/>${T(540, 855+i*190, 44, C.choc, i===0?'escreva o sabor aqui ✍️':'', {w:500, extra:'fill-opacity=".4"'})}`).join('')}
+  ${pill(540, 1640, 620, 130, C.rasp, 'PEÇA PELO DIRECT', C.white, 50)}
+`));
+A.push(svg('story-acabou-de-sair', 1080, 1920, `
+  <rect width="1080" height="1920" fill="${C.rasp}"/>
+  ${drips(1080, C.choc, null, .7)}
+  ${T(540, 470, 66, C.cream, 'ACABOU DE SAIR', {ls:8})}
+  <rect x="140" y="540" width="800" height="900" rx="60" fill="${C.cream}" stroke="${C.choc}" stroke-width="10"/>
+  ${T(540, 990, 46, C.choc, 'cole a foto do', {w:600, extra:'fill-opacity=".45"'})}${T(540, 1050, 46, C.choc, 'shake aqui 📸', {w:600, extra:'fill-opacity=".45"'})}
+  ${logo(540, 1640, 130, C.cream, C.choc, C.choc)}
+  ${T(540, 1740, 44, C.cream, 'corre que é por tempo limitado!', {f:SCRIPT, w:400})}
+`));
+
+document.getElementById('out').innerHTML = A.join('');
+</script></body></html>

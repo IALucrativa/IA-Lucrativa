@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHAKE'S – Kit Instagram</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Pacifico&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --choc:#4A2618; --pink:#F47A9B; --rasp:#E8456F; --cream:#FFF4E6; --pist:#7FA650; --ninho:#E9B44C; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Poppins, Arial, sans-serif; background:var(--cream); color:var(--choc); line-height:1.55; }
+  header { background:var(--choc); color:var(--cream); padding:36px 20px 44px; text-align:center; }
+  header h1 { font-family:'Bagel Fat One', sans-serif; font-weight:400; font-size:44px; margin:0; text-shadow:3px 3px 0 var(--pink); }
+  header p { margin:6px 0 0; font-family:Pacifico, cursive; color:var(--pink); font-size:20px; }
+  nav { position:sticky; top:0; z-index:5; background:#fff; display:flex; gap:6px; overflow-x:auto; padding:10px 14px; border-bottom:2px solid #f0e2d2; }
+  nav a { white-space:nowrap; text-decoration:none; color:var(--choc); font-weight:700; font-size:13px; padding:6px 12px; border-radius:999px; background:var(--cream); }
+  main { max-width:900px; margin:0 auto; padding:20px 16px 60px; }
+  section { background:#fff; border-radius:20px; padding:22px; margin:18px 0; box-shadow:0 6px 20px rgba(74,38,24,.07); }
+  h2 { font-family:'Bagel Fat One', sans-serif; font-weight:400; font-size:28px; margin:0 0 10px; }
+  h3 { margin:18px 0 6px; font-size:17px; }
+  .copy { position:relative; background:var(--cream); border-radius:14px; padding:14px 16px; white-space:pre-wrap; font-size:14.5px; margin:8px 0; border:1.5px dashed #e6cdb8; }
+  .copy button { position:absolute; top:8px; right:8px; border:0; background:var(--choc); color:#fff; border-radius:999px; padding:5px 12px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+  .copy button.ok { background:var(--pist); }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; }
+  .grid img { width:100%; display:block; aspect-ratio:4/5; object-fit:cover; }
+  .hl { display:flex; gap:14px; flex-wrap:wrap; }
+  .hl figure { margin:0; text-align:center; font-size:12px; font-weight:700; }
+  .hl img { width:76px; height:76px; border-radius:50%; object-fit:cover; object-position:center; display:block; border:3px solid #eee; }
+  .row { display:flex; gap:14px; flex-wrap:wrap; align-items:flex-start; }
+  .row img { border-radius:14px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { padding:8px 10px; border-bottom:1px solid #f0e2d2; text-align:left; vertical-align:top; }
+  th { background:var(--cream); }
+  .tag { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; color:#fff; }
+  .t-feed { background:var(--rasp); } .t-reels { background:var(--choc); } .t-story { background:var(--pist); } .t-car { background:var(--ninho); }
+  ol, ul { padding-left:22px; } li { margin:4px 0; }
+  .note { background:#FFEFF3; border-left:5px solid var(--rasp); padding:10px 14px; border-radius:10px; font-size:14px; }
+  .post { display:grid; grid-template-columns:170px 1fr; gap:16px; margin:18px 0; align-items:start; }
+  .post img { width:100%; border-radius:12px; }
+  @media (max-width:600px) { .post { grid-template-columns:1fr; } .post img { max-width:240px; } header h1 { font-size:34px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>SHAKE'S</h1>
+  <p>kit completo para o Instagram</p>
+</header>
+<nav>
+  <a href="#passo">1. Criar conta</a><a href="#perfil">2. Perfil e bio</a><a href="#destaques">3. Destaques</a>
+  <a href="#feed">4. Primeiros 9 posts</a><a href="#stories">5. Stories</a><a href="#reels">6. Reels</a>
+  <a href="#hashtags">7. Hashtags</a><a href="#calendario">8. Calendário 30 dias</a><a href="#dicas">9. Dicas</a>
+</nav>
+<main>
+
+<section id="passo">
+  <h2>1. Criando a conta passo a passo</h2>
+  <ol>
+    <li>Baixe o Instagram e toque em <b>Criar nova conta</b>. Use um e-mail ou número <b>só da loja</b>.</li>
+    <li>Escolha o <b>nome de usuário</b> (sugestões abaixo). Se o primeiro estiver ocupado, teste os outros.</li>
+    <li>Coloque a <b>foto de perfil</b> (<code>img/perfil.png</code>).</li>
+    <li>Vá em <b>Editar perfil → Mudar para conta profissional → Empresa</b>.</li>
+    <li>Categoria: <b>Loja de sobremesas</b> (ou "Sorveteria"/"Lanchonete").</li>
+    <li>Adicione o botão de <b>WhatsApp</b>: Editar perfil → Botões de ação/Contato → WhatsApp.</li>
+    <li>Cole a <b>bio</b> e o <b>link</b> (o link do WhatsApp fica assim: <code>wa.me/55DDDNUMERO</code>).</li>
+    <li>Publique os <b>9 posts</b> na ordem certa (do 1 ao 9), crie os <b>destaques</b> e comece o calendário.</li>
+  </ol>
+  <h3>Sugestões de @ (nome de usuário)</h3>
+  <div class="copy">@shakes.oficial
+@shakes.milkshake
+@shakes.artesanal
+@shakes.[suacidade]   (ex.: @shakes.curitiba)
+@vemdeshakes
+@shakes_br</div>
+  <p class="note">Não consigo ver quais estão livres: o Instagram mostra na hora em que você digita. <b>Prefira um @ curto e sem números.</b> Depois de escolher, troque "@shakes.oficial" nas artes, se for diferente: eu ajusto e gero tudo de novo para você.</p>
+</section>
+
+<section id="perfil">
+  <h2>2. Perfil e bio</h2>
+  <div class="row">
+    <img src="img/perfil.png" alt="Foto de perfil" width="160" style="border-radius:50%">
+    <div style="flex:1;min-width:240px">
+      <h3>Nome (campo "Nome", aparece na busca)</h3>
+      <div class="copy">SHAKE'S | Milkshake Artesanal</div>
+      <h3>Bio (até 150 caracteres)</h3>
+      <div class="copy">🥤 Milkshake artesanal cremoso de verdade
+🍫🍓 6 sabores • 300ml a 1L
+📍 [Sua cidade] • Entrega e retirada
+💸 Pix na garrafinha
+👇 Peça pelo WhatsApp</div>
+      <h3>Bio alternativa (mais divertida)</h3>
+      <div class="copy">O shake mais cremoso da cidade 🤤
+Feito na hora, na garrafinha 🥤
+📍 [Sua cidade] • Seg a Sáb
+👇 Peça o seu agora</div>
+    </div>
+  </div>
+</section>
+
+<section id="destaques">
+  <h2>3. Destaques (capas prontas)</h2>
+  <p>Crie um story com a capa, publique e depois toque em <b>Novo destaque</b> no perfil. Ao escolher a capa, centralize o círculo.</p>
+  <div class="hl">
+    <figure><img src="img/destaque-cardapio.png" alt="">Cardápio</figure>
+    <figure><img src="img/destaque-sabores.png" alt="">Sabores</figure>
+    <figure><img src="img/destaque-pix.png" alt="">Pix</figure>
+    <figure><img src="img/destaque-pedidos.png" alt="">Pedidos</figure>
+    <figure><img src="img/destaque-clientes.png" alt="">Clientes</figure>
+    <figure><img src="img/destaque-promo.png" alt="">Promo</figure>
+  </div>
+  <h3>O que colocar em cada um</h3>
+  <ul>
+    <li><b>Cardápio:</b> tamanhos e preços (post 2) e os sabores do dia.</li>
+    <li><b>Sabores:</b> um story com foto real de cada sabor.</li>
+    <li><b>Pix:</b> o passo a passo do pagamento (post 4) e um vídeo curto escaneando o rótulo.</li>
+    <li><b>Pedidos:</b> como pedir, regiões de entrega, horários.</li>
+    <li><b>Clientes:</b> repostagens de clientes que marcaram a loja (só com fotos de verdade).</li>
+    <li><b>Promo:</b> promoções ativas. Apague quando acabarem.</li>
+  </ul>
+</section>
+
+<section id="feed">
+  <h2>4. Os 9 primeiros posts</h2>
+  <p>Publique <b>do 1 ao 9</b>, um por vez (pode ser tudo no mesmo dia ou um por dia). No fim, o perfil fica assim:</p>
+  <div class="grid">
+    <img src="img/post09.png" alt=""><img src="img/post08.png" alt=""><img src="img/post07.png" alt="">
+    <img src="img/post06.png" alt=""><img src="img/post05.png" alt=""><img src="img/post04.png" alt="">
+    <img src="img/post03.png" alt=""><img src="img/post02.png" alt=""><img src="img/post01.png" alt="">
+  </div>
+
+  <div class="post"><img src="img/post01.png" alt=""><div><h3>Post 1 · Lançamento</h3>
+  <div class="copy">CHEGOU A SHAKE'S! 🥤✨
+
+Milkshake artesanal, cremoso de verdade, feito na hora e servido na garrafinha pra você levar pra onde quiser.
+
+São 6 sabores pra começar: chocolate, morango, ninho, pistache, cookies e maracujá. Qual você vai provar primeiro? 👇
+
+📲 Pedidos pelo WhatsApp (link na bio)
+💸 Pague no Pix direto pelo QR Code do rótulo
+
+#milkshake #shake #milkshakeartesanal #sobremesa #docesartesanais</div></div></div>
+
+  <div class="post"><img src="img/post02.png" alt=""><div><h3>Post 2 · Cardápio</h3>
+  <div class="copy">Tem tamanho pra todo tipo de vontade 😋
+
+🥤 300 ml – R$ 15
+🥤 500 ml – R$ 25
+🥤 1 litro – R$ 40 (pra dividir… ou não 👀)
+
+Todos os sabores no mesmo preço!
+Salva esse post pra não esquecer 📌
+
+#cardapio #milkshake #shake #sobremesa</div></div></div>
+
+  <div class="post"><img src="img/post03.png" alt=""><div><h3>Post 3 · Sabores</h3>
+  <div class="copy">Nossos 6 sabores 🍫🍓🥛🌰🍪💛
+
+Chocolate • Morango • Ninho • Pistache • Cookies • Maracujá
+
+Tudo batido na hora, com sorvete de verdade e muita calda. Conta aqui: qual é o seu time? 👇
+
+#milkshake #sabores #chocolate #ninho #pistache</div></div></div>
+
+  <div class="post"><img src="img/post04.png" alt=""><div><h3>Post 4 · Pague no Pix</h3>
+  <div class="copy">Pagar ficou fácil demais 💸
+
+Toda garrafinha SHAKE'S vem com o QR Code do Pix no rótulo:
+1️⃣ Pegue seu shake
+2️⃣ Aponte a câmera do celular pro QR Code
+3️⃣ Confirme no app do banco e pronto!
+
+Sem maquininha, sem troco, sem fila 🙌
+
+#pix #milkshake #shake</div></div></div>
+
+  <div class="post"><img src="img/post05.png" alt=""><div><h3>Post 5 · Promoção de inauguração</h3>
+  <div class="copy">🎉 SEMANA DE INAUGURAÇÃO 🎉
+
+Pra comemorar a chegada da SHAKE'S: comprando 2 shakes, o segundo sai com 20% OFF!
+
+📅 Válido de __/__ a __/__
+⚠️ Enquanto durar o estoque
+
+Marca aqui quem vai dividir com você 👇
+
+#promocao #inauguracao #milkshake</div>
+  <p class="note">Edite a promoção e as datas como quiser antes de postar. A data na arte está em branco (__/__): me diga as datas e eu gero a imagem preenchida.</p></div></div>
+
+  <div class="post"><img src="img/post06.png" alt=""><div><h3>Post 6 · Feito na hora</h3>
+  <div class="copy">Aqui não tem pó pronto 🙅‍♀️
+
+Cada SHAKE'S é batido na hora, com sorvete cremoso, leite, caldas e toppings de verdade. É por isso que ele é tão cremoso 🤤
+
+Já provou? Conta pra gente 👇
+
+#feitonahora #artesanal #milkshake</div></div></div>
+
+  <div class="post"><img src="img/post07.png" alt=""><div><h3>Post 7 · Enquete (engajamento)</h3>
+  <div class="copy">VAMOS VER QUAL GANHA? 🏆
+
+Comenta só o emoji do seu sabor favorito:
+🍫 Chocolate
+🍓 Morango
+🥛 Ninho
+🌰 Pistache
+🍪 Cookies
+💛 Maracujá
+
+O mais votado vai ganhar uma surpresa essa semana 👀</div></div></div>
+
+  <div class="post"><img src="img/post08.png" alt=""><div><h3>Post 8 · Como pedir</h3>
+  <div class="copy">Bateu a vontade? É só pedir 🥤
+
+💬 WhatsApp: (41) 99999-0000
+📩 Direct aqui do Insta
+🛵 Entrega ou retirada (consulte sua região)
+
+⏰ Horário: [seg a sáb, das __h às __h]
+
+#delivery #milkshake #shake</div>
+  <p class="note">Troque o número de exemplo pelo seu WhatsApp e eu atualizo a arte.</p></div></div>
+
+  <div class="post"><img src="img/post09.png" alt=""><div><h3>Post 9 · Marque a gente</h3>
+  <div class="copy">Postou, marcou! 📸💕
+
+Tirou foto com seu SHAKE'S? Posta nos stories e marca @shakes.oficial: a gente reposta todo mundo!
+
+Bora encher nosso destaque de clientes 🥤</div></div></div>
+</section>
+
+<section id="stories">
+  <h2>5. Stories</h2>
+  <div class="row">
+    <img src="img/story-cardapio-do-dia.png" alt="" width="200">
+    <img src="img/story-acabou-de-sair.png" alt="" width="200">
+  </div>
+  <ul>
+    <li><b>Sabores de hoje:</b> poste pela manhã e escreva os sabores do dia por cima com a ferramenta de texto.</li>
+    <li><b>Acabou de sair:</b> cole a foto de um shake recém-feito por cima do quadro (adesivo de foto).</li>
+  </ul>
+  <h3>Rotina diária de stories (5 a 8 por dia)</h3>
+  <ol>
+    <li>☀️ Manhã: "Abrimos!" + sabores do dia.</li>
+    <li>🎥 Bastidor: vídeo de 5 s batendo o shake ou colocando a calda.</li>
+    <li>📊 Enquete ou caixinha: "Chocolate ou Ninho?", "Qual sabor novo vocês querem?".</li>
+    <li>📦 Pedido saindo: foto das garrafinhas prontas (sem mostrar endereço do cliente).</li>
+    <li>💕 Repost de cliente que marcou a loja.</li>
+    <li>⏰ Fim do dia: "Últimas unidades!" com o link do WhatsApp (adesivo Link).</li>
+  </ol>
+</section>
+
+<section id="reels">
+  <h2>6. Ideias de Reels (o que mais traz seguidores)</h2>
+  <p>Vídeos de 7 a 15 segundos, celular na vertical, boa luz (perto da janela). Use um áudio em alta do próprio Instagram.</p>
+  <table>
+    <tr><th>Reels</th><th>Roteiro</th><th>Texto na tela</th></tr>
+    <tr><td><b>A calda escorrendo</b></td><td>Câmera lenta da calda de chocolate descendo pela parede da garrafinha.</td><td>"isso aqui deveria ser proibido 🤤"</td></tr>
+    <tr><td><b>Do zero ao shake</b></td><td>Cortes rápidos: sorvete → leite → liquidificador → calda → garrafa → rótulo.</td><td>"como nasce um SHAKE'S"</td></tr>
+    <tr><td><b>Pagando no Pix</b></td><td>Mão pega a garrafa, aponta o celular pro QR, aparece "pagamento feito".</td><td>"o shake que você paga com a câmera 📱"</td></tr>
+    <tr><td><b>Reação</b></td><td>Amigo ou cliente provando pela primeira vez (peça permissão antes de postar).</td><td>"primeira vez provando o de pistache"</td></tr>
+    <tr><td><b>Arrume comigo</b></td><td>Preparando um pedido grande: várias garrafinhas sendo enchidas e enfileiradas.</td><td>"preparando 20 shakes pra uma festa 🎉"</td></tr>
+    <tr><td><b>Ranking</b></td><td>Mostre os 6 sabores, um por um, do menos ao mais vendido.</td><td>"ranking dos mais pedidos da semana"</td></tr>
+  </table>
+</section>
+
+<section id="hashtags">
+  <h2>7. Hashtags</h2>
+  <p>Use de <b>5 a 10</b> por post, misturando os grupos. Troque <code>[cidade]</code> pelo nome da sua cidade (ex.: #curitiba).</p>
+  <h3>Produto</h3>
+  <div class="copy">#milkshake #shake #milkshakeartesanal #shakegelado #sobremesa #docesartesanais #sorvete #docinho</div>
+  <h3>Sabores</h3>
+  <div class="copy">#chocolate #ninho #nutella #pistache #morango #cookiesandcream #maracuja</div>
+  <h3>Local (as mais importantes para vender)</h3>
+  <div class="copy">#[cidade] #[cidade]delivery #docesem[cidade] #sobremesa[cidade] #delivery[cidade] #[bairro]</div>
+</section>
+
+<section id="calendario">
+  <h2>8. Calendário dos primeiros 30 dias</h2>
+  <p>Meta: <b>1 post ou Reels por dia</b> + stories todo dia. Melhores horários: <b>11h–13h</b> e <b>18h–21h</b>.</p>
+  <table>
+    <tr><th>Dia</th><th>Formato</th><th>Conteúdo</th></tr>
+    <tr><td>1</td><td><span class="tag t-feed">Feed</span></td><td>Posts 1, 2 e 3 (lançamento, cardápio, sabores)</td></tr>
+    <tr><td>2</td><td><span class="tag t-feed">Feed</span></td><td>Posts 4, 5 e 6 (Pix, inauguração, feito na hora)</td></tr>
+    <tr><td>3</td><td><span class="tag t-feed">Feed</span></td><td>Posts 7, 8 e 9 (enquete, como pedir, marque a gente)</td></tr>
+    <tr><td>4</td><td><span class="tag t-reels">Reels</span></td><td>A calda escorrendo</td></tr>
+    <tr><td>5</td><td><span class="tag t-story">Stories</span></td><td>Enquete "qual sabor novo vocês querem?"</td></tr>
+    <tr><td>6</td><td><span class="tag t-car">Carrossel</span></td><td>Foto real de cada sabor (6 fotos)</td></tr>
+    <tr><td>7</td><td><span class="tag t-reels">Reels</span></td><td>Do zero ao shake</td></tr>
+    <tr><td>8</td><td><span class="tag t-feed">Feed</span></td><td>Foto do produto mais vendido + "o queridinho da semana"</td></tr>
+    <tr><td>9</td><td><span class="tag t-reels">Reels</span></td><td>Pagando no Pix</td></tr>
+    <tr><td>10</td><td><span class="tag t-story">Stories</span></td><td>Caixinha de perguntas: "pergunte qualquer coisa"</td></tr>
+    <tr><td>11</td><td><span class="tag t-car">Carrossel</span></td><td>"5 motivos pra pedir um SHAKE'S hoje"</td></tr>
+    <tr><td>12</td><td><span class="tag t-reels">Reels</span></td><td>Reação de cliente provando</td></tr>
+    <tr><td>13</td><td><span class="tag t-feed">Feed</span></td><td>Resultado da enquete do post 7 + surpresa para o sabor vencedor</td></tr>
+    <tr><td>14</td><td><span class="tag t-reels">Reels</span></td><td>Arrume comigo: preparando um pedido grande</td></tr>
+    <tr><td>15</td><td><span class="tag t-feed">Feed</span></td><td>Sorteio: "siga, curta e marque 2 amigos" (prêmio: 1 shake de 1 L)</td></tr>
+    <tr><td>16</td><td><span class="tag t-story">Stories</span></td><td>Lembrete do sorteio + bastidores</td></tr>
+    <tr><td>17</td><td><span class="tag t-reels">Reels</span></td><td>Ranking dos mais pedidos</td></tr>
+    <tr><td>18</td><td><span class="tag t-feed">Feed</span></td><td>Resultado do sorteio (marque o ganhador)</td></tr>
+    <tr><td>19</td><td><span class="tag t-car">Carrossel</span></td><td>"Combina com…": shake + filme, shake + dia de calor, etc.</td></tr>
+    <tr><td>20</td><td><span class="tag t-reels">Reels</span></td><td>Tendência de áudio do momento com o produto</td></tr>
+    <tr><td>21</td><td><span class="tag t-feed">Feed</span></td><td>Lançamento de sabor novo (o mais pedido na enquete)</td></tr>
+    <tr><td>22</td><td><span class="tag t-reels">Reels</span></td><td>Primeira vez fazendo o sabor novo</td></tr>
+    <tr><td>23</td><td><span class="tag t-story">Stories</span></td><td>Quiz: "adivinhe o ingrediente secreto"</td></tr>
+    <tr><td>24</td><td><span class="tag t-feed">Feed</span></td><td>Depoimentos de clientes reais (prints de mensagens, com permissão)</td></tr>
+    <tr><td>25</td><td><span class="tag t-reels">Reels</span></td><td>A calda escorrendo, versão 2 (outro sabor)</td></tr>
+    <tr><td>26</td><td><span class="tag t-car">Carrossel</span></td><td>Pedidos para festas e aniversários (kit com 10+ garrafinhas)</td></tr>
+    <tr><td>27</td><td><span class="tag t-reels">Reels</span></td><td>Um dia na SHAKE'S (do abrir ao fechar)</td></tr>
+    <tr><td>28</td><td><span class="tag t-feed">Feed</span></td><td>Promoção do fim de semana</td></tr>
+    <tr><td>29</td><td><span class="tag t-reels">Reels</span></td><td>Reação de cliente, versão 2</td></tr>
+    <tr><td>30</td><td><span class="tag t-feed">Feed</span></td><td>"1 mês de SHAKE'S: obrigado!" + prévia do que vem por aí</td></tr>
+  </table>
+</section>
+
+<section id="dicas">
+  <h2>9. Dicas que fazem diferença</h2>
+  <ul>
+    <li><b>Fotos reais vendem mais que artes.</b> Alterne: 1 arte, 2 fotos ou vídeos do produto de verdade.</li>
+    <li><b>Luz natural</b> perto da janela, fundo limpo, garrafa suada de gelada = foto que dá vontade.</li>
+    <li><b>Responda todo comentário e Direct</b> rápido, de preferência na primeira hora após postar.</li>
+    <li><b>Siga e interaja</b> com perfis da sua cidade (páginas de bairro, food influencers locais, academias, escolas).</li>
+    <li>Ofereça um shake grátis para <b>micro-influenciadores locais</b> (2 a 20 mil seguidores) em troca de um story.</li>
+    <li><b>Localização</b>: sempre marque sua cidade/bairro nos posts e stories.</li>
+    <li>O <b>QR Code do rótulo</b> é um diferencial: mostre ele em ação sempre que puder.</li>
+    <li>Sorteios trazem seguidores rápido, mas só valem se o prêmio for o seu produto (público local de verdade).</li>
+    <li>Cheque os <b>Insights</b> toda semana: repita o tipo de post que teve mais alcance e salvamentos.</li>
+  </ul>
+  <p class="note">Antes de postar, troque o WhatsApp de exemplo, os horários, as datas da promoção e o @ pelos seus dados reais. Me passe esses dados e eu gero todas as artes atualizadas.</p>
+</section>
+
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(box => {
+  const b = document.createElement('button'); b.textContent = 'Copiar';
+  b.onclick = async () => { const txt = box.childNodes[0].textContent.trim();
+    try { await navigator.clipboard.writeText(txt); } catch(e) { const t=document.createElement('textarea'); t.value=txt; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+    b.textContent = 'Copiado ✔'; b.classList.add('ok'); setTimeout(()=>{ b.textContent='Copiar'; b.classList.remove('ok'); }, 1500); };
+  box.appendChild(b);
+});
+</script>
+</body>
+</html>
