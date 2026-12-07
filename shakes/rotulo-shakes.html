@@ -2423,6 +2423,26 @@ let flavor = 'chocolate';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+/* LOGO OFICIAL SHAKE'S — selo clean (versão 1) */
+function shDrip(cx, top, w, h, drops) {
+  const x0 = cx - w/2, by = top + h; let d = `M${x0} ${top} H${x0+w} V${by}`;
+  for (const [p, L, r] of [...drops].sort((a,b)=>b[0]-a[0])) { const m = x0 + p*w;
+    d += ` H${m+r*1.8} Q${m+r} ${by} ${m+r} ${by+r} V${by+L} A${r} ${r} 0 0 1 ${m-r} ${by+L} V${by+r} Q${m-r} ${by} ${m-r*1.8} ${by}`; }
+  return d + ` H${x0}Z`;
+}
+function badge(id, cx, cy, d) {
+  const s = d / 940, B = { choc:'#3B1A0E', pink:'#FF4F8B', cream:'#FFF6E8' };
+  return `<g transform="translate(${cx - 540*s} ${cy - 540*s}) scale(${s})">
+    <defs><clipPath id="bc${id}"><circle cx="540" cy="540" r="470"/></clipPath></defs>
+    <circle cx="540" cy="540" r="470" fill="${B.choc}"/>
+    <circle cx="540" cy="540" r="440" fill="none" stroke="${B.cream}" stroke-width="3" opacity=".5"/>
+    <g clip-path="url(#bc${id})"><path fill="${B.pink}" d="${shDrip(540, 0, 1080, 215, [[.36,95,24],[.55,150,24],[.7,70,22]])}"/></g>
+    <text x="540" y="625" text-anchor="middle" font-family="'Bagel Fat One',Arial Black,sans-serif" font-size="168" fill="${B.cream}">SHAKE'S</text>
+    <line x1="390" y1="685" x2="690" y2="685" stroke="${B.pink}" stroke-width="5" stroke-linecap="round"/>
+    <text x="540" y="755" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="600" font-size="30" letter-spacing="10" fill="${B.cream}">MILKSHAKE ARTESANAL</text>
+  </g>`;
+}
+
 /* ---------- Pix (BR Code estático) ---------- */
 function tlv(id, v) { return id + String(v.length).padStart(2,'0') + v; }
 function crc16(s) {
@@ -2469,76 +2489,42 @@ function qrSvg(payload, x, y, size) {
 function labelSVG(id) {
   const f = FLAVORS[flavor], pix = buildPix();
   const val = k => esc($(k).value);
-  const qrX = 185, qrY = 448, qrS = 230;
+  const qrX = 190, qrY = 440, qrS = 220;
   const qr = pix.payload ? qrSvg(pix.payload, qrX+14, qrY+14, qrS-28)
     : `<rect x="${qrX+14}" y="${qrY+14}" width="${qrS-28}" height="${qrS-28}" rx="10" fill="none" stroke="${f.ink}" stroke-opacity=".35" stroke-width="4" stroke-dasharray="14 10"/>
        <text x="300" y="${qrY+qrS/2-4}" text-anchor="middle" font-family="Poppins,Arial" font-weight="800" font-size="26" fill="${f.ink}" fill-opacity=".55">SEU QR PIX</text>
        <text x="300" y="${qrY+qrS/2+26}" text-anchor="middle" font-family="Poppins,Arial" font-weight="500" font-size="15" fill="${f.ink}" fill-opacity=".55">digite sua chave Pix</text>`;
   const price = (px, p, t) => `
-    <g transform="translate(${px},778)">
-      <circle r="42" fill="${f.main}"/>
-      <circle r="42" fill="none" stroke="${f.bg}" stroke-width="3" stroke-dasharray="4 6" transform="scale(.86)"/>
-      <text y="6" text-anchor="middle" font-family="'Bagel Fat One',Poppins,Arial" font-size="${p.length>7?20:24}" fill="${f.bg}">${p}</text>
-      <text y="28" text-anchor="middle" font-family="Poppins,Arial" font-weight="700" font-size="13" fill="${f.bg}" fill-opacity=".85">${t}</text>
-    </g>`;
+    <text x="${px}" y="790" text-anchor="middle" font-family="'Bagel Fat One',Poppins,Arial" font-size="${p.length>7?26:30}" fill="${f.ink}">${p}</text>
+    <text x="${px}" y="814" text-anchor="middle" font-family="Poppins,Arial" font-weight="600" font-size="14" letter-spacing="1" fill="${f.ink}" fill-opacity=".7">${t.toUpperCase()}</text>`;
   return `
 <svg xmlns="http://www.w3.org/2000/svg" ${id?`id="${id}"`:''} viewBox="0 0 600 900" width="600" height="900">
-  <defs>
-    <clipPath id="cut${id||''}"><rect width="600" height="900" rx="36"/></clipPath>
-    <pattern id="dots${id||''}" width="34" height="34" patternUnits="userSpaceOnUse">
-      <circle cx="6" cy="6" r="3" fill="${f.main}" fill-opacity=".09"/><circle cx="23" cy="23" r="3" fill="${f.accent}" fill-opacity=".10"/>
-    </pattern>
-  </defs>
+  <defs><clipPath id="cut${id||''}"><rect width="600" height="900" rx="36"/></clipPath></defs>
   <g clip-path="url(#cut${id||''})">
     <rect width="600" height="900" fill="${f.bg}"/>
-    <rect width="600" height="900" fill="url(#dots${id||''})"/>
-    <g transform="scale(1 .72)"><!-- calda principal escorrendo -->
-    <path fill="${f.main}" d="M0 0H600V118C600 118 590 130 572 130C552 130 548 112 548 112V178C548 196 535 206 522 206C509 206 496 196 496 178V120C496 112 486 104 472 110C460 116 456 134 438 134C420 134 414 120 404 120C394 120 390 132 390 140V232C390 250 377 262 362 262C347 262 334 250 334 232V130C334 116 322 110 310 116C298 122 290 140 270 140C250 140 246 124 234 124C222 124 218 134 218 144V176C218 192 206 202 193 202C180 202 168 192 168 176V126C168 112 156 104 142 112C128 120 124 138 104 138C84 138 82 120 70 120C58 120 56 132 56 140V196C56 212 44 222 31 222C18 222 6 212 6 196V128L0 120Z"/>
-    <!-- segunda calda (camada) -->
-    <path fill="${f.drip}" d="M0 0H600V62C590 76 578 70 568 66C556 62 548 74 548 84C548 96 538 104 528 104C518 104 508 96 508 84V72C508 64 498 58 488 64C474 72 464 82 446 76C430 70 424 60 410 68C400 74 400 86 390 92C380 98 366 94 364 82C362 70 352 64 340 70C326 78 318 90 300 84C284 78 276 66 262 72C252 76 252 92 240 98C228 104 214 98 214 86C214 74 204 66 192 72C178 80 172 92 152 86C134 80 128 64 110 70C98 74 98 88 86 92C74 96 62 90 62 78C62 66 50 62 38 68C24 76 12 76 0 66Z"/>
-    <!-- bolinhas de calda -->
-    </g><circle cx="460" cy="212" r="8" fill="${f.main}"/><circle cx="125" cy="182" r="6" fill="${f.main}"/><circle cx="530" cy="236" r="5" fill="${f.main}"/>
-
-    <!-- copinho ícone -->
-    <g transform="translate(300 250) scale(.9)">
-      <path d="M-26 -18 L26 -18 L19 40 Q18 48 10 48 L-10 48 Q-18 48 -19 40Z" fill="${f.bg}" stroke="${f.ink}" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M-24 -2 L24 -2" stroke="${f.ink}" stroke-width="5"/>
-      <path d="M-30 -18 Q-30 -46 0 -46 Q30 -46 30 -18Z" fill="${f.drip==='#FFFFFF'?f.accent:f.drip}" stroke="${f.ink}" stroke-width="5" stroke-linejoin="round"/>
-      <circle cx="0" cy="-52" r="8" fill="#E23B4E" stroke="${f.ink}" stroke-width="4"/>
-      <path d="M8 -46 L22 -82" stroke="${f.ink}" stroke-width="6" stroke-linecap="round"/>
-      <path d="M-15 12 h30" stroke="${f.accent}" stroke-width="5" stroke-linecap="round"/>
-    </g>
-
-    <!-- LOGO -->
-    <text x="300" y="392" text-anchor="middle" font-family="'Bagel Fat One',Poppins,Arial Black,sans-serif" font-size="104" fill="${f.accent}" stroke="${f.accent}" stroke-width="10" stroke-linejoin="round" transform="translate(5 6)">SHAKE'S</text>
-    <text x="300" y="392" text-anchor="middle" font-family="'Bagel Fat One',Poppins,Arial Black,sans-serif" font-size="104" fill="${f.bg}" stroke="${f.ink}" stroke-width="10" stroke-linejoin="round" paint-order="stroke">SHAKE'S</text>
-    <text x="300" y="434" text-anchor="middle" font-family="Pacifico,cursive" font-size="27" fill="${f.ink}">${val('flavorName')}</text>
-
-    <!-- cartão do QR -->
-    <g>
-      <rect x="${qrX-4}" y="${qrY+12}" width="${qrS+8}" height="${qrS+8}" rx="26" fill="${f.main}" transform="translate(8 6)"/>
-      <rect x="${qrX}" y="${qrY+10}" width="${qrS}" height="${qrS}" rx="24" fill="#FFFFFF" stroke="${f.ink}" stroke-width="5"/>
-      <g transform="translate(0 10)">${qr}</g>
-
-    </g>
-    <text x="300" y="${qrY+qrS+52}" text-anchor="middle" font-family="Poppins,Arial" font-weight="800" font-size="19" letter-spacing="1.5" fill="${f.ink}">APONTE A CÂMERA E PAGUE NO <tspan fill="${f.accent==='#4A2618'?f.main:f.accent}" font-size="22">PIX</tspan></text>
-
+    <rect width="600" height="14" fill="${f.main}"/>
+    ${badge('L'+(id||'x'), 300, 205, 330)}
+    <text x="300" y="418" text-anchor="middle" font-family="Pacifico,cursive" font-size="30" fill="${f.ink}">${val('flavorName')}</text>
+    <rect x="${qrX}" y="${qrY+10}" width="${qrS}" height="${qrS}" rx="22" fill="#FFFFFF" stroke="${f.ink}" stroke-opacity=".25" stroke-width="3"/>
+    <g transform="translate(0 10)">${qr}</g>
+    <text x="300" y="${qrY+qrS+50}" text-anchor="middle" font-family="Poppins,Arial" font-weight="700" font-size="17" letter-spacing="2" fill="${f.ink}">APONTE A CÂMERA E PAGUE NO <tspan fill="${f.main}" font-weight="800">PIX</tspan></text>
+    <line x1="90" y1="738" x2="510" y2="738" stroke="${f.ink}" stroke-opacity=".15" stroke-width="2"/>
     ${price(160,val('p1'),val('t1'))}${price(300,val('p2'),val('t2'))}${price(440,val('p3'),val('t3'))}
-
-    <!-- faixa de contato ondulada -->
-    <path fill="${f.main}" d="M0 842 Q75 826 150 842 T300 842 T450 842 T600 842 V900 H0Z"/>
-    <g font-family="Poppins,Arial" font-weight="700" font-size="19" fill="${f.bg}">
-      <g transform="translate(40 880)">
-        <rect x="0" y="-15" width="22" height="22" rx="7" fill="none" stroke="${f.bg}" stroke-width="3"/><circle cx="11" cy="-4" r="5" fill="none" stroke="${f.bg}" stroke-width="3"/><circle cx="17.5" cy="-10" r="1.8" fill="${f.bg}"/>
-        <text x="30" y="4">${val('insta')}</text>
+    <line x1="230" y1="760" x2="230" y2="820" stroke="${f.ink}" stroke-opacity=".15" stroke-width="2"/>
+    <line x1="370" y1="760" x2="370" y2="820" stroke="${f.ink}" stroke-opacity=".15" stroke-width="2"/>
+    <rect y="846" width="600" height="54" fill="${f.main}"/>
+    <g font-family="Poppins,Arial" font-weight="600" font-size="18" fill="${f.bg}">
+      <g transform="translate(44 880)">
+        <rect x="0" y="-15" width="20" height="20" rx="6" fill="none" stroke="${f.bg}" stroke-width="2.5"/><circle cx="10" cy="-5" r="4.5" fill="none" stroke="${f.bg}" stroke-width="2.5"/>
+        <text x="30" y="2">${val('insta')}</text>
       </g>
-      <g transform="translate(330 880)">
-        <circle cx="11" cy="-4" r="11" fill="none" stroke="${f.bg}" stroke-width="3"/><path d="M2 9 L4 2" stroke="${f.bg}" stroke-width="3" stroke-linecap="round"/>
-        <text x="30" y="4">${val('zap')}</text>
+      <g transform="translate(334 880)">
+        <circle cx="10" cy="-5" r="10" fill="none" stroke="${f.bg}" stroke-width="2.5"/><path d="M2 7 L4 1" stroke="${f.bg}" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="30" y="2">${val('zap')}</text>
       </g>
     </g>
   </g>
-  <rect x="3" y="3" width="594" height="894" rx="34" fill="none" stroke="${f.ink}" stroke-opacity=".15" stroke-width="2"/>
+  <rect x="2" y="2" width="596" height="896" rx="35" fill="none" stroke="${f.ink}" stroke-opacity=".12" stroke-width="2"/>
 </svg>`;
 }
 

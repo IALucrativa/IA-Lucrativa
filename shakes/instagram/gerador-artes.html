@@ -30,14 +30,29 @@ const pill = (x, y, w, h, fill, txt, color, s=34) => `<rect x="${x-w/2}" y="${y-
 const footer = (w, h, fill, color) => `${wave(h-90, w, h, fill)}${T(w/2, h-34, 30, color, '@shakes.oficial', {w:700})}`;
 const svg = (id, w, h, body) => `<svg class="a" id="${id}" xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`;
 
+/* LOGO OFICIAL SHAKE'S — selo clean (versão 1) */
+function shDrip(cx, top, w, h, drops) {
+  const x0 = cx - w/2, by = top + h; let d = `M${x0} ${top} H${x0+w} V${by}`;
+  for (const [p, L, r] of [...drops].sort((a,b)=>b[0]-a[0])) { const m = x0 + p*w;
+    d += ` H${m+r*1.8} Q${m+r} ${by} ${m+r} ${by+r} V${by+L} A${r} ${r} 0 0 1 ${m-r} ${by+L} V${by+r} Q${m-r} ${by} ${m-r*1.8} ${by}`; }
+  return d + ` H${x0}Z`;
+}
+function badge(id, cx, cy, d) {
+  const s = d / 940, B = { choc:'#3B1A0E', pink:'#FF4F8B', cream:'#FFF6E8' };
+  return `<g transform="translate(${cx - 540*s} ${cy - 540*s}) scale(${s})">
+    <defs><clipPath id="bc${id}"><circle cx="540" cy="540" r="470"/></clipPath></defs>
+    <circle cx="540" cy="540" r="470" fill="${B.choc}"/>
+    <circle cx="540" cy="540" r="440" fill="none" stroke="${B.cream}" stroke-width="3" opacity=".5"/>
+    <g clip-path="url(#bc${id})"><path fill="${B.pink}" d="${shDrip(540, 0, 1080, 215, [[.36,95,24],[.55,150,24],[.7,70,22]])}"/></g>
+    <text x="540" y="625" text-anchor="middle" font-family="'Bagel Fat One',Arial Black,sans-serif" font-size="168" fill="${B.cream}">SHAKE'S</text>
+    <line x1="390" y1="685" x2="690" y2="685" stroke="${B.pink}" stroke-width="5" stroke-linecap="round"/>
+    <text x="540" y="755" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="600" font-size="30" letter-spacing="10" fill="${B.cream}">MILKSHAKE ARTESANAL</text>
+  </g>`;
+}
+
 const A = [];
 /* ---------- Foto de perfil ---------- */
-A.push(svg('perfil', 1080, 1080, `
-  <rect width="1080" height="1080" fill="${C.choc}"/>
-  ${drips(1080, C.pink, C.cream, .75)}
-  ${cup(540, 480, 2.3, C.choc, C.cream, C.pink, C.pink)}
-  ${logo(540, 790, 210, C.cream, C.choc, C.pink)}
-`));
+A.push(svg('perfil', 1080, 1080, `<rect width="1080" height="1080" fill="#3B1A0E"/>${badge('P', 540, 540, 1080)}`));
 
 /* ---------- Feed (1080 × 1350) ---------- */
 const W = 1080, H = 1350;
@@ -45,11 +60,10 @@ const W = 1080, H = 1350;
 A.push(svg('post01', W, H, `
   <defs>${dots('d1', C.choc, C.pink)}</defs>
   <rect width="${W}" height="${H}" fill="${C.cream}"/><rect width="${W}" height="${H}" fill="url(#d1)"/>
-  ${drips(W, C.choc, C.pink, .8)}
-  ${T(540, 420, 54, C.choc, 'CHEGOU NA CIDADE', {ls:6})}
-  ${logo(540, 640, 230, C.cream, C.choc, C.pink)}
-  ${T(540, 760, 64, C.choc, 'milkshake artesanal', {f:SCRIPT, w:400})}
-  ${lines(540, 900, 46, 64, C.choc, ['Cremoso de verdade.', 'Feito na hora, na garrafinha.'], {w:600})}
+  ${drips(W, C.choc, C.pink, .5)}
+  ${T(540, 320, 50, C.choc, 'CHEGOU NA CIDADE', {ls:6})}
+  ${badge('p1', 540, 615, 500)}
+  ${lines(540, 955, 46, 64, C.choc, ['Cremoso de verdade.', 'Feito na hora, na garrafinha.'], {w:600})}
   ${pill(540, 1110, 560, 110, C.rasp, 'PEÇA O SEU 🥤', C.white, 46)}
   ${footer(W, H, C.choc, C.cream)}
 `));
@@ -176,10 +190,10 @@ A.push(svg('story-cardapio-do-dia', 1080, 1920, `
   <defs>${dots('ds1', C.choc, C.pink)}</defs>
   <rect width="1080" height="1920" fill="${C.cream}"/><rect width="1080" height="1920" fill="url(#ds1)"/>
   ${drips(1080, C.choc, C.pink, .7)}
-  ${logo(540, 560, 150, C.cream, C.choc, C.pink)}
-  ${T(540, 680, 90, C.choc, 'SABORES DE HOJE', {f:LOGO, w:400})}
-  ${[0,1,2,3].map(i=>`<rect x="150" y="${760+i*190}" width="780" height="150" rx="75" fill="${C.white}" stroke="${C.choc}" stroke-width="6" stroke-dasharray="${i?'0':'0'}"/>${T(540, 855+i*190, 44, C.choc, i===0?'escreva o sabor aqui ✍️':'', {w:500, extra:'fill-opacity=".4"'})}`).join('')}
-  ${pill(540, 1640, 620, 130, C.rasp, 'PEÇA PELO DIRECT', C.white, 50)}
+  ${badge('s1', 540, 530, 320)}
+  ${T(540, 790, 90, C.choc, 'SABORES DE HOJE', {f:LOGO, w:400})}
+  ${[0,1,2,3].map(i=>`<rect x="150" y="${850+i*180}" width="780" height="140" rx="70" fill="${C.white}" stroke="${C.choc}" stroke-width="6"/>${T(540, 936+i*180, 44, C.choc, i===0?'escreva o sabor aqui ✍️':'', {w:500, extra:'fill-opacity=".4"'})}`).join('')}
+  ${pill(540, 1700, 620, 130, C.rasp, 'PEÇA PELO DIRECT', C.white, 50)}
 `));
 A.push(svg('story-acabou-de-sair', 1080, 1920, `
   <rect width="1080" height="1920" fill="${C.rasp}"/>
@@ -187,8 +201,7 @@ A.push(svg('story-acabou-de-sair', 1080, 1920, `
   ${T(540, 470, 66, C.cream, 'ACABOU DE SAIR', {ls:8})}
   <rect x="140" y="540" width="800" height="900" rx="60" fill="${C.cream}" stroke="${C.choc}" stroke-width="10"/>
   ${T(540, 990, 46, C.choc, 'cole a foto do', {w:600, extra:'fill-opacity=".45"'})}${T(540, 1050, 46, C.choc, 'shake aqui 📸', {w:600, extra:'fill-opacity=".45"'})}
-  ${logo(540, 1640, 130, C.cream, C.choc, C.choc)}
-  ${T(540, 1740, 44, C.cream, 'corre que é por tempo limitado!', {f:SCRIPT, w:400})}
+  ${badge('s2', 540, 1650, 300)}
 `));
 
 document.getElementById('out').innerHTML = A.join('');
