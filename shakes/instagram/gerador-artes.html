@@ -12,15 +12,15 @@ const ACCENT = { chocolate:'#C48A6A', morango:'#F27A9B', ninho:'#F2CE7A', pistac
 const SERIF = "'Playfair Display',Georgia,serif", SANS = "Poppins,Arial,sans-serif";
 const goldDefs = (id) => `
   <linearGradient id="gold${id}" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#F6D9C4"/><stop offset=".35" stop-color="#DDA585"/>
-    <stop offset=".6" stop-color="#B8775C"/><stop offset=".85" stop-color="#E9BFA2"/><stop offset="1" stop-color="#C98E72"/>
+    <stop offset="0" stop-color="#F8EBC0"/><stop offset=".35" stop-color="#E3C474"/>
+    <stop offset=".6" stop-color="#A27A2C"/><stop offset=".85" stop-color="#F2DC93"/><stop offset="1" stop-color="#B8933F"/>
   </linearGradient>
   <linearGradient id="goldH${id}" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
-    <stop offset="0" stop-color="#B8775C"/><stop offset=".3" stop-color="#F2CDB4"/><stop offset=".55" stop-color="#D49C7E"/>
-    <stop offset=".8" stop-color="#F0C9AE"/><stop offset="1" stop-color="#B8775C"/>
+    <stop offset="0" stop-color="#A27A2C"/><stop offset=".3" stop-color="#F6E3A6"/><stop offset=".55" stop-color="#C9A24D"/>
+    <stop offset=".8" stop-color="#F3DE9A"/><stop offset="1" stop-color="#A27A2C"/>
   </linearGradient>`;
 
-/* logo premium: selo preto, calda e letras em ouro rosé (desenhado em 1080, raio 470) */
+/* logo premium: selo preto, calda e letras em ouro (desenhado em 1080, raio 470) */
 function badgeP(id, cx, cy, d) {
   const s = d / 940;
   return `<g transform="translate(${cx - 540*s} ${cy - 540*s}) scale(${s})">
@@ -30,16 +30,16 @@ function badgeP(id, cx, cy, d) {
     <circle cx="540" cy="540" r="440" fill="none" stroke="url(#goldB${id})" stroke-width="1.5" opacity=".7"/>
     <g clip-path="url(#pc${id})"><path fill="url(#goldB${id})" d="${shDrip(540, 0, 1080, 205, [[.38,70,19],[.54,120,19],[.68,52,17]])}"/></g>
     <text x="540" y="615" text-anchor="middle" font-family="${SERIF}" font-weight="700" font-size="150" letter-spacing="4" fill="url(#goldH${'B'+id})">SHAKE'S</text>
-    <rect x="400" y="671" width="115" height="2" fill="#D49C7E"/>
+    <rect x="400" y="671" width="115" height="2" fill="#C9A24D"/>
     <path d="M540 662 L550 672 L540 682 L530 672Z" fill="url(#goldB${id})"/>
-    <rect x="565" y="671" width="115" height="2" fill="#D49C7E"/>
+    <rect x="565" y="671" width="115" height="2" fill="#C9A24D"/>
     <text x="540" y="742" text-anchor="middle" font-family="${SANS}" font-weight="500" font-size="27" letter-spacing="12" fill="${PR.cream}">MILKSHAKE ARTESANAL</text>
   </g>`;
 }
 
 
-/* Artes premium do Instagram — SHAKE'S (preto + ouro rosé) */
-const GOLD = '#D9A285', GOLDL = '#E2B396', CREAM = '#F3EAE0', SOFT = '#BFB2A5', BLACK = '#0F0C0B', GRAPH = '#181311';
+/* Artes premium do Instagram — SHAKE'S (preto + ouro) */
+const GOLD = '#C9A24D', GOLDL = '#D8B96A', CREAM = '#F3EAE0', SOFT = '#BFB2A5', BLACK = '#0F0C0B', GRAPH = '#181311';
 const FL = [['Chocolate','#C48A6A','🍫'],['Morango','#F27A9B','🍓'],['Ninho','#F2CE7A','🥛'],['Pistache','#A8C686','🌰'],['Cookies','#BFD7E6','🍪'],['Maracujá','#F5B942','💛']];
 const W = 1080, H = 1350;
 const t = (x, y, s, fill, txt, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="${o.serif?SERIF:SANS}" font-weight="${o.w||(o.serif?600:500)}" ${o.it?'font-style="italic"':''} font-size="${s}" ${o.ls?`letter-spacing="${o.ls}"`:''} fill="${fill}" ${o.x||''}>${txt}</text>`;
@@ -85,9 +85,14 @@ A.push(svg('post02', W, H, `${frame(W,H,'p2')}
   ${drip('p2', W/2, 40, 320)}
   ${label(W/2, 250, 'SHAKE\'S', 22)}
   ${t(W/2, 380, 130, CREAM, 'Cardápio', {serif:1, w:600})}
-  ${t(W/2, 450, 40, GOLDL, 'escolha o seu tamanho', {serif:1, it:1, w:400})}
+  ${t(W/2, 450, 40, GOLDL, 'um tamanho, todos os sabores', {serif:1, it:1, w:400})}
   ${diamondRule(W/2, 520)}
-  ${menuRow(660, '300 ml', 'R$ 15', 'p2')}${menuRow(810, '500 ml', 'R$ 25', 'p2')}${menuRow(960, '1 litro', 'R$ 40', 'p2')}
+  <rect x="170" y="620" width="${W-340}" height="250" fill="none" stroke="${goldText('p2')}" stroke-width="4"/>
+  <rect x="184" y="634" width="${W-368}" height="222" fill="none" stroke="${GOLD}" stroke-width="1.5" opacity=".6"/>
+  <rect x="${W/2-1.5}" y="670" width="3" height="150" fill="${GOLD}"/>
+  ${t(W/2-185, 772, 76, CREAM, '300 ml', {serif:1, it:1, w:500})}
+  ${t(W/2+185, 782, 100, goldText('p2'), 'R$ 15', {serif:1, w:600})}
+  ${t(W/2, 980, 26, SOFT, 'Garrafinha de 300 ml · feito na hora', {w:400})}
   ${label(W/2, 1110, 'TODOS OS SABORES NO MESMO PREÇO', 20)}
   ${handle(H)}`));
 
@@ -111,7 +116,7 @@ A.push(svg('post04', W, H, `${frame(W,H,'p4')}
   ${t(W/2, 370, 110, CREAM, 'Pague no Pix', {serif:1, w:600})}
   ${t(W/2, 440, 38, GOLDL, 'direto pelo QR Code da garrafinha', {serif:1, it:1, w:400})}
   ${diamondRule(W/2, 510)}
-  ${step(650, '01', 'Pegue seu shake', 'escolha o sabor e o tamanho', 'p4')}
+  ${step(650, '01', 'Pegue seu shake', 'escolha o seu sabor favorito', 'p4')}
   ${step(830, '02', 'Aponte a câmera', 'para o QR Code do rótulo', 'p4')}
   ${step(1010, '03', 'Confirme no banco', 'pronto, pagamento feito', 'p4')}
   ${handle(H)}`));
