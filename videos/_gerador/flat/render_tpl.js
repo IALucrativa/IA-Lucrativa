@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path');
 (async () => {
   const browser = await chromium.launch(); const page = await browser.newPage();
   await page.goto('file://' + path.resolve(__dirname, '__HTML__') + '?export');
-  await page.evaluate(() => document.fonts.load('900 40px Inter').then(() => document.fonts.ready));
+  await page.evaluate(() => Promise.all([document.fonts.load('900 40px Inter'), document.fonts.load('40px Bangers')]).then(() => document.fonts.ready));
   const save = (file, url) => fs.writeFileSync(file, Buffer.from(url.split(',')[1], 'base64'));
   if (process.argv[2] === '--capa') { save(path.join(__dirname, 'capa.png'), await page.evaluate(() => renderCover())); await browser.close(); return; }
   const out = process.argv[2] || 'frames'; fs.mkdirSync(out, { recursive: true });

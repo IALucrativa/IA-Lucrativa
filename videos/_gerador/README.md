@@ -17,3 +17,4 @@ Desenho vetorial com contorno escuro, sala escura com luminária e spot, HUD com
 8 quedas por vídeo, sem palavra secreta: o desafio é pausar no 0 ms (o quadro do 0 ms mostra o objeto encostando no chão).
 `python3 _gerador/flat/build_flat.py <vaso|ovo|bolo> videos/flat_<nome>` gera html + render.js + audio.py.
 Para um objeto novo, copie `vaso.js` e troque CFG (títulos, tempos A, estilos ST) e OBJ (draw / after).
+Versão HQ (gibi): `python3 _gerador/flat/build_flat.py <vaso|ovo|bolo> videos/hq_<nome> engine_hq` (fonte Bangers, OFL).
