@@ -56,10 +56,7 @@
 
 <main>
   <section class="panel">
-    <h2>Sabor / cor</h2>
-    <div class="flavors" id="flavors"></div>
-    <label for="flavorName">Nome do sabor no rótulo</label>
-    <input id="flavorName" value="Chocolate Trufado">
+    <div style="display:none"><div class="flavors" id="flavors"></div><input id="flavorName" value=""></div>
 
     <h2>Pagamento Pix</h2>
     <label for="pixKey">Sua chave Pix (CPF, CNPJ, e-mail, celular ou aleatória)</label>
@@ -73,17 +70,14 @@
     <div class="hint">Se você colar o código do banco, ele é usado no lugar da chave.</div>
     <div id="pixStatus" class="status warn">Sem chave Pix: o rótulo mostra um espaço reservado.</div>
 
-    <h2>Preço (tamanho único)</h2>
-    <div class="row" style="grid-template-columns:1fr 1fr">
-      <input id="t1" value="300 ml">
-      <input id="p1" value="R$ 15">
-    </div>
+    <h2>Preços</h2>
+    <div class="row"><input id="p1" value="R$ 20"><input id="p2" value="R$ 25"><input id="p3" value="R$ 40"></div>
+    <div class="hint">Legenda opcional acima de cada preço (ex.: tamanho ou linha). Deixe em branco para mostrar só o valor.</div>
+    <div class="row" style="margin-top:6px"><input id="t1" placeholder="opcional"><input id="t2" placeholder="opcional"><input id="t3" placeholder="opcional"></div>
 
     <h2>Contato</h2>
     <label for="insta">Instagram</label>
     <input id="insta" value="@shakes.oficial">
-    <label for="zap">WhatsApp</label>
-    <input id="zap" value="(41) 99999-0000">
 
     <div class="actions">
       <button id="btnPng">Baixar PNG (alta)</button>
@@ -2529,37 +2523,21 @@ function qrDark(payload, x, y, size, color) {
 }
 
 
-/* ---------- Rótulo da garrafa (600 × 900 = 6 × 9 cm) — linha ouro ---------- */
+/* ---------- Rótulo da garrafa (600 × 900 = 6 × 9 cm) — só a marca, sem sabor ---------- */
 const notched = (x, y, w, h, r) => `M${x+r} ${y} H${x+w-r} A${r} ${r} 0 0 0 ${x+w} ${y+r} V${y+h-r} A${r} ${r} 0 0 0 ${x+w-r} ${y+h} H${x+r} A${r} ${r} 0 0 0 ${x} ${y+h-r} V${y+r} A${r} ${r} 0 0 0 ${x+r} ${y}Z`;
-/* ilustrações em traço dourado, centradas em (0,0), ~ 130 × 100 */
-const ART = {
-  chocolate: `<g transform="rotate(-14)"><rect x="-62" y="-30" width="96" height="58" rx="5"/><path d="M-30 -30 V28 M2 -30 V28 M-62 -1 H34"/></g>
-              <g transform="translate(40 12) rotate(18)"><rect x="-20" y="-20" width="40" height="38" rx="4"/><path d="M0 -20 V18 M-20 -1 H20"/></g>`,
-  morango:   `<path d="M0 -26 C28 -30 44 -10 36 14 C28 38 10 50 0 54 C-10 50 -28 38 -36 14 C-44 -10 -28 -30 0 -26Z"/>
-              <path d="M0 -26 L-14 -44 M0 -26 L0 -48 M0 -26 L14 -44 M-22 -30 Q0 -20 22 -30"/>
-              ${[[-16,-4],[0,-8],[16,-4],[-22,16],[-6,14],[10,14],[24,16],[-12,34],[4,34],[16,30]].map(p=>`<path d="M${p[0]} ${p[1]} l0 5"/>`).join('')}`,
-  ninho:     `<path d="M-30 -44 H30 L24 40 Q23 50 12 50 H-12 Q-23 50 -24 40Z"/><path d="M-27 -12 Q-14 -2 0 -12 T27 -12"/>
-              <path d="M44 -20 C54 -6 58 2 58 10 A14 14 0 0 1 30 10 C30 2 34 -6 44 -20Z"/>`,
-  pistache:  `<g transform="rotate(-20)"><path d="M-46 0 C-46 -26 -14 -34 6 -20 C-14 -12 -14 12 6 20 C-14 34 -46 26 -46 0Z"/>
-              <path d="M6 -20 C26 -32 52 -20 52 0 C52 20 26 32 6 20"/><ellipse cx="10" cy="0" rx="22" ry="15"/><path d="M-2 -4 Q10 2 26 -6"/></g>`,
-  oreo:      `<circle cx="-14" cy="6" r="40"/>${[[-30,-8],[-6,-16],[-20,16],[4,10],[-34,24],[8,30]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4"/>`).join('')}
-              <circle cx="40" cy="-10" r="26"/><path d="M22 -2 Q40 6 58 -2"/>`,
-  maracuja:  `<circle cx="-8" cy="4" r="44"/><circle cx="-8" cy="4" r="32"/>${[[-20,-8],[0,-12],[10,6],[-14,14],[-24,4],[2,20],[-6,-2]].map(p=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="3.5" ry="5"/>`).join('')}
-              <path d="M40 -40 Q58 -48 70 -34 Q54 -30 40 -40Z"/><path d="M36 -36 Q40 -24 34 -14"/>`,
-};
-const swirl = (side) => `<path d="M${side*70} 8 C${side*110} -4 ${side*140} 4 ${side*172} -14" /><path d="M${side*80} 18 C${side*118} 14 ${side*146} 24 ${side*176} 10" opacity=".6"/>`;
 const IC = {
-  insta: '<rect x="-9" y="-9" width="18" height="18" rx="5"/><circle cx="0" cy="0" r="4.3"/><circle cx="5" cy="-5" r=".9" fill="currentColor"/>',
-  zap:   '<path d="M-7 8 L-6 3 A8.5 8.5 0 1 1 -2.5 7.2Z"/><path d="M-3 -3 Q-3 3 3 4"/>',
+  insta: '<rect x="-10" y="-10" width="20" height="20" rx="5.5"/><circle cx="0" cy="0" r="4.8"/><circle cx="5.6" cy="-5.6" r="1" fill="currentColor"/>',
 };
 
 function labelSVG(id, embedFonts) {
-  const pix = pixOrDemo(), val = k => esc($(k).value);
+  const pix = pixOrDemo(), raw = k => $(k).value.trim();
   const gid = 'r' + (id || 'x'), G = `url(#gold${gid})`, GH = `url(#goldH${gid})`, GOLDS = '#C9A24D', CR = PR.cream;
-  const qrS = 186, qrX = 300 - qrS/2, qrY = 512;
-  const bracket = (x, y, sx, sy) => `<path d="M${x} ${y + sy*34} V${y} H${x + sx*34}" fill="none" stroke="${G}" stroke-width="3"/>`;
-  const p = 22, bx = qrX - p, by = qrY - p, bw = qrS + 2*p;
-  const flavorTxt = esc($('flavorName').value.toUpperCase());
+  const qrS = 210, qrX = 300 - qrS/2, qrY = 402;
+  const bracket = (x, y, sx, sy) => `<path d="M${x} ${y + sy*36} V${y} H${x + sx*36}" fill="none" stroke="${G}" stroke-width="3"/>`;
+  const p = 22, bx = qrX - p, by = qrY - p, bw = qrS + 2*p, py = by + bw + 58;
+  const prices = ['1','2','3'].map(n => ({ p: raw('p'+n), t: raw('t'+n) })).filter(o => o.p);
+  const bwP = 140, gap = 20, x0 = 300 - (prices.length*bwP + (prices.length-1)*gap)/2;
+  const insta = raw('insta'), iw = insta.length * 4.9;
   return `
 <svg xmlns="http://www.w3.org/2000/svg" ${id?`id="${id}"`:''} viewBox="0 0 600 900" width="600" height="900">
   <defs>${goldDefs(gid)}${embedFonts ? `<style>${document.getElementById('fontcss').textContent}</style>` : ''}</defs>
@@ -2570,38 +2548,27 @@ function labelSVG(id, embedFonts) {
   ${[[48,48],[552,48],[48,852],[552,852]].map(c=>`<path d="M${c[0]} ${c[1]-7} l7 7 l-7 7 l-7 -7z" fill="${G}"/>`).join('')}
 
   <!-- marca -->
-  <path fill="${G}" d="${shDrip(300, 70, 150, 9, [[.22,13,4],[.5,25,4],[.76,10,3.5]])}"/>
-  <text x="300" y="196" text-anchor="middle" font-family="${SERIF}" font-weight="700" font-size="94" letter-spacing="4" fill="${GH}">SHAKE'S</text>
-  <rect x="150" y="225" width="128" height="1.6" fill="${GOLDS}"/><path d="M300 217 l8 8 l-8 8 l-8 -8z" fill="${G}"/><rect x="322" y="225" width="128" height="1.6" fill="${GOLDS}"/>
-  <text x="300" y="266" text-anchor="middle" font-family="${SANS}" font-weight="500" font-size="15" letter-spacing="7" fill="${CR}">MILKSHAKE ARTESANAL</text>
-
-  <!-- etiqueta do sabor -->
-  <path d="${notched(110, 298, 380, 56, 10)}" fill="none" stroke="${G}" stroke-width="1.8"/>
-  <text x="300" y="335" text-anchor="middle" font-family="${SERIF}" font-weight="600" font-size="${flavorTxt.length > 20 ? 19 : 23}" letter-spacing="2" fill="${GH}">${flavorTxt}</text>
-
-  <!-- ilustração do sabor -->
-  <g transform="translate(300 428)" fill="${GOLDS}" fill-opacity=".1" stroke="${G}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    ${ART[flavor] || ART.chocolate}
-    <g fill="none" stroke-width="1.6">${swirl(-1)}${swirl(1)}</g>
-  </g>
+  <path fill="${G}" d="${shDrip(300, 78, 176, 10, [[.2,15,4.5],[.5,30,4.5],[.78,12,4]])}"/>
+  <text x="300" y="222" text-anchor="middle" font-family="${SERIF}" font-weight="700" font-size="104" letter-spacing="4" fill="${GH}">SHAKE'S</text>
+  <rect x="132" y="253" width="144" height="1.6" fill="${GOLDS}"/><path d="M300 245 l8 8 l-8 8 l-8 -8z" fill="${G}"/><rect x="324" y="253" width="144" height="1.6" fill="${GOLDS}"/>
+  <text x="300" y="298" text-anchor="middle" font-family="${SANS}" font-weight="500" font-size="16" letter-spacing="7.5" fill="${CR}">MILKSHAKE ARTESANAL</text>
+  <g fill="${G}">${[-26,0,26].map(dx=>`<path d="M${300+dx} ${336} l${dx?4:6} ${dx?4:6} l${dx?-4:-6} ${dx?4:6} l${dx?-4:-6} ${dx?-4:-6}z"/>`).join('')}</g>
 
   <!-- QR com cantoneiras -->
   <rect x="${qrX-12}" y="${qrY-12}" width="${qrS+24}" height="${qrS+24}" rx="6" fill="${PR.qrbg}"/>
   ${qrDark(pix.payload, qrX, qrY, qrS, PR.black)}
   ${bracket(bx, by, 1, 1)}${bracket(bx+bw, by, -1, 1)}${bracket(bx, by+bw, 1, -1)}${bracket(bx+bw, by+bw, -1, -1)}
-  <text x="300" y="${by+bw+28}" text-anchor="middle" font-family="${SANS}" font-weight="500" font-size="12.5" letter-spacing="4" fill="#D8B96A">ESCANEIE E PAGUE NO PIX</text>
+  <text x="300" y="${by+bw+30}" text-anchor="middle" font-family="${SANS}" font-weight="500" font-size="13" letter-spacing="4" fill="#D8B96A">ESCANEIE E PAGUE NO PIX</text>
 
-  <!-- preço único -->
-  <rect x="150" y="${by+bw+48}" width="300" height="54" fill="none" stroke="${G}" stroke-width="1.8"/>
-  <line x1="300" y1="${by+bw+48}" x2="300" y2="${by+bw+102}" stroke="${GOLDS}" stroke-width="1.4"/>
-  <text x="225" y="${by+bw+82}" text-anchor="middle" font-family="${SANS}" font-weight="600" font-size="17" letter-spacing="3" fill="#D8B96A">${esc($('t1').value.toUpperCase())}</text>
-  <text x="375" y="${by+bw+86}" text-anchor="middle" font-family="${SERIF}" font-weight="600" font-size="30" fill="${CR}">${val('p1')}</text>
+  <!-- preços -->
+  ${prices.map((o, i) => { const x = x0 + i*(bwP+gap), cx = x + bwP/2;
+    return `<rect x="${x}" y="${py}" width="${bwP}" height="66" fill="none" stroke="${G}" stroke-width="1.8"/>
+    ${o.t ? `<text x="${cx}" y="${py+22}" text-anchor="middle" font-family="${SANS}" font-weight="600" font-size="11" letter-spacing="2.5" fill="#D8B96A">${esc(o.t.toUpperCase())}</text>` : ''}
+    <text x="${cx}" y="${py + (o.t ? 53 : 44)}" text-anchor="middle" font-family="${SERIF}" font-weight="600" font-size="${o.t ? 28 : 31}" fill="${CR}">${esc(o.p)}</text>`; }).join('')}
 
-  <!-- contatos -->
-  <g font-family="${SANS}" font-weight="500" font-size="14.5" fill="${CR}">
-    <g transform="translate(206 ${by+bw+136})"><g fill="none" stroke="#D8B96A" stroke-width="1.6" color="#D8B96A">${IC.insta}</g><text x="20" y="5">${val('insta')}</text></g>
-    <g transform="translate(206 ${by+bw+162})"><g fill="none" stroke="#D8B96A" stroke-width="1.6" color="#D8B96A">${IC.zap}</g><text x="20" y="5">${val('zap')}</text></g>
-  </g>
+  <!-- instagram -->
+  ${insta ? `<g transform="translate(${300 - iw - 4} ${py+128})"><g fill="none" stroke="#D8B96A" stroke-width="1.7" color="#D8B96A">${IC.insta}</g>
+    <text x="${iw + 18}" y="6" text-anchor="middle" font-family="${SANS}" font-weight="500" font-size="17" letter-spacing=".5" fill="${CR}">${esc(insta)}</text></g>` : ''}
 </svg>`;
 }
 
@@ -2645,13 +2612,13 @@ document.querySelectorAll('input, textarea').forEach(el => el.addEventListener('
 
 /* exportar */
 function download(name, blob) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000); }
-$('btnSvg').onclick = () => download(`shakes-${flavor}.svg`, new Blob([labelSVG('', true)], {type:'image/svg+xml'}));
+$('btnSvg').onclick = () => download(`rotulo-shakes.svg`, new Blob([labelSVG('', true)], {type:'image/svg+xml'}));
 $('btnPng').onclick = async () => {
   await document.fonts.ready;
   // 6 x 9 cm a 600 dpi = 1417 x 2126 px
   const img = new Image(); const url = URL.createObjectURL(new Blob([labelSVG('', true)], {type:'image/svg+xml'}));
   img.onload = () => { const c = document.createElement('canvas'); c.width = 1417; c.height = 2126;
-    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); c.toBlob(b => download(`shakes-${flavor}-600dpi.png`, b)); URL.revokeObjectURL(url); };
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); c.toBlob(b => download(`rotulo-shakes-600dpi.png`, b)); URL.revokeObjectURL(url); };
   img.src = url;
 };
 $('btnPrint').onclick = () => { $('sheet').innerHTML = Array.from({length:9}, (_, i) => labelSVG('s'+i)).join(''); window.print(); };

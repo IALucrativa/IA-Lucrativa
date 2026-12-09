@@ -51,14 +51,12 @@
 </header>
 <main>
   <section class="panel">
-    <h2>Sabor</h2>
-    <div class="flavors" id="flavors"></div>
-    <label for="flavorName">Nome do sabor</label>
-    <input id="flavorName" value="Chocolate Trufado">
+    <div style="display:none"><div class="flavors" id="flavors"></div><input id="flavorName" value=""></div>
+    <h2>Textos da lateral</h2>
     <label for="desc">Descrição curta</label>
     <textarea id="desc">Milkshake cremoso batido na hora, com sorvete de verdade e muita calda.</textarea>
     <label for="ingr">Ingredientes (confira e ajuste!)</label>
-    <textarea id="ingr">Leite integral, sorvete sabor creme, calda de chocolate e leite condensado.</textarea>
+    <textarea id="ingr">Leite integral, sorvete, caldas e complementos de acordo com o sabor escolhido.</textarea>
     <label for="alerg">Alerta de alérgicos</label>
     <input id="alerg" value="ALÉRGICOS: CONTÉM LEITE. CONTÉM LACTOSE.">
     <label for="vol">Volume</label>
@@ -75,13 +73,12 @@
     <textarea id="pixCode" placeholder="00020126..."></textarea>
     <div id="pixStatus" class="status"></div>
 
-    <h2>Preço (tamanho único)</h2>
-    <div class="row" style="grid-template-columns:1fr 1fr"><input id="t1" value="300 ml"><input id="p1" value="R$ 15"></div>
-
+    <h2>Preços</h2>
+    <div class="row"><input id="p1" value="R$ 20"><input id="p2" value="R$ 25"><input id="p3" value="R$ 40"></div>
+    <div class="hint">Legenda opcional acima de cada preço. Em branco = só o valor.</div>
+    <div class="row" style="margin-top:6px"><input id="t1" placeholder="opcional"><input id="t2" placeholder="opcional"><input id="t3" placeholder="opcional"></div>
     <h2>Contato</h2>
     <label for="insta">Instagram</label><input id="insta" value="@shakes.oficial">
-    <label for="zap">WhatsApp</label><input id="zap" value="(41) 99999-0000">
-
     <div class="actions">
       <button id="btnPng">Baixar PNG 600 dpi</button>
       <button id="btnSvg" class="alt">Baixar SVG</button>
@@ -2555,9 +2552,9 @@ function wrapSVG(id, embedFonts) {
   <rect y="42" width="${W}" height="1" fill="${G}" opacity=".5"/>
 
   <!-- ===== LATERAL ===== -->
-  <text x="90" y="130" font-family="${SANS}" font-weight="600" font-size="17" letter-spacing="8" fill="#D8B96A">SABOR</text>
-  <text x="90" y="192" font-family="${SERIF}" font-style="italic" font-weight="500" font-size="52" fill="${PR.cream}">${v('flavorName')}</text>
-  <rect x="92" y="212" width="54" height="4" rx="2" fill="${acc}"/>
+  <text x="90" y="130" font-family="${SANS}" font-weight="600" font-size="17" letter-spacing="8" fill="#D8B96A">MILKSHAKE ARTESANAL</text>
+  <text x="90" y="192" font-family="${SERIF}" font-style="italic" font-weight="500" font-size="52" fill="${PR.cream}">Feito na hora</text>
+  <rect x="92" y="212" width="54" height="4" rx="2" fill="${G}"/>
   ${wrapText(v('desc'), 90, 258, 46, 31, `font-family="${SANS}" font-weight="400" font-size="20" fill="${PR.soft}"`)}
   ${info(360, 'cup', v('vol'))}
   ${info(410, 'snow', 'Conservar refrigerado (0 a 5 °C)')}
@@ -2569,10 +2566,7 @@ function wrapSVG(id, embedFonts) {
   ${sep(P)}
 
   <!-- ===== FRENTE ===== -->
-  ${badgeP('E'+(id||'x'), P + P/2, 330, 460)}
-  <text x="${P + P/2}" y="622" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-weight="500" font-size="50" fill="${PR.cream}">${v('flavorName')}</text>
-  <circle cx="${P + P/2}" cy="648" r="4" fill="${acc}"/>
-  <text x="${P + P/2}" y="682" text-anchor="middle" font-family="${SANS}" font-weight="500" font-size="18" letter-spacing="8" fill="#D8B96A">${v('vol').toUpperCase()}</text>
+  ${badgeP('E'+(id||'x'), P + P/2, 376, 560)}
   ${sep(2*P)}
 
   <!-- ===== PIX ===== -->
@@ -2581,10 +2575,11 @@ function wrapSVG(id, embedFonts) {
   <rect x="${qrX-28}" y="${qrY-28}" width="${qrS+56}" height="${qrS+56}" rx="24" fill="none" stroke="${G}" stroke-width="2"/>
   ${qrDark(pix.payload, qrX, qrY, qrS, PR.black)}
   <text x="${2*P + P/2}" y="${qrY+qrS+72}" text-anchor="middle" font-family="${SANS}" font-weight="500" font-size="16" letter-spacing="5" fill="#D8B96A">APONTE A CÂMERA DO CELULAR</text>
-  <rect x="${2*P+170}" y="556" width="360" height="76" fill="none" stroke="${G}" stroke-width="2"/>
-  <rect x="${2*P+349}" y="556" width="2" height="76" fill="#C9A24D"/>
-  <text x="${2*P+260}" y="603" text-anchor="middle" font-family="${SANS}" font-weight="600" font-size="22" letter-spacing="4" fill="#D8B96A">${v('t1').toUpperCase()}</text>
-  <text x="${2*P+440}" y="609" text-anchor="middle" font-family="${SERIF}" font-weight="600" font-size="42" fill="${PR.cream}">${v('p1')}</text>
+  ${['1','2','3'].map(n => ({p: $('p'+n).value.trim(), t: $('t'+n).value.trim()})).filter(o => o.p).map((o, i, arr) => {
+    const bw = 116, gap = 16, x = 2*P + P/2 - (arr.length*bw + (arr.length-1)*gap)/2 + i*(bw+gap), cx = x + bw/2;
+    return `<rect x="${x}" y="556" width="${bw}" height="78" fill="none" stroke="${G}" stroke-width="2"/>
+    ${o.t ? `<text x="${cx}" y="582" text-anchor="middle" font-family="${SANS}" font-weight="600" font-size="13" letter-spacing="2.5" fill="#D8B96A">${esc(o.t.toUpperCase())}</text>` : ''}
+    <text x="${cx}" y="${o.t ? 618 : 608}" text-anchor="middle" font-family="${SERIF}" font-weight="600" font-size="${o.t ? 32 : 36}" fill="${PR.cream}">${esc(o.p)}</text>`; }).join('')}
 
   <!-- ===== faixa inferior ===== -->
   <rect y="${H-92}" width="${W}" height="92" fill="${PR.panel}"/>
@@ -2592,7 +2587,7 @@ function wrapSVG(id, embedFonts) {
   <g font-family="${SANS}" font-weight="500" font-size="17" letter-spacing="4">
     <text x="90" y="${H-38}" fill="#D8B96A">MILKSHAKE ARTESANAL · FEITO NA HORA</text>
     <text x="${P + P/2}" y="${H-34}" text-anchor="middle" font-family="${SERIF}" font-weight="700" font-size="30" letter-spacing="6" fill="${GH}">SHAKE'S</text>
-    <text x="${3*P - 90}" y="${H-38}" text-anchor="end" fill="${PR.cream}" letter-spacing="1.5">${v('insta')}  ·  ${v('zap')}</text>
+    <text x="${3*P - 90}" y="${H-38}" text-anchor="end" fill="${PR.cream}" letter-spacing="1.5">${v('insta')}</text>
   </g>
 </svg>`;
 }
@@ -2652,12 +2647,12 @@ Object.entries(FLAVORS).forEach(([k, f]) => {
 document.querySelectorAll('input, textarea').forEach(el => el.addEventListener('input', render));
 
 function download(name, blob) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000); }
-$('btnSvg').onclick = () => download(`shakes-embalagem-${flavor}.svg`, new Blob([wrapSVG('', true)], {type:'image/svg+xml'}));
+$('btnSvg').onclick = () => download(`embalagem-shakes.svg`, new Blob([wrapSVG('', true)], {type:'image/svg+xml'}));
 $('btnPng').onclick = async () => {
   await document.fonts.ready;
   const img = new Image(), url = URL.createObjectURL(new Blob([wrapSVG('', true)], {type:'image/svg+xml'}));
   img.onload = () => { const c = document.createElement('canvas'); c.width = 4961; c.height = 1890;   // 21 × 8 cm a 600 dpi
-    const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, c.width, c.height); c.toBlob(b => download(`shakes-embalagem-${flavor}-600dpi.png`, b), 'image/png'); URL.revokeObjectURL(url); };
+    const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, c.width, c.height); c.toBlob(b => download(`embalagem-shakes-600dpi.png`, b), 'image/png'); URL.revokeObjectURL(url); };
   img.src = url;
 };
 $('btnPrint').onclick = () => { $('sheet').innerHTML = wrapSVG('pr1') + wrapSVG('pr2'); window.print(); };
