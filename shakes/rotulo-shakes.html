@@ -2427,7 +2427,7 @@ function badge(id, cx, cy, d) {
     <g clip-path="url(#bc${id})"><path fill="${B.pink}" d="${shDrip(540, 0, 1080, 215, [[.36,95,24],[.55,150,24],[.7,70,22]])}"/></g>
     <text x="540" y="625" text-anchor="middle" font-family="'Bagel Fat One',Arial Black,sans-serif" font-size="168" fill="${B.cream}">SHAKE'S</text>
     <line x1="390" y1="685" x2="690" y2="685" stroke="${B.pink}" stroke-width="5" stroke-linecap="round"/>
-    <text x="540" y="755" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="600" font-size="30" letter-spacing="10" fill="${B.cream}">MILKSHAKE ARTESANAL</text>
+    <text dx="5" x="540" y="755" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="600" font-size="30" letter-spacing="10" fill="${B.cream}">MILKSHAKE ARTESANAL</text>
   </g>`;
 }
 
@@ -2496,12 +2496,12 @@ function badgeP(id, cx, cy, d) {
     <circle cx="540" cy="540" r="458" fill="none" stroke="url(#goldB${id})" stroke-width="5"/>
     <circle cx="540" cy="540" r="440" fill="none" stroke="url(#goldB${id})" stroke-width="1.5" opacity=".7"/>
     <g clip-path="url(#pc${id})"><path fill="url(#goldB${id})" d="${shDrip(540, 0, 1080, 205, [[.38,70,19],[.54,120,19],[.68,52,17]])}"/></g>
-    <text x="540" y="478" text-anchor="middle" font-family="${SERIF}" font-weight="600" font-size="60" letter-spacing="30" fill="url(#goldH${'B'+id})">SHAKE</text>
-    <text x="540" y="618" text-anchor="middle" font-family="${SERIF}" font-weight="700" font-size="134" letter-spacing="3" fill="url(#goldH${'B'+id})">MÔNACO</text>
+    <text dx="15" x="540" y="478" text-anchor="middle" font-family="${SERIF}" font-weight="600" font-size="60" letter-spacing="30" fill="url(#goldH${'B'+id})">SHAKE</text>
+    <text dx="1.5" x="540" y="618" text-anchor="middle" font-family="${SERIF}" font-weight="700" font-size="134" letter-spacing="3" fill="url(#goldH${'B'+id})">MÔNACO</text>
     <rect x="400" y="671" width="115" height="2" fill="#C9A24D"/>
     <path d="M540 662 L550 672 L540 682 L530 672Z" fill="url(#goldB${id})"/>
     <rect x="565" y="671" width="115" height="2" fill="#C9A24D"/>
-    <text x="540" y="742" text-anchor="middle" font-family="${SANS}" font-weight="500" font-size="27" letter-spacing="12" fill="${PR.cream}">MILKSHAKE ARTESANAL</text>
+    <text dx="6" x="540" y="742" text-anchor="middle" font-family="${SANS}" font-weight="500" font-size="27" letter-spacing="12" fill="${PR.cream}">MILKSHAKE ARTESANAL</text>
   </g>`;
 }
 
@@ -2550,26 +2550,26 @@ function labelSVG(id, embedFonts) {
 
   <!-- marca -->
   <path fill="${G}" d="${shDrip(300, 78, 176, 10, [[.2,15,4.5],[.5,30,4.5],[.78,12,4]])}"/>
-  <text x="300" y="162" text-anchor="middle" font-family="${SERIF}" font-weight="600" font-size="34" letter-spacing="17" fill="${GH}">SHAKE</text>
-  <text x="300" y="252" text-anchor="middle" font-family="${SERIF}" font-weight="700" font-size="90" letter-spacing="3" fill="${GH}">MÔNACO</text>
+  <text dx="8.5" x="300" y="162" text-anchor="middle" font-family="${SERIF}" font-weight="600" font-size="34" letter-spacing="17" fill="${GH}">SHAKE</text>
+  <text dx="1.5" x="300" y="252" text-anchor="middle" font-family="${SERIF}" font-weight="700" font-size="90" letter-spacing="3" fill="${GH}">MÔNACO</text>
   <rect x="132" y="275" width="144" height="1.6" fill="${GOLDS}"/><path d="M300 267 l8 8 l-8 8 l-8 -8z" fill="${G}"/><rect x="324" y="275" width="144" height="1.6" fill="${GOLDS}"/>
-  <text x="300" y="316" text-anchor="middle" font-family="${SANS}" font-weight="500" font-size="16" letter-spacing="7.5" fill="${CR}">MILKSHAKE ARTESANAL</text>
+  <text dx="3.75" x="300" y="316" text-anchor="middle" font-family="${SANS}" font-weight="500" font-size="16" letter-spacing="7.5" fill="${CR}">MILKSHAKE ARTESANAL</text>
   <g fill="${G}">${[-26,0,26].map(dx=>`<path d="M${300+dx} ${344} l${dx?4:6} ${dx?4:6} l${dx?-4:-6} ${dx?4:6} l${dx?-4:-6} ${dx?-4:-6}z"/>`).join('')}</g>
 
   <!-- QR com cantoneiras -->
   <rect x="${qrX-12}" y="${qrY-12}" width="${qrS+24}" height="${qrS+24}" rx="6" fill="${PR.qrbg}"/>
   ${qrDark(pix.payload, qrX, qrY, qrS, PR.black)}
   ${bracket(bx, by, 1, 1)}${bracket(bx+bw, by, -1, 1)}${bracket(bx, by+bw, 1, -1)}${bracket(bx+bw, by+bw, -1, -1)}
-  <text x="300" y="${by+bw+30}" text-anchor="middle" font-family="${SANS}" font-weight="500" font-size="13" letter-spacing="4" fill="#D8B96A">ESCANEIE E PAGUE NO PIX</text>
+  <text dx="2" x="300" y="${by+bw+30}" text-anchor="middle" font-family="${SANS}" font-weight="500" font-size="13" letter-spacing="4" fill="#D8B96A">ESCANEIE E PAGUE NO PIX</text>
 
   <!-- preços -->
   ${prices.map((o, i) => { const x = x0 + i*(bwP+gap), cx = x + bwP/2;
     return `<rect x="${x}" y="${py}" width="${bwP}" height="66" fill="none" stroke="${G}" stroke-width="1.8"/>
-    ${o.t ? `<text x="${cx}" y="${py+22}" text-anchor="middle" font-family="${SANS}" font-weight="600" font-size="11" letter-spacing="2.5" fill="#D8B96A">${esc(o.t.toUpperCase())}</text>` : ''}
+    ${o.t ? `<text dx="1.25" x="${cx}" y="${py+22}" text-anchor="middle" font-family="${SANS}" font-weight="600" font-size="11" letter-spacing="2.5" fill="#D8B96A">${esc(o.t.toUpperCase())}</text>` : ''}
     <text x="${cx}" y="${py + (o.t ? 53 : 44)}" text-anchor="middle" font-family="${SERIF}" font-weight="600" font-size="${o.t ? 28 : 31}" fill="${CR}">${esc(o.p)}</text>`; }).join('')}
 
   <!-- instagram -->
-  ${insta ? `<g transform="translate(${300 - iw - 4} ${py+128})"><g fill="none" stroke="#D8B96A" stroke-width="1.7" color="#D8B96A">${IC.insta}</g>
+  ${insta ? `<g transform="translate(${300 - iw - 1.3} ${py+128})"><g fill="none" stroke="#D8B96A" stroke-width="1.7" color="#D8B96A">${IC.insta}</g>
     <text x="${iw + 18}" y="6" text-anchor="middle" font-family="${SANS}" font-weight="500" font-size="17" letter-spacing=".5" fill="${CR}">${esc(insta)}</text></g>` : ''}
 </svg>`;
 }

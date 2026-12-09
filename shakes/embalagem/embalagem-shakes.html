@@ -2426,7 +2426,7 @@ function badge(id, cx, cy, d) {
     <g clip-path="url(#bc${id})"><path fill="${B.pink}" d="${shDrip(540, 0, 1080, 215, [[.36,95,24],[.55,150,24],[.7,70,22]])}"/></g>
     <text x="540" y="625" text-anchor="middle" font-family="'Bagel Fat One',Arial Black,sans-serif" font-size="168" fill="${B.cream}">SHAKE'S</text>
     <line x1="390" y1="685" x2="690" y2="685" stroke="${B.pink}" stroke-width="5" stroke-linecap="round"/>
-    <text x="540" y="755" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="600" font-size="30" letter-spacing="10" fill="${B.cream}">MILKSHAKE ARTESANAL</text>
+    <text dx="5" x="540" y="755" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="600" font-size="30" letter-spacing="10" fill="${B.cream}">MILKSHAKE ARTESANAL</text>
   </g>`;
 }
 
@@ -2497,12 +2497,12 @@ function badgeP(id, cx, cy, d) {
     <circle cx="540" cy="540" r="458" fill="none" stroke="url(#goldB${id})" stroke-width="5"/>
     <circle cx="540" cy="540" r="440" fill="none" stroke="url(#goldB${id})" stroke-width="1.5" opacity=".7"/>
     <g clip-path="url(#pc${id})"><path fill="url(#goldB${id})" d="${shDrip(540, 0, 1080, 205, [[.38,70,19],[.54,120,19],[.68,52,17]])}"/></g>
-    <text x="540" y="478" text-anchor="middle" font-family="${SERIF}" font-weight="600" font-size="60" letter-spacing="30" fill="url(#goldH${'B'+id})">SHAKE</text>
-    <text x="540" y="618" text-anchor="middle" font-family="${SERIF}" font-weight="700" font-size="134" letter-spacing="3" fill="url(#goldH${'B'+id})">MÔNACO</text>
+    <text dx="15" x="540" y="478" text-anchor="middle" font-family="${SERIF}" font-weight="600" font-size="60" letter-spacing="30" fill="url(#goldH${'B'+id})">SHAKE</text>
+    <text dx="1.5" x="540" y="618" text-anchor="middle" font-family="${SERIF}" font-weight="700" font-size="134" letter-spacing="3" fill="url(#goldH${'B'+id})">MÔNACO</text>
     <rect x="400" y="671" width="115" height="2" fill="#C9A24D"/>
     <path d="M540 662 L550 672 L540 682 L530 672Z" fill="url(#goldB${id})"/>
     <rect x="565" y="671" width="115" height="2" fill="#C9A24D"/>
-    <text x="540" y="742" text-anchor="middle" font-family="${SANS}" font-weight="500" font-size="27" letter-spacing="12" fill="${PR.cream}">MILKSHAKE ARTESANAL</text>
+    <text dx="6" x="540" y="742" text-anchor="middle" font-family="${SANS}" font-weight="500" font-size="27" letter-spacing="12" fill="${PR.cream}">MILKSHAKE ARTESANAL</text>
   </g>`;
 }
 
@@ -2542,7 +2542,7 @@ function wrapSVG(id, embedFonts) {
     </g>`;
   const price = (x, p, t) => `
     <text x="${x}" y="598" text-anchor="middle" font-family="${SERIF}" font-weight="600" font-size="${p.length>7?38:44}" fill="${PR.cream}">${p}</text>
-    <text x="${x}" y="628" text-anchor="middle" font-family="${SANS}" font-weight="500" font-size="16" letter-spacing="4" fill="#D8B96A">${t.toUpperCase()}</text>`;
+    <text dx="2" x="${x}" y="628" text-anchor="middle" font-family="${SANS}" font-weight="500" font-size="16" letter-spacing="4" fill="#D8B96A">${t.toUpperCase()}</text>`;
   const qrS = 290, qrX = 2*P + (P - qrS)/2, qrY = 165;
   const sep = x => `<line x1="${x}" y1="110" x2="${x}" y2="${H-150}" stroke="#B8933F" stroke-width="1.2" opacity=".5"/>`;
   return `
@@ -2571,15 +2571,15 @@ function wrapSVG(id, embedFonts) {
   ${sep(2*P)}
 
   <!-- ===== PIX ===== -->
-  <text x="${2*P + P/2}" y="122" text-anchor="middle" font-family="${SERIF}" font-weight="600" font-size="38" letter-spacing="3" fill="${PR.cream}">PAGUE NO <tspan fill="${GH}">PIX</tspan></text>
+  <text dx="1.5" x="${2*P + P/2}" y="122" text-anchor="middle" font-family="${SERIF}" font-weight="600" font-size="38" letter-spacing="3" fill="${PR.cream}">PAGUE NO <tspan fill="${GH}">PIX</tspan></text>
   <rect x="${qrX-20}" y="${qrY-20}" width="${qrS+40}" height="${qrS+40}" rx="18" fill="${PR.qrbg}"/>
   <rect x="${qrX-28}" y="${qrY-28}" width="${qrS+56}" height="${qrS+56}" rx="24" fill="none" stroke="${G}" stroke-width="2"/>
   ${qrDark(pix.payload, qrX, qrY, qrS, PR.black)}
-  <text x="${2*P + P/2}" y="${qrY+qrS+72}" text-anchor="middle" font-family="${SANS}" font-weight="500" font-size="16" letter-spacing="5" fill="#D8B96A">APONTE A CÂMERA DO CELULAR</text>
+  <text dx="2.5" x="${2*P + P/2}" y="${qrY+qrS+72}" text-anchor="middle" font-family="${SANS}" font-weight="500" font-size="16" letter-spacing="5" fill="#D8B96A">APONTE A CÂMERA DO CELULAR</text>
   ${['1','2','3'].map(n => ({p: $('p'+n).value.trim(), t: $('t'+n).value.trim()})).filter(o => o.p).map((o, i, arr) => {
     const bw = 116, gap = 16, x = 2*P + P/2 - (arr.length*bw + (arr.length-1)*gap)/2 + i*(bw+gap), cx = x + bw/2;
     return `<rect x="${x}" y="556" width="${bw}" height="78" fill="none" stroke="${G}" stroke-width="2"/>
-    ${o.t ? `<text x="${cx}" y="582" text-anchor="middle" font-family="${SANS}" font-weight="600" font-size="13" letter-spacing="2.5" fill="#D8B96A">${esc(o.t.toUpperCase())}</text>` : ''}
+    ${o.t ? `<text dx="1.25" x="${cx}" y="582" text-anchor="middle" font-family="${SANS}" font-weight="600" font-size="13" letter-spacing="2.5" fill="#D8B96A">${esc(o.t.toUpperCase())}</text>` : ''}
     <text x="${cx}" y="${o.t ? 618 : 608}" text-anchor="middle" font-family="${SERIF}" font-weight="600" font-size="${o.t ? 32 : 36}" fill="${PR.cream}">${esc(o.p)}</text>`; }).join('')}
 
   <!-- ===== faixa inferior ===== -->
@@ -2587,7 +2587,7 @@ function wrapSVG(id, embedFonts) {
   <rect y="${H-92}" width="${W}" height="1.5" fill="${G}"/>
   <g font-family="${SANS}" font-weight="500" font-size="17" letter-spacing="4">
     <text x="90" y="${H-38}" fill="#D8B96A">MILKSHAKE ARTESANAL · FEITO NA HORA</text>
-    <text x="${P + P/2}" y="${H-34}" text-anchor="middle" font-family="${SERIF}" font-weight="700" font-size="30" letter-spacing="6" fill="${GH}">SHAKE MÔNACO</text>
+    <text dx="3" x="${P + P/2}" y="${H-34}" text-anchor="middle" font-family="${SERIF}" font-weight="700" font-size="30" letter-spacing="6" fill="${GH}">SHAKE MÔNACO</text>
     <text x="${3*P - 90}" y="${H-38}" text-anchor="end" fill="${PR.cream}" letter-spacing="1.5">${v('insta')}</text>
   </g>
 </svg>`;
