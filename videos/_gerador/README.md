@@ -11,3 +11,9 @@ para usar de novo, ajuste a variável `S` / os caminhos para esta pasta.
 
 Regras da série: 7 rodadas (1 letra por rodada), tempos de 1,3 a 2,1 s com curvas variadas e "fintas",
 letra falsa diferente a cada frame e a certa só no frame do 0 ms, explosão de desenho, painel com 6 estados.
+
+## Estilo "flat" (PAUSE QUANDO … BATER)
+Desenho vetorial com contorno escuro, sala escura com luminária e spot, HUD com régua "IMPACTO".
+8 quedas por vídeo, sem palavra secreta: o desafio é pausar no 0 ms (o quadro do 0 ms mostra o objeto encostando no chão).
+`python3 _gerador/flat/build_flat.py <vaso|ovo|bolo> videos/flat_<nome>` gera html + render.js + audio.py.
+Para um objeto novo, copie `vaso.js` e troque CFG (títulos, tempos A, estilos ST) e OBJ (draw / after).
