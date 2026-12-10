@@ -18,6 +18,10 @@ for r in meta['rounds']:
         add(lp(rng.standard_normal(n), 25) * np.exp(-t / 0.06) * 0.9 + np.sin(2 * np.pi * (180 * np.exp(-t * 20) + 60) * t) * np.exp(-t / 0.05) * 0.6, tc)
         for _ in range(6):
             m = int(0.03 * SR); tm = np.arange(m) / SR; add(rng.standard_normal(m) * np.exp(-tm / 0.006) * 0.25, tc + rng.uniform(0.0, 0.12))
+    elif th == 'melancia':
+        add(np.sin(2 * np.pi * (90 * np.exp(-t * 10) + 40) * t) * np.exp(-t / 0.15) * 1.0 + lp(rng.standard_normal(n), 8) * np.exp(-t / 0.09) * 0.8, tc)
+        for _ in range(10):
+            m = int(0.04 * SR); tm = np.arange(m) / SR; add(lp(rng.standard_normal(m), 15) * np.exp(-tm / 0.01) * 0.3, tc + rng.uniform(0.1, 0.5))
     elif th == 'bolo':
         add(np.sin(2 * np.pi * (110 * np.exp(-t * 12) + 45) * t) * np.exp(-t / 0.12) * 0.9 + lp(rng.standard_normal(n), 30) * np.exp(-t / 0.08) * 0.8, tc)
         m = int(0.35 * SR); tm = np.arange(m) / SR; add(np.sin(2 * np.pi * 900 * tm) * np.exp(-tm / 0.09) * 0.12, tc + 0.05)   # prato
