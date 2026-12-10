@@ -70,7 +70,7 @@
       <div><label for="pixCity">Cidade</label><input id="pixCity" placeholder="CURITIBA"></div>
     </div>
     <label for="pixCode">…ou cole o "Pix Copia e Cola" do banco</label>
-    <textarea id="pixCode" placeholder="00020126..."></textarea>
+    <textarea id="pixCode" placeholder="00020126...">00020126580014br.gov.bcb.pix0136c3d6c158-477c-46ed-a886-361719cb65755204000053039865802BR5913SHAKES MONACO6014RIO DE JANEIRO62070503***6304E034</textarea>
     <div id="pixStatus" class="status"></div>
 
     <h2>Preços</h2>
@@ -2449,7 +2449,7 @@ function normKey(k) {
   return d || k;  // CPF/CNPJ só números
 }
 function buildPix() {
-  const code = $('pixCode').value.trim().replace(/\s+/g,'');
+  const code = $('pixCode').value.replace(/[\r\n\t]+/g, '').trim();
   if (code) {
     const ok = code.startsWith('000201') && crc16(code.slice(0,-4)) === code.slice(-4).toUpperCase();
     return { payload: code, msg: ok ? 'Código Copia e Cola válido ✔' : 'Atenção: o código colado parece incompleto ou alterado.', ok };

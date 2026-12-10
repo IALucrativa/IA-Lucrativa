@@ -2450,7 +2450,7 @@ function normKey(k) { k = k.trim();
 const money = () => { const v = $('pixVal').value.replace(/[^\d,.]/g, '').replace(/\.(?=\d{3}\b)/g, '').replace(',', '.'); const n = parseFloat(v); return n > 0 ? n : 0; };
 const brl = n => 'R$ ' + n.toFixed(2).replace('.', ',');
 function pix() {
-  const code = $('pixCode').value.trim().replace(/\s+/g, '');
+  const code = $('pixCode').value.replace(/[\r\n\t]+/g, '').trim();
   if (code) { const ok = code.startsWith('000201') && crc16(code.slice(0, -4)) === code.slice(-4).toUpperCase();
     return { data: code, ok, msg: ok ? 'Código Copia e Cola do banco válido.' : 'O código colado parece incompleto ou alterado. Copie de novo do app do banco.' }; }
   const raw = $('pixKey').value.trim();
