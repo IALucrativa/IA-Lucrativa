@@ -2544,6 +2544,8 @@ function wrapSVG(id, embedFonts) {
     <text x="${x}" y="598" text-anchor="middle" font-family="${SERIF}" font-weight="600" font-size="${p.length>7?38:44}" fill="${PR.cream}">${p}</text>
     <text dx="2" x="${x}" y="628" text-anchor="middle" font-family="${SANS}" font-weight="500" font-size="16" letter-spacing="4" fill="#D8B96A">${t.toUpperCase()}</text>`;
   const qrS = 290, qrX = 2*P + (P - qrS)/2, qrY = 165;
+  const qn = (() => { const q = qrcode(0, 'M'); q.addData(pix.payload); q.make(); return q.getModuleCount(); })();
+  const qz = Math.ceil(4 * qrS / qn);  // zona de silêncio de 4 módulos
   const sep = x => `<line x1="${x}" y1="110" x2="${x}" y2="${H-150}" stroke="#B8933F" stroke-width="1.2" opacity=".5"/>`;
   return `
 <svg xmlns="http://www.w3.org/2000/svg" ${id?`id="${id}"`:''} viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
@@ -2572,8 +2574,8 @@ function wrapSVG(id, embedFonts) {
 
   <!-- ===== PIX ===== -->
   <text dx="1.5" x="${2*P + P/2}" y="122" text-anchor="middle" font-family="${SERIF}" font-weight="600" font-size="38" letter-spacing="3" fill="${PR.cream}">PAGUE NO <tspan fill="${GH}">PIX</tspan></text>
-  <rect x="${qrX-20}" y="${qrY-20}" width="${qrS+40}" height="${qrS+40}" rx="18" fill="${PR.qrbg}"/>
-  <rect x="${qrX-28}" y="${qrY-28}" width="${qrS+56}" height="${qrS+56}" rx="24" fill="none" stroke="${G}" stroke-width="2"/>
+  <rect x="${qrX-qz}" y="${qrY-qz}" width="${qrS+2*qz}" height="${qrS+2*qz}" rx="14" fill="#FFFFFF"/>
+  <rect x="${qrX-qz-8}" y="${qrY-qz-8}" width="${qrS+2*qz+16}" height="${qrS+2*qz+16}" rx="20" fill="none" stroke="${G}" stroke-width="2"/>
   ${qrDark(pix.payload, qrX, qrY, qrS, PR.black)}
   <text dx="2.5" x="${2*P + P/2}" y="${qrY+qrS+72}" text-anchor="middle" font-family="${SANS}" font-weight="500" font-size="16" letter-spacing="5" fill="#D8B96A">APONTE A CÂMERA DO CELULAR</text>
   ${['1','2','3'].map(n => ({p: $('p'+n).value.trim(), t: $('t'+n).value.trim()})).filter(o => o.p).map((o, i, arr) => {
