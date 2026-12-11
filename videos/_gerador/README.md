@@ -18,3 +18,4 @@ Desenho vetorial com contorno escuro, sala escura com luminária e spot, HUD com
 `python3 _gerador/flat/build_flat.py <vaso|ovo|bolo> videos/flat_<nome>` gera html + render.js + audio.py.
 Para um objeto novo, copie `vaso.js` e troque CFG (títulos, tempos A, estilos ST) e OBJ (draw / after).
 Versão HQ (gibi): `python3 _gerador/flat/build_flat.py <vaso|ovo|bolo> videos/hq_<nome> engine_hq` (fonte Bangers, OFL).
+Versão neon synthwave: `python3 _gerador/flat/build_flat.py celular videos/neon_celular engine_neon` (fonte Audiowide, OFL). Qualquer cena funciona nas 3 estéticas.

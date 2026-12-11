@@ -6,6 +6,7 @@ os.makedirs(out, exist_ok=True)
 open(f'{out}/{name}.html', 'w').write(eng.replace('/*SCENE*/', sc))
 open(f'{out}/render.js', 'w').write(open(f'{D}/render_tpl.js').read().replace('__HTML__', f'{name}.html'))
 open(f'{out}/audio.py', 'w').write(open(f'{D}/flat_audio.py').read())
-if eng_name == 'engine_hq':
-    import shutil; shutil.copy(f'{D}/Bangers.woff2', out)
+FONT = {'engine_hq': 'Bangers.woff2', 'engine_neon': 'Audiowide.woff2'}
+if eng_name in FONT:
+    import shutil; shutil.copy(f'{D}/{FONT[eng_name]}', out)
 print('built', name, eng_name)
