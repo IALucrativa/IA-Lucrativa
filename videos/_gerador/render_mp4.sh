@@ -1,7 +1,7 @@
 #!/bin/bash
 # Uso: render_mp4.sh <pasta> <saida.mp4>
 set -e
-S=/tmp/claude-0/-home-user-IA-Lucrativa/cf9f494a-2ac2-543d-b0e1-8c1c84ae0be6/scratchpad
+S=${RENDER_TMP:-/tmp/render_tmp}; mkdir -p $S
 cd /home/user/IA-Lucrativa/videos/$1
 rm -rf $S/r_$1
 NODE_PATH=$(npm root -g) node render.js $S/r_$1 >/dev/null

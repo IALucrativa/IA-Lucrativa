@@ -19,3 +19,9 @@ Desenho vetorial com contorno escuro, sala escura com luminária e spot, HUD com
 Para um objeto novo, copie `vaso.js` e troque CFG (títulos, tempos A, estilos ST) e OBJ (draw / after).
 Versão HQ (gibi): `python3 _gerador/flat/build_flat.py <vaso|ovo|bolo> videos/hq_<nome> engine_hq` (fonte Bangers, OFL).
 Versão neon synthwave: `python3 _gerador/flat/build_flat.py celular videos/neon_celular engine_neon` (fonte Audiowide, OFL). Qualquer cena funciona nas 3 estéticas.
+
+## Cérebro dividido (dois jogos de copinho ao mesmo tempo)
+`python3 videos/_gerador/cerebro/build.py copos videos/cerebro_copos` e depois
+`RENDER_TMP=<pasta temporaria> bash videos/_gerador/render_mp4.sh cerebro_copos saida.mp4`.
+Variantes ficam em VARS no build.py: cores, padrão dos copos (dots, zig, stars, bands), posição inicial das bolinhas,
+resposta desejada (índice 0-2), velocidade (slow/fast em frames por troca) e duração do embaralhamento.

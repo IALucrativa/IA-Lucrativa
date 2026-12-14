@@ -1,0 +1,15 @@
+# Uso: python3 build.py <variante> <pasta_destino>   (variantes em VARS)
+import sys, os, json
+D = os.path.dirname(os.path.abspath(__file__))
+VARS = {
+ 'copos': dict(t1='VOCÊ TEM 2 CÉREBROS?', t2='SIGA AS DUAS BOLINHAS AO MESMO TEMPO', t3='Achou as duas? Você é GÊNIO',
+   top=dict(bg=['#1c2f8a','#060b2a'], col='#ff6b3d', kind='dots', ball='#ffd23f', glow='rgba(255,210,63,0.55)', tag='#ff6b3d'),
+   bot=dict(bg=['#8a4a1c','#1e0d04'], col='#14b8a6', kind='zig', ball='#ff5fd2', glow='rgba(255,95,210,0.55)', tag='#14b8a6'),
+   ball=[1, 2], answer=[2, 0], seeds=[11, 23], shuffle=630, slow=20, fast=9),
+}
+name, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
+cfg = 'const CFG = ' + json.dumps(VARS[name], ensure_ascii=False) + ';'
+open(f'{out}/{name}.html', 'w').write(open(f'{D}/engine.html').read().replace('/*CFG*/', cfg))
+open(f'{out}/render.js', 'w').write(open(f'{D}/render_tpl.js').read().replace('__HTML__', f'{name}.html'))
+open(f'{out}/audio.py', 'w').write(open(f'{D}/audio.py').read())
+print('built', name)
