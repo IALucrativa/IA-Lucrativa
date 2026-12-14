@@ -25,3 +25,5 @@ Versão neon synthwave: `python3 _gerador/flat/build_flat.py celular videos/neon
 `RENDER_TMP=<pasta temporaria> bash videos/_gerador/render_mp4.sh cerebro_copos saida.mp4`.
 Variantes ficam em VARS no build.py: cores, padrão dos copos (dots, zig, stars, bands), posição inicial das bolinhas,
 resposta desejada (índice 0-2), velocidade (slow/fast em frames por troca) e duração do embaralhamento.
+Variante "conte os dois" (ovelhas em cima, peixes embaixo, com pegadinhas): `python3 videos/_gerador/cerebro/build.py ovelhas videos/cerebro_ovelhas`.
+As respostas saem no log do render.js e no META.answers; mude `seeds`, `decoy` e `count` no build.py para gerar outra rodada.

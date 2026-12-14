@@ -2,14 +2,17 @@
 import sys, os, json
 D = os.path.dirname(os.path.abspath(__file__))
 VARS = {
+ 'ovelhas': dict(engine='engine_conta', audio='audio_conta', t1='CONTE OS DOIS AO MESMO TEMPO', t2='EM CIMA: OVELHAS BRANCAS  •  EMBAIXO: PEIXES', t3='A ovelha preta e a bota NÃO contam 😈',
+   q='QUANTAS? QUANTOS?', c1='CONTE OS DOIS', c2='AO MESMO TEMPO 🧠', tagTop='#3b5bdb', tagBot='#e8590c', seeds=[31, 47], decoy=[0.22, 0.2], count=660),
  'copos': dict(t1='VOCÊ TEM 2 CÉREBROS?', t2='SIGA AS DUAS BOLINHAS AO MESMO TEMPO', t3='Achou as duas? Você é GÊNIO',
    top=dict(bg=['#1c2f8a','#060b2a'], col='#ff6b3d', kind='dots', ball='#ffd23f', glow='rgba(255,210,63,0.55)', tag='#ff6b3d'),
    bot=dict(bg=['#8a4a1c','#1e0d04'], col='#14b8a6', kind='zig', ball='#ff5fd2', glow='rgba(255,95,210,0.55)', tag='#14b8a6'),
    ball=[1, 2], answer=[2, 0], seeds=[11, 23], shuffle=630, slow=20, fast=9),
 }
 name, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
-cfg = 'const CFG = ' + json.dumps(VARS[name], ensure_ascii=False) + ';'
-open(f'{out}/{name}.html', 'w').write(open(f'{D}/engine.html').read().replace('/*CFG*/', cfg))
+cfg_d = VARS[name]; eng = cfg_d.pop('engine', 'engine'); aud = cfg_d.pop('audio', 'audio')
+cfg = 'const CFG = ' + json.dumps(cfg_d, ensure_ascii=False) + ';'
+open(f'{out}/{name}.html', 'w').write(open(f'{D}/{eng}.html').read().replace('/*CFG*/', cfg))
 open(f'{out}/render.js', 'w').write(open(f'{D}/render_tpl.js').read().replace('__HTML__', f'{name}.html'))
-open(f'{out}/audio.py', 'w').write(open(f'{D}/audio.py').read())
+open(f'{out}/audio.py', 'w').write(open(f'{D}/{aud}.py').read())
 print('built', name)
