@@ -4,6 +4,10 @@ D = os.path.dirname(os.path.abspath(__file__))
 VARS = {
  'ovelhas': dict(engine='engine_conta', audio='audio_conta', t1='CONTE OS DOIS AO MESMO TEMPO', t2='EM CIMA: OVELHAS BRANCAS  •  EMBAIXO: PEIXES', t3='A ovelha preta e a bota NÃO contam 😈',
    q='QUANTAS? QUANTOS?', c1='CONTE OS DOIS', c2='AO MESMO TEMPO 🧠', tagTop='#3b5bdb', tagBot='#e8590c', seeds=[31, 47], decoy=[0.22, 0.2], count=660),
+ 'natal': dict(t1='VOCÊ TEM 2 CÉREBROS? 🎄', t2='SIGA A ESTRELA E A BOLINHA AO MESMO TEMPO', t3='Achou as duas? Você é GÊNIO',
+   top=dict(bg=['#1c2f8a','#060b2a'], bgk='snow', obj='gift', col='#d62839', band='#ffd23f', item='star', ball='#ffc61a', glow='rgba(255,210,63,0.7)', tag='#d62839'),
+   bot=dict(bg=['#8a4a1c','#1e0d04'], bgk='sala', obj='hat', col='#d62839', item='bauble', ball='#ff4d6d', glow='rgba(255,77,109,0.6)', tag='#1f9d55'),
+   ball=[0, 1], answer=[1, 2], seeds=[53, 71], shuffle=630, slow=20, fast=9, snowAll=False),
  'copos': dict(t1='VOCÊ TEM 2 CÉREBROS?', t2='SIGA AS DUAS BOLINHAS AO MESMO TEMPO', t3='Achou as duas? Você é GÊNIO',
    top=dict(bg=['#1c2f8a','#060b2a'], col='#ff6b3d', kind='dots', ball='#ffd23f', glow='rgba(255,210,63,0.55)', tag='#ff6b3d'),
    bot=dict(bg=['#8a4a1c','#1e0d04'], col='#14b8a6', kind='zig', ball='#ff5fd2', glow='rgba(255,95,210,0.55)', tag='#14b8a6'),

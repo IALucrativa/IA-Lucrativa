@@ -27,3 +27,4 @@ Variantes ficam em VARS no build.py: cores, padrão dos copos (dots, zig, stars,
 resposta desejada (índice 0-2), velocidade (slow/fast em frames por troca) e duração do embaralhamento.
 Variante "conte os dois" (ovelhas em cima, peixes embaixo, com pegadinhas): `python3 videos/_gerador/cerebro/build.py ovelhas videos/cerebro_ovelhas`.
 As respostas saem no log do render.js e no META.answers; mude `seeds`, `decoy` e `count` no build.py para gerar outra rodada.
+Variante de Natal (presentes + gorros, neve e sala com pisca-pisca): `python3 videos/_gerador/cerebro/build.py natal videos/cerebro_natal`. Objetos: obj=cup|gift|hat, item=ball|star|bauble, bgk=snow|sala.
