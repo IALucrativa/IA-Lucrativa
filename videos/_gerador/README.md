@@ -28,3 +28,10 @@ resposta desejada (índice 0-2), velocidade (slow/fast em frames por troca) e du
 Variante "conte os dois" (ovelhas em cima, peixes embaixo, com pegadinhas): `python3 videos/_gerador/cerebro/build.py ovelhas videos/cerebro_ovelhas`.
 As respostas saem no log do render.js e no META.answers; mude `seeds`, `decoy` e `count` no build.py para gerar outra rodada.
 Variante de Natal (presentes + gorros, neve e sala com pisca-pisca): `python3 videos/_gerador/cerebro/build.py natal videos/cerebro_natal`. Objetos: obj=cup|gift|hat|neon, item=ball|star|bauble|orb, bgk=snow|sala|neon (variante `neon`).
+
+## VISCOSIDADE (`_gerador/visco/`)
+Ingredientes caem num pedestal de lanchonete em 0%, 25%, 50%, 75% e 100% de viscosidade; termina com "QUAL FOI A MAIS SATISFATÓRIA?".
+- `engine.html`: motor 2.5D (liquido com respingos em 0%, gosma com escorridas em 25/50%, firme em 75/100% + bandeira).
+- `build.py <receita> <pasta>`: receitas em VARS (lista de ingredientes de `T` no engine: bunB, lettuce, patty, cheese, tomato, onion, bunT, cake, cream, strawb, choc).
+- `audio.py`: som por nivel (splash, squelch, plop, thud, tap) + violão de fundo.
+- Ex.: `python3 _gerador/visco/build.py burger visco_burger && RENDER_TMP=... bash _gerador/render_mp4.sh visco_burger viscosidade_hamburguer.mp4`
