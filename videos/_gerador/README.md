@@ -35,3 +35,9 @@ Ingredientes caem num pedestal de lanchonete em 0%, 25%, 50%, 75% e 100% de visc
 - `build.py <receita> <pasta>`: receitas em VARS (lista de ingredientes de `T` no engine: bunB, lettuce, patty, cheese, tomato, onion, bunT, cake, cream, strawb, choc).
 - `audio.py`: som por nivel (splash, squelch, plop, thud, tap) + violão de fundo.
 - Ex.: `python3 _gerador/visco/build.py burger visco_burger && RENDER_TMP=... bash _gerador/render_mp4.sh visco_burger viscosidade_hamburguer.mp4`
+
+## BATALHA DOS ELEMENTOS (`_gerador/batalha/`)
+"Pedra-papel-tesoura" de partículas: ÁGUA apaga FOGO, FOGO queima PLANTA, PLANTA bebe ÁGUA. Quem encosta converte; as paredes do triângulo fecham até sobrar um.
+- `sim.js`: simulação determinística (`simulate({seed})`, `drama()` mede viradas). Procure sementes boas com um loop de `drama(simulate({seed}))` (ex.: seed 5 = fogo chega a 1 e vira).
+- `engine.html`: visual (ícones vetoriais, placar, "SÓ RESTA N!", "VENCEU!"). `build.py <variante> <pasta>` embute sim + CFG.
+- `audio.py`: batida que acelera, sons de conversão por elemento, fanfarra.
