@@ -12,12 +12,12 @@ def load(f):
 def put(b,x,at,g=1):
     i=int(at*SR);x=x[:max(0,N-i)];b[i:i+len(x)]+=x*g
 nar=np.zeros(N);last=0
-V=[('tk/n1_2.wav',.12,1.09),('tk/n2_2.wav',5.95,1.10),('tk/n3_3.wav',11.35,1.07),('tk/n4a_1.wav',15.2,1.08),('tk/n4b_4.wav',16.55,1.23),('tk/n4c_2.wav',19.05,1.06),('gabi.wav',20.37,1.0),('G1.wav',0,1.0),
- ('tk/n6a_4.wav',25.0,1.08),('tk/n6b_3.wav',28.1,1.06),('tk/n6c_2.wav',29.72,1.22),('tk/n6d_1.wav',31.6,1.0),('bateu.wav',32.6,1.0),('G2.wav',33.0,1.0),('tk/n7_1.wav',36.02,1.05)]
+V=[('nb/n1.wav',.12,1.13),('nb/n2.wav',6.1,1.0),('nb/n3.wav',11.4,1.0),('nb/A.wav',15.2,1.03),('nb/B.wav',18.75,1.0),('nb/G1.wav',20.62,1.0),
+ ('nb/n6a.wav',25.05,1.0),('nb/n6b.wav',28.1,1.0),('nb/D.wav',29.78,1.02),('nb/G2.wav',33.0,1.0),('nb/n7.wav',36.0,1.0)]
 for f,at,tp in V:
     if tp!=1:stretch(f,'_t.wav',tp);x=load('_t.wav')
     else:x=load(f)
-    if f[0]=='G':at=max(at,last+.04)
+    at=max(at,last+.04)
     x/=np.sqrt((x[abs(x)>.02]**2).mean())/.24
     print(f,at,'->',round(at+len(x)/SR,2),'OVERLAP' if at<last-.02 else '');last=at+len(x)/SR
     x=sosfilt(butter(2,90,'high',fs=SR,output='sos'),x);x=np.tanh(x*1.5)/np.tanh(1.5);put(nar,x,at,.85)
