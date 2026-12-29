@@ -220,7 +220,9 @@ const SC=[s1,s2,s3,s4,s5,s6,s7,s8];
 // cortes internos (tempo global) com transição
 export const CUTS=[1.7,T[1],T[1]+2.75,T[2],T[2]+1.25,T[3],T[3]+1.45,T[3]+3.15,T[3]+4.35,T[4],T[5],T[5]+1.75,T[5]+3.35,T[5]+4.75,T[5]+5.6,T[5]+6.15,T[6],T[6]+1.95,T[6]+2.85,T[7]];
 const WIPE=new Set([T[1],T[2],T[3],T[5],T[7]]);
-export function frame(c,t){let i=7;while(i>0&&t<T[i])i--;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.fillStyle='#000';c.fillRect(0,0,W,H);
+const KO=[0,5.4,9.9,13.3,14.02,18.6,43],KN=[0,5.85,11.1,14.9,15.62,20.35,44.75];export const DUR=44.75;
+const unwarp=t=>{let i=1;while(i<6&&t>KN[i])i++;return lp(KO[i-1],KO[i],(t-KN[i-1])/(KN[i]-KN[i-1]))};
+export function frame(c,tn){const t=unwarp(tn);let i=7;while(i>0&&t<T[i])i--;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.fillStyle='#000';c.fillRect(0,0,W,H);
  let zp=1;for(const q of CUTS){const d=t-q;if(d>=0&&d<.22)zp=1+.10*(1-eo(d/.22))}
  cam(c,W/2,H/2,zp,0,()=>SC[i](c,t-T[i]));
  for(const q of CUTS){const d=t-q;if(WIPE.has(q)&&Math.abs(d)<.2){const x=lp(-2300,2300,(d+.2)/.4);[RED,'#17141a','#fff','#17141a',RED].forEach((col,j)=>{c.fillStyle=col;c.beginPath();const w=[520,420,60,420,520][j],o=[-960,-440,-20,40,460][j];c.moveTo(x+540+o+300,-10);c.lineTo(x+540+o+w+304,-10);c.lineTo(x+540+o+w-296,H+10);c.lineTo(x+540+o-300,H+10);c.fill()})}else if(d>=0&&d<.12&&!WIPE.has(q)){c.fillStyle=`rgba(255,255,255,${.42*(1-d/.12)})`;c.fillRect(0,0,W,H)}}
