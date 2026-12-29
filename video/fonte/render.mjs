@@ -1,0 +1,5 @@
+import {createCanvas,W,H} from './rig.mjs';import {frame} from './scenes.mjs';import {spawn} from 'child_process';import {writeFileSync} from 'fs';
+const [m,...a]=process.argv.slice(2);const k=createCanvas(W,H),c=k.getContext('2d');
+if(m==='sheet'){const [out,...ts]=a;const n=ts.length,cols=Math.min(6,n),w=324,h=576,s=createCanvas(cols*w,Math.ceil(n/cols)*h),x=s.getContext('2d');ts.forEach((t,i)=>{c.save();frame(c,+t);c.restore();x.drawImage(k,(i%cols)*w,Math.floor(i/cols)*h,w,h);x.fillStyle='#0f0';x.font='24px Barlow';x.fillText(t,(i%cols)*w+6,Math.floor(i/cols)*h+570)});writeFileSync(out,s.toBuffer('image/png'))}
+else{const [f0,f1,fps,out]=a;const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgba','-s',`${W}x${H}`,'-r',fps,'-i','-','-c:v','libx264','-preset','veryfast','-crf','19','-threads','1','-pix_fmt','yuv420p',out],{stdio:['pipe','inherit','inherit']});
+ for(let i=+f0;i<+f1;i++){c.save();frame(c,i/+fps);c.restore();if(!ff.stdin.write(k.data()))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();await new Promise(r=>ff.on('close',r))}
